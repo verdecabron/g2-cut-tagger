@@ -21,8 +21,26 @@ $(sed -n '/## 확정 사양/,/^## /p' ralph/fix_plan.md | head -40)
 
 [변경]
 $DIFF"
+RAW=ralph/reviews/loop-$N.json
 env -u ANTHROPIC_AUTH_TOKEN -u ANTHROPIC_BASE_URL -u CLAUDE_CODE_USE_BEDROCK -u CLAUDE_CODE_USE_VERTEX -u CLAUDE_CODE_USE_FOUNDRY \
-  ANTHROPIC_API_KEY="$KEY" gtimeout 240 /opt/homebrew/bin/claude --bare --strict-mcp-config --tools '' --print --model claude-sonnet-5-5 --output-format text "$PROMPT" > "$OUT" 2>/dev/null
+  ANTHROPIC_API_KEY="$KEY" gtimeout 240 /opt/homebrew/bin/claude --bare --strict-mcp-config --tools '' --print --model claude-sonnet-5-5 --output-format json "$PROMPT" > "$RAW" 2>/dev/null
 rc=$?
+# json 에서 본문을 꺼내 .md 로, 사용량은 ralph/usage.jsonl 에 한 줄(패널이 읽는다). 키는 어디에도 쓰지 않는다.
+python3 -I - "$RAW" "$OUT" "$N" <<'PY'
+import json,sys,datetime
+raw,out,n=sys.argv[1:4]
+try:
+    d=json.load(open(raw,encoding='utf-8'))
+    text=d.get('result') or ''
+    u=d.get('usage') or {}
+    rec={"ts":datetime.datetime.now().astimezone().isoformat(timespec='seconds'),"who":"review","loop":int(n),"model":"claude-sonnet-5-5",
+         "in":u.get('input_tokens',0),"out":u.get('output_tokens',0),"cache_read":u.get('cache_read_input_tokens',0),
+         "cache_write":u.get('cache_creation_input_tokens',0),"usd":d.get('total_cost_usd')}
+    open('ralph/usage.jsonl','a',encoding='utf-8').write(json.dumps(rec,ensure_ascii=False)+'\n')
+except Exception as e:
+    text=''
+open(out,'w',encoding='utf-8').write(text)
+PY
+rm -f "$RAW"
 if [[ $rc -ne 0 || ! -s "$OUT" ]]; then echo "판정: SKIP (claude 호출 실패 exit $rc)" > "$OUT"; fi
 head -1 "$OUT"

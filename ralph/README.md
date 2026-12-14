@@ -26,3 +26,7 @@ cd ~/samdu34/g2-hackathon && caffeinate -dims ralph/loop.sh
 ```
 
 다른 터미널에서 진행을 볼 때는 `tail -f ralph/loop.log`입니다. Codex 로그인과 사용량, 리셋권은 체크인 전에 확인합니다(`docs/04-ralphthon.md` 준비물).
+
+## 사용량 기록
+
+`ralph/usage.jsonl`에 Claude API 호출 한 건이 한 줄입니다(`tools/claude-review.sh`와 4b 용어 풀이가 적습니다). Claude Code 옆 패널(`/g2-usage`)이 30초마다 이 파일과 `loop.log`를 읽어 남은 크레딧과 Codex 루프 토큰을 보여 줍니다. 기준 잔액은 12/14 19:20 실측 97.05달러입니다.
