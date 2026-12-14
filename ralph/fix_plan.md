@@ -65,7 +65,7 @@
 
 ## 사람 단계 (13:30~15:15)
 
-- [ ] 13:30 `decisions.md`와 `loop.log` 끝부분을 읽는다. 막힌 항목은 표를 고쳐 루프를 다시 시작한다.
+- [ ] 13:30 `node tools/check-good.mjs`를 돌려 FAIL 줄을 본다. `ralph/IMPOSSIBLE.md`에 에이전트가 적은 것이 있으면 읽고 목표가 덜 적힌 것인지 진짜 제약인지 가른다. `decisions.md`와 `loop.log` 끝부분을 읽는다. 막힌 항목은 표를 고쳐 루프를 다시 시작한다.
 - [ ] 13:30 호스트 모드(10번) 판단. 10번이 아직 `[ ]`이면 그 행을 8번 아래로 옮기고 루프를 다시 시작한다. 데모·설명문·패키징이 먼저다. 10번이 `[x]`면 14:30 데모에 호스트 화면(시뮬레이터)을 넣고 14:45 포스터 가운데 칸 제목을 「오늘 오후 · 호스트 모드」로 바꾼다.
 - [ ] 13:45 Premiere에서 파일 > 가져오기로 `out/<session_id>/markers.xml`을 열어 마커가 든 시퀀스가 생기는지 1회 확인한다(12/14 밤 견본으로 검증한 경로. CSV는 Premiere가 마커로 못 읽는다). 안 되면 XML과 견본 `demo/premiere-roundtrip/tagger-markers-sample.xml`의 차이를 `decisions.md`에 적고 2번 항목을 다시 연다.
 - [ ] 14:30 `touch ralph/STOP`. 데모는 실물 G2가 있으면 안경 마이크(4c)로, 없으면 릴레이를 `--mic`로 켜고, 사람이 `demo/audio-transcript.txt`의 문장을 읽어 안경에 용어 알림과 풀이가 뜨는 것을 보여 준다(둘 다 못 갔으면 `--audio demo/audio.wav`로). 행사장이 시끄러우면 노트북을 입 가까이 둔다. `rehearsal/tagger-demo/README.md`의 기동 순서대로 실물(또는 시뮬레이터)에서 데모 순서를 한 번 끝까지 돌린다.

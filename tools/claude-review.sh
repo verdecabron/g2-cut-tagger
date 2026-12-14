@@ -17,6 +17,7 @@ DIFF=$( { git diff -- . ':(exclude)ralph/loop.log' ':(exclude)app/dist'; git ls-
 TESTLOG=ralph/reviews/test-$N.log
 (cd app && gtimeout 180 npm test > "../$TESTLOG" 2>&1); TESTRC=$?
 TEST=$( { grep -E "^not ok|✖" "$TESTLOG" | head -15; echo "..."; tail -25 "$TESTLOG"; } )
+GOODOUT=$(gtimeout 300 node tools/check-good.mjs 2>&1 | tail -12)   # GOOD.md 자동 점검. npm test 를 한 번 더 돌리지만 1초짜리다
 PROMPT="너는 컷 태거 랄프 루프의 교차 검토자다. 아래는 fix_plan 항목 하나, 검토자가 방금 직접 돌린 npm test 출력, 이번 루프가 바꾼 코드다. 테스트 출력에 fail이 1 이상이거나 종료 코드가 0이 아니면 무조건 FIX이고 첫 지적은 실패한 테스트다. 사양(fix_plan 맨 위 확정 사양: 제스처 CLICK=PICK, SCROLL_TOP=POINT, SCROLL_BOTTOM=TAKE, t0=첫 TAKE sentMs, 59.94fps 내림, 표시 장면과 기록 장면 분리, 릴레이가 앱 서빙, 산출물 다섯)과 어긋나는 곳, 테스트가 실제 동작을 못 잡는 곳, 데모에서 터질 실패 경로만 찾아라. 코드 전체를 다시 쓰지 말고 한국어 습니다체로 10줄 안에 답한다. 첫 줄은 반드시 '판정: PASS' 또는 '판정: FIX' 다. FIX 면 고칠 곳을 파일:함수 로 짚고 왜 데모가 깨지는지 한 문장씩 쓴다.
 
 [항목]
@@ -24,6 +25,9 @@ $ITEM
 
 [npm test 출력, 종료 코드 $TESTRC]
 $TEST
+
+[check-good 자동 점검 출력. FAIL 줄이 있으면 FIX 다]
+$GOODOUT
 
 [좋은 결과 기준, ralph/GOOD.md 2절. 이 항목에 해당하는 줄이 있으면 그 기준으로 본다]
 $GOOD
@@ -55,8 +59,9 @@ open(out,'w',encoding='utf-8').write(text)
 PY
 rm -f "$RAW"
 if [[ $rc -ne 0 || ! -s "$OUT" ]]; then echo "판정: SKIP (claude 호출 실패 exit $rc)" > "$OUT"; fi
-# 테스트가 깨졌는데 검토자가 PASS를 냈으면 테스트가 이긴다.
-if [[ $TESTRC -ne 0 ]] && ! head -1 "$OUT" | grep -q FIX; then
-  { echo "판정: FIX (npm test 종료 코드 $TESTRC, 출력은 $TESTLOG)"; tail -n +2 "$OUT"; } > "$OUT.tmp" && mv "$OUT.tmp" "$OUT"
+# 테스트나 check-good 이 깨졌는데 검토자가 FIX 를 안 냈으면 점검이 이긴다.
+GOODFAIL=$(printf "%s" "$GOODOUT" | grep -c "^FAIL")
+if [[ $TESTRC -ne 0 || $GOODFAIL -gt 0 ]] && ! head -1 "$OUT" | grep -q FIX; then
+  { echo "판정: FIX (npm test 종료 코드 $TESTRC, check-good FAIL $GOODFAIL 줄, 출력은 $TESTLOG)"; tail -n +2 "$OUT"; } > "$OUT.tmp" && mv "$OUT.tmp" "$OUT"
 fi
 head -1 "$OUT"
