@@ -329,6 +329,7 @@ function publishBoard(state) {
         ready: result?.ready ?? null, summary: String(result?.summary || '').slice(0, 300),
         checkGoodTail: read('check-good.log').trim().split('\n').slice(-3),
         npmTail: read('npm.log').split('\n').filter(line => /^(ℹ|#) (pass|fail)/.test(line)).slice(-2),
+        codexTokens: Number((/tokens used\s*\n\s*([\d,]+)/.exec(read('codex.log')) || [])[1]?.replace(/,/g, '') || 0) || null,
       });
     }
     const usage = existsSync(`${dir}/usage.jsonl`) ? readFileSync(`${dir}/usage.jsonl`, 'utf8').split('\n').filter(Boolean)

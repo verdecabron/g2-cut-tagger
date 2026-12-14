@@ -61,6 +61,17 @@ if (board) {
   reviewUsd = board.usd?.review || 0; termUsd = Object.entries(board.usd || {}).filter(([k]) => k !== 'review').reduce((s, [, v]) => s + v, 0);
 }
 const boardActive = board?.active ? `${board.active.item}번 · 시도 ${board.active.attempt}` : '';
+const builtAtIso = board?.builtAt || now.toISOString();
+const rounds = board?.rounds || [];
+const lastRound = rounds.at(-1);
+const tokensThis = lastRound?.codexTokens || 0, tokensAll = rounds.reduce((s, r) => s + (r.codexTokens || 0), 0);
+const totalUsd = reviewUsd + termUsd, perLoopUsd = lastLoop ? totalUsd / lastLoop : 0;
+const fixTwice = rounds.length >= 2 && rounds.at(-1).verdict === 'FIX' && rounds.at(-2).verdict === 'FIX' && rounds.at(-1).item === rounds.at(-2).item;
+const loopRunning = !!lastLoop && !loopDone;
+const warnings = [];
+if (impossibleAgent.length) warnings.push(`IMPOSSIBLE ${impossibleAgent.length}건: ${impossibleAgent[0].replace(/^- /, '').slice(0, 90)}`);
+if (fixTwice) warnings.push(`${lastRound.item}번 FIX 2연속 (루프 ${rounds.at(-2).round}·${lastRound.round}). 다음 바퀴에 IMPOSSIBLE로 넘어간다`);
+const short = (t, n) => t.length > n ? t.slice(0, n - 1) + '…' : t;
 
 // 역할별 "지금"
 const codexNow = loopDone ? `루프 끝 (${board?.status || ''})` : lastLoop ? `루프 ${lastLoop} · ${boardActive || (current ? `${current.no}번 ${current.text.slice(0, 40)}` : '남은 항목 없음')}` : '아직 시작 전 (11:30 예정)';
@@ -119,6 +130,8 @@ code{font-size:12.5px;background:var(--line);padding:0 4px}
 .tl li{margin-bottom:4px}.tl .codex::before{content:"Codex ";color:var(--red);font-weight:700}.tl .claude::before{content:"Claude ";color:var(--ok);font-weight:700}
 pre{background:var(--card);border:1px solid var(--line);padding:10px;font-size:12.5px;overflow:auto}
 .empty{color:var(--mute);font-style:normal}
+.warn{display:none;background:var(--red);color:#fff;font-weight:700;padding:10px 14px;margin:-8px 0 14px;border:2px solid var(--ink)}.warn.on{display:block}.warn div{font-weight:400;margin-top:2px}
+.clock{display:flex;gap:18px;flex-wrap:wrap;font-size:13px;color:var(--mute);margin:-8px 0 12px}.clock b{color:var(--ink)}.clock .late{color:var(--red);font-weight:900}
 .pipe{background:var(--card);border:2px solid var(--ink);padding:10px 12px;margin:10px 0 4px;overflow:auto}
 .pipe svg{width:100%;max-width:1140px;height:auto;display:block;font-family:inherit}
 .pipe .node rect{fill:var(--bg);stroke:var(--ink);stroke-width:2}.pipe .node text{fill:var(--ink);font-size:13px}.pipe .node .sub{fill:var(--mute);font-size:11px}
@@ -135,12 +148,14 @@ ul.files{columns:2;font-size:13px}ul.files li{list-style:none;color:var(--mute)}
 </style></head><body><main>
 <header><h1>컷 태거 랄프 루프 상황판</h1><small>빌드 ${kst} · 커밋 ${esc(commit)} ${esc(commitMsg.slice(0, 60))} · 2분마다 새로 고침 · <a href="https://github.com/verdecabron/g2-cut-tagger">저장소</a></small></header>
 
+<div id="warn" class="warn${warnings.length ? ' on' : ''}">${warnings.length ? '경고' : ''}${warnings.map(w => `<div>${esc(w)}</div>`).join('')}<div id="warn-stale" hidden></div></div>
+<div class="clock"><span>마지막 갱신 후 <b id="elapsed">계산 중</b></span><span>13:30 전환까지 <b id="until">계산 중</b></span><span>루프 ${loopRunning ? '가동 중' : loopDone ? '종료' : '시작 전'}</span></div>
 <div><b>에이전트 항목 ${agentDone}/${agent.length} (${pct}%)</b> · 사람 단계 ${humanDone}/${humanAll.length} · 루프 ${lastLoop}바퀴 · 검토 FIX ${fixCount}/${reviews.length}
 <div class="bar"><i style="width:${pct}%"></i></div></div>
 
 <div class="roles">
-<div class="role"><h2>Codex</h2><div class="who">구현. 한 바퀴에 항목 하나, 25분 상한, 샌드박스 안</div><div class="now">${esc(codexNow)}</div><div class="meta">끝낸 항목 ${agentDone} · 변경 기록 ${changelog.length}줄 · IMPOSSIBLE ${impossibleAgent.length}건</div></div>
-<div class="role"><h2>Claude</h2><div class="who">교차 검토(바퀴마다 diff와 테스트 출력), 용어 풀이와 풀었나 판정</div><div class="now">${esc(claudeNow)}</div><div class="meta">검토 ${reviews.length}회 (PASS ${reviews.filter(r => r.verdict === 'PASS').length} · FIX ${fixCount}) · 비용 검토 $${reviewUsd.toFixed(2)} + 용어 $${termUsd.toFixed(2)}</div></div>
+<div class="role"><h2>Codex</h2><div class="who">구현. 한 바퀴에 항목 하나, 25분 상한, 샌드박스 안</div><div class="now">${esc(codexNow)}</div><div class="meta">끝낸 항목 ${agentDone} · 변경 기록 ${changelog.length}줄 · IMPOSSIBLE ${impossibleAgent.length}건</div><div class="meta">토큰 이번 바퀴 ${tokensThis.toLocaleString('en-US')} · 누적 ${tokensAll.toLocaleString('en-US')}</div></div>
+<div class="role"><h2>Claude</h2><div class="who">교차 검토(바퀴마다 diff와 테스트 출력), 용어 풀이와 풀었나 판정</div><div class="now">${esc(claudeNow)}</div><div class="meta">검토 ${reviews.length}회 (PASS ${reviews.filter(r => r.verdict === 'PASS').length} · FIX ${fixCount}) · 비용 검토 $${reviewUsd.toFixed(2)} + 용어 $${termUsd.toFixed(2)} = $${totalUsd.toFixed(2)} · 바퀴당 $${perLoopUsd.toFixed(2)}</div></div>
 <div class="role"><h2>사람</h2><div class="who">바깥 루프. 제약을 정하고, 13:30에 읽고, 14:30에 멈추고, 제출한다</div><div class="now">${esc(humanNow)}</div><div class="meta">사람 단계 ${humanDone}/${humanAll.length}</div></div>
 </div>
 
@@ -148,9 +163,9 @@ ul.files{columns:2;font-size:13px}ul.files li{list-style:none;color:var(--mute)}
 <div class="pipe"><svg viewBox="0 0 1140 190" role="img" aria-label="루프 파이프라인">
 <defs><marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="currentColor"/></marker></defs>
 <g class="node${act('human')}" transform="translate(10,40)"><rect width="150" height="70" rx="3"/><text x="12" y="26">사람 · 바깥 루프</text><text class="sub" x="12" y="46">fix_plan 제약, 13:30 점검</text><text class="sub" x="12" y="62">14:30 STOP, 제출</text></g>
-<g class="node${act('codex')}" transform="translate(205,40)"><rect width="170" height="70" rx="3"/><text x="12" y="26">Codex · 구현</text><text class="sub" x="12" y="46">${esc(current ? current.no + '번 ' + current.text.slice(0, 16) : '남은 항목 없음')}</text><text class="sub" x="12" y="62">샌드박스, 25분 상한</text></g>
+<g class="node${act('codex')}" transform="translate(205,40)"><rect width="170" height="70" rx="3"/><text x="12" y="26">Codex · 구현</text><text class="sub" x="12" y="46">${esc(short(current ? current.no + '번 ' + current.text : '남은 항목 없음', 17))}</text><text class="sub" x="12" y="62">샌드박스, 25분 상한</text></g>
 <g class="node${act('test')}" transform="translate(420,40)"><rect width="150" height="70" rx="3"/><text x="12" y="26">npm test · check-good</text><text class="sub" x="12" y="46">GOOD.md 자동 점검</text><text class="sub" x="12" y="62">FAIL이면 같은 바퀴에서 고침</text></g>
-<g class="node${act('review')}" transform="translate(615,40)"><rect width="170" height="70" rx="3"/><text x="12" y="26">Claude · 교차 검토</text><text class="sub" x="12" y="46">diff + 테스트 출력 → PASS/FIX</text><text class="sub" x="12" y="62">FIX ${fixCount} / ${reviews.length}</text></g>
+<g class="node${act('review')}" transform="translate(615,40)"><rect width="170" height="70" rx="3"/><text x="12" y="26">Claude · 교차 검토</text><text class="sub" x="12" y="46">diff와 테스트 출력을 판정</text><text class="sub" x="12" y="62">FIX ${fixCount} / ${reviews.length}</text></g>
 <g class="node${act('push')}" transform="translate(830,40)"><rect width="130" height="70" rx="3"/><text x="12" y="26">커밋 · 푸시</text><text class="sub" x="12" y="46">바퀴마다 1커밋</text><text class="sub" x="12" y="62">${pushes}회</text></g>
 <g class="node" transform="translate(1000,40)"><rect width="130" height="70" rx="3"/><text x="12" y="26">Vercel 상황판</text><text class="sub" x="12" y="46">이 페이지</text><text class="sub" x="12" y="62">2분 안 갱신</text></g>
 <path class="edge" d="M160 75H203"/><path class="edge" d="M375 75H418"/><path class="edge" d="M570 75H613"/><path class="edge" d="M785 75H828"/><path class="edge" d="M960 75H998"/>
@@ -173,6 +188,24 @@ ul.files{columns:2;font-size:13px}ul.files li{list-style:none;color:var(--mute)}
 <div><h2 class="sec">사람 단계</h2>${humanBlocks}
 <h2 class="sec">loop.log 끝</h2><pre>${esc(logTail.join('\n') || '(비어 있음)')}</pre></div>
 </div>
+<script>
+(function(){
+  var built=new Date(${JSON.stringify(builtAtIso)}).getTime(), running=${loopRunning ? 'true' : 'false'};
+  var el=document.getElementById('elapsed'), un=document.getElementById('until'), warn=document.getElementById('warn'), stale=document.getElementById('warn-stale');
+  function kstParts(d){ var k=new Date(d.getTime()+9*3600e3); return {h:k.getUTCHours(), m:k.getUTCMinutes(), day:k.toISOString().slice(0,10)}; }
+  function tick(){
+    var now=new Date(), mins=Math.max(0,Math.floor((now.getTime()-built)/60000));
+    el.textContent=(mins>=60?Math.floor(mins/60)+'시간 ':'')+(mins%60)+'분 경과';
+    var p=kstParts(now), afterStart=(p.h>11)||(p.h===11&&p.m>=30), late=running&&afterStart&&mins>=30;
+    el.className=late?'late':'';
+    stale.hidden=!late; stale.textContent=late?'루프 가동 중인데 '+mins+'분째 갱신이 없다. 노트북을 본다(가재 탈).':'';
+    if(late) warn.classList.add('on'); else if(!${warnings.length ? 'true' : 'false'}) warn.classList.remove('on');
+    var target=new Date(p.day+'T13:30:00+09:00').getTime(), left=Math.floor((target-now.getTime())/60000);
+    un.textContent=left>0?(Math.floor(left/60)+'시간 '+(left%60)+'분'):'지남 (5·6 전환)';
+  }
+  tick(); setInterval(tick,30000);
+})();
+</script>
 </main></body></html>`;
 mkdirSync('status', { recursive: true });
 writeFileSync('status/index.html', html);
