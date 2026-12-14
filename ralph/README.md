@@ -33,3 +33,4 @@ cd ~/samdu34/g2-hackathon && caffeinate -dims ralph/loop.sh
 
 ## 상황판
 `node tools/build-status.mjs`가 `ralph/`의 파일들을 읽어 `status/index.html`을 만든다. Vercel(개인, verdecabron)이 푸시마다 빌드한다. `loop.sh`가 바퀴 끝에 커밋·푸시하므로 루프 중에도 갱신된다. 역할 셋(Codex 구현, Claude 검토, 사람 바깥 루프)이 지금 무엇을 하는지, 항목 몇 개가 끝났는지, 검토 판정과 비용, decisions·IMPOSSIBLE을 보여 준다.
+- 상황판 URL: https://g2-cut-tagger-status.vercel.app (개인 Vercel, 12/14 밤 연결. main 푸시마다 빌드, 비공개 아님)

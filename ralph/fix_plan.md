@@ -44,6 +44,7 @@
 - [ ] 개발자 모드 QR 허용 여부를 묻는다. 창구는 Discord #운영-질문이다(12/14 FAQ: 팀명·자리·해 본 일을 적는다. API 키와 수정 링크는 가린다). 현장 코치 유승호 님에게 직접 물어도 된다. 답을 `docs/00-brief.md`에 적는다.
 - [ ] 첫 프롬프트를 고정한다. 백업 커밋 뒤 `git add ralph docs demo/galloa-events.json demo/audio-transcript.txt app/scenes.txt && git commit -m "첫 프롬프트: 컷 태거 fix_plan·PROMPT"`. 심사자가 첫 프롬프트와 그 변화를 묻는다(`docs/04-ralphthon.md` 5절). 13:30 뒤 PROMPT나 fix_plan을 고치면 그때마다 커밋해 변화가 git log에 남게 한다.
 - [x] GitHub 공개 저장소 https://github.com/verdecabron/g2-cut-tagger 에 푸시 완료(12/14 밤). 제출 링크의 '저장소'가 이것입니다. 루프 중 커밋은 에이전트가 하지 않으니 13:30 뒤 사람이 `git add -A && git commit && git push`로 올립니다.
+- [ ] 상황판 https://g2-cut-tagger-status.vercel.app 을 폰에서 연다. 루프가 바퀴마다 푸시하면 2분 안에 갱신된다. 사람은 노트북 대신 이걸 본다.
 - [ ] `caffeinate -dims ralph/loop.sh` 시작. 11:30 전에 루프 1번이 돌기 시작하는 것까지 본다.
 
 ## 에이전트 단계
