@@ -1,6 +1,6 @@
 # 포스터 초안
 
-두 가지가 있습니다. 둘 다 1920×1080이고 HTML을 고친 뒤 아래 명령으로 다시 렌더합니다.
+제출용은 `poster-retro-draft.png`로 확정했습니다(12/14 밤). 둘 다 1920×1080이고 HTML을 고친 뒤 아래 명령으로 다시 렌더합니다.
 
 - `poster-retro-draft.png` ← `poster-retro.html`: Codex가 12/14 오후 만든 복고풍 포스터(`codex/retro-desk-glasses.png`)를 왼쪽에 그대로 두고 오른쪽에 컷 태거 문안을 같은 결로 붙인 것.
 - `poster-draft.png` ← `poster.html`: 어두운 바탕에 안경 화면 모형을 넣은 것.

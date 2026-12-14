@@ -57,11 +57,11 @@
 - [ ] 13:30 `decisions.md`와 `loop.log` 끝부분을 읽는다. 막힌 항목은 표를 고쳐 루프를 다시 시작한다.
 - [ ] 13:45 Premiere에서 파일 > 가져오기로 `out/<session_id>/markers.xml`을 열어 마커가 든 시퀀스가 생기는지 1회 확인한다(12/14 밤 견본으로 검증한 경로. CSV는 Premiere가 마커로 못 읽는다). 안 되면 XML과 견본 `demo/premiere-roundtrip/tagger-markers-sample.xml`의 차이를 `decisions.md`에 적고 2번 항목을 다시 연다.
 - [ ] 14:30 `touch ralph/STOP`. `rehearsal/tagger-demo/README.md`의 기동 순서대로 실물(또는 시뮬레이터)에서 데모 순서를 한 번 끝까지 돌린다.
-- [ ] 14:45 포스터(16:9, 초안 둘이 12/14 밤에 있음: `rehearsal/poster/poster-retro-draft.png`(Codex 복고풍 포스터 왼쪽+컷 태거 문안)와 `poster-draft.png`(어두운 바탕). 고치려면 `poster.html`을 고치고 같은 폴더 README의 명령으로 다시 렌더)와 `ralph/submission.md`를 ralphthon.org/physical/submit 초안에 저장한다. 시연 캡처 링크는 `ralph/demo-*.png` 넷 또는 `docs/09` 아티팩트.
+- [ ] 14:45 포스터는 `rehearsal/poster/poster-retro-draft.png`(복고풍, 12/14 밤 확정)를 그대로 올린다. 고칠 일이 생기면 `poster-retro.html`을 고치고 같은 폴더 README의 명령으로 다시 렌더한다. `ralph/submission.md`를 ralphthon.org/physical/submit 초안에 저장한다.
 - [ ] 15:15 제출. 링크 3개는 저장소, 시연 캡처, 결정 브리프.
 
 ## 하지 않는 것
 
 - 오디오 파형 싱크, 클라우드 STT, 안경·폰 마이크 경로, BLE 직접 제어, Premiere CEP 패널 신규 개발, RETAKE·CG 태그, 더블탭·롱프레스, 모션·용어 카드 자동 생성, tags.json에서 blocks.json 변환(다음 주).
 - 無뚝뚝 코드 수정. `app/src/main.js`, `app/src/repeat*.js`, `app/src/question.js`, `app/vite.config.js`는 읽기만 한다.
-- 포스터 이미지 손질. 초안은 `rehearsal/poster/poster-draft.png`에 있고 사람이 고른다.
+- 포스터 이미지 제작. `rehearsal/poster/poster-retro-draft.png`로 확정했다. 루프는 건드리지 않는다.
