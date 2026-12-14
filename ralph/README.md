@@ -30,3 +30,6 @@ cd ~/samdu34/g2-hackathon && caffeinate -dims ralph/loop.sh
 ## 사용량 기록
 
 `ralph/usage.jsonl`에 Claude API 호출 한 건이 한 줄입니다(`tools/claude-review.sh`와 4b 용어 풀이가 적습니다). Claude Code 옆 패널(`/g2-usage`)이 30초마다 이 파일과 `loop.log`를 읽어 남은 크레딧과 Codex 루프 토큰을 보여 줍니다. 기준 잔액은 12/14 19:20 실측 97.05달러입니다.
+
+## 상황판
+`node tools/build-status.mjs`가 `ralph/`의 파일들을 읽어 `status/index.html`을 만든다. Vercel(개인, verdecabron)이 푸시마다 빌드한다. `loop.sh`가 바퀴 끝에 커밋·푸시하므로 루프 중에도 갱신된다. 역할 셋(Codex 구현, Claude 검토, 사람 바깥 루프)이 지금 무엇을 하는지, 항목 몇 개가 끝났는지, 검토 판정과 비용, decisions·IMPOSSIBLE을 보여 준다.

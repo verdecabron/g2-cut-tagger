@@ -22,6 +22,10 @@ for ((i=1; i<=MAX; i++)); do
   rc=$?
   # 샌드박스 밖에서 Claude 교차 검토. 키는 app/.env.local 에서만 읽고 결과는 ralph/reviews/loop-N.md
   echo "$(date '+%H:%M:%S') 루프 $i Claude 검토: $(tools/claude-review.sh "$i" 2>/dev/null)" | tee -a "$LOG"
+  # 바퀴마다 커밋·푸시. 검토자가 다음 바퀴에 그 바퀴 변경만 보고, 상황판(Vercel)이 푸시로 갱신된다. 실패해도 루프는 계속.
+  git add -A -- . ':!ralph/loop.log' ':!app/dist' ':!out' >/dev/null 2>&1
+  git -c user.name=ralph-loop -c user.email=ralph-loop@local commit -q -m "루프 $i: $(grep -E '^\| \[x\]' ralph/fix_plan.md | tail -1 | cut -d'|' -f3 | cut -c1-60)" >/dev/null 2>&1 && gtimeout 60 git push -q origin HEAD >/dev/null 2>&1 \
+    && echo "$(date '+%H:%M:%S') 루프 $i 커밋·푸시" | tee -a "$LOG" || echo "$(date '+%H:%M:%S') 루프 $i 커밋 없음 또는 푸시 실패" | tee -a "$LOG"
   if [[ $rc -eq 124 ]]; then echo "$(date '+%H:%M:%S') 루프 $i 25분 상한으로 중단, 다음 루프가 decisions.md를 읽음" | tee -a "$LOG"; fi
   echo "$(date '+%H:%M:%S') 루프 $i 끝 (exit $rc)" | tee -a "$LOG"
   sleep 5

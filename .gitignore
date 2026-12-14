@@ -12,3 +12,4 @@ demo/*.wav
 .claude/
 reference/
 docs/research/samples/
+status/
