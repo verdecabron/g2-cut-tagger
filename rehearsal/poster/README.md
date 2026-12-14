@@ -23,3 +23,5 @@ cd ~/samdu34/g2-hackathon/rehearsal/poster && "/Applications/Google Chrome.app/C
 - 제출 확정(12/14 21:05): `poster-submit.webp` 애니메이션 WebP 1.47MB, 20프레임, 無편집 5초 → 無뚝뚝 2.5초 → 無편집. 예비는 `poster-retro-draft.jpg`. 다시 만들기: 이 README 위의 v7 절차로 PNG 렌더 뒤 anim 스크립트(fix_plan 14:45 참고).
 - v8(12/14 21:15): 제목 한 줄, 아래 요소 확대(큰 문장 50px·설명 26px·카드 36px·띠 22px). WebP 다시 생성.
 - v9(12/14 21:55): 본문·띠 문장 매끄럽게(설명 4줄, 띠 3줄). WebP·JPG 재생성.
+
+- v10(12/14 밤): 역할 목표 분리에 맞춰 문안 수정. 설명문의 용어 문장을 호스트 안경으로, 띠 둘째 칸을 「오늘 12/15 · 호스트 모드」로. 정지 이미지와 `poster-submit.webp`(13프레임, 1.55MB, 無편집 5초 → 교차 0.5초 → 無뚝뚝 2.5초 → 교차)를 다시 만들었다. Pillow는 CLT python3에 있다.
