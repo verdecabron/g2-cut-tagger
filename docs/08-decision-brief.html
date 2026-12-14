@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>랄프톤 출품작 결정 브리프: 無뚝뚝 vs 촬영장 컷 태거</title>
+<meta name="claude:search" content="해커톤 출품작 두 안을 비교한 결정 브리프 페이지입니다. 세 AI 자문의 의견 표, 심사 항목별 예상 점수, 확정한 제스처와 태그, 위험과 대책, 오늘 밤과 내일 할 일 목록을 읽습니다. 흰 바탕에 표와 카드로 된 한국어 문서이며 의사결정 메모, 비교표라고도 부릅니다.">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/static/pretendard.css">
+<style>
+  :root { --ink: #1b1b1f; --mute: #5f6368; --line: #e3e3e8; --bg: #fafafa; --card: #ffffff; --a: #2b4c7e; --b: #b5551d; --ok: #2e7d32; --warn: #b26a00; }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--ink); font-family: Pretendard, -apple-system, "Apple SD Gothic Neo", sans-serif; line-height: 1.65; font-size: 16px; }
+  main { max-width: 860px; margin: 0 auto; padding: 48px 24px 96px; }
+  header { border-bottom: 1px solid var(--line); padding-bottom: 20px; margin-bottom: 32px; }
+  .kicker { color: var(--mute); font-size: 14px; letter-spacing: .02em; }
+  h1 { font-size: 28px; line-height: 1.3; margin: 8px 0 12px; font-weight: 700; }
+  h2 { font-size: 20px; margin: 44px 0 14px; padding-top: 8px; font-weight: 700; }
+  h3 { font-size: 16px; margin: 20px 0 8px; font-weight: 700; }
+  p { margin: 0 0 12px; }
+  .lead { font-size: 17px; }
+  .verdict { background: var(--card); border: 1px solid var(--line); border-left: 4px solid var(--a); border-radius: 8px; padding: 18px 20px; margin: 16px 0 8px; }
+  .verdict strong { display: block; font-size: 17px; margin-bottom: 6px; }
+  table { width: 100%; border-collapse: collapse; background: var(--card); border: 1px solid var(--line); border-radius: 8px; overflow: hidden; font-size: 15px; margin: 12px 0 18px; }
+  th, td { padding: 10px 12px; border-bottom: 1px solid var(--line); vertical-align: top; text-align: left; }
+  th { background: #f3f4f7; font-weight: 600; color: var(--mute); font-size: 13px; }
+  tr:last-child td { border-bottom: 0; }
+  td.num { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin: 12px 0 18px; }
+  @media (max-width: 640px) { .grid { grid-template-columns: 1fr; } }
+  .card { background: var(--card); border: 1px solid var(--line); border-radius: 8px; padding: 16px 18px; }
+  .card h3 { margin-top: 0; }
+  .card.a h3 { color: var(--a); } .card.b h3 { color: var(--b); }
+  ul, ol { margin: 0 0 12px; padding-left: 22px; }
+  li { margin-bottom: 6px; }
+  .tag { display: inline-block; font-size: 12px; padding: 2px 8px; border-radius: 999px; background: #eef1f6; color: var(--a); margin-right: 6px; font-weight: 600; }
+  .tag.warn { background: #fff4e0; color: var(--warn); }
+  .tag.ok { background: #e8f5e9; color: var(--ok); }
+  .quote { border-left: 3px solid var(--line); padding: 4px 14px; color: var(--ink); margin: 10px 0 14px; background: var(--card); border-radius: 0 6px 6px 0; }
+  .small { color: var(--mute); font-size: 14px; }
+  .steps li { margin-bottom: 10px; }
+  footer { margin-top: 56px; padding-top: 16px; border-top: 1px solid var(--line); color: var(--mute); font-size: 13px; }
+</style>
+</head>
+<body>
+<main>
+<header>
+  <div class="kicker">2026-12-15 BOLD SEOUL 랄프톤 · 트랙 3 G2 Studio · 작성 2026-12-14</div>
+  <h1>출품작 결정 브리프: 無뚝뚝을 유지할까, 촬영장 컷 태거로 갈아탈까</h1>
+  <p class="lead">피클, Codex, vooy 세 자문의 답과 제 판단을 한 장으로 모았습니다. 12:40에 컷 태거로 결정했고 <code>ralph/fix_plan.md</code>를 그 기준으로 다시 썼습니다.</p>
+</header>
+
+<h2>결론</h2>
+<div class="verdict">
+  <strong>세 자문 모두 컷 태거 쪽입니다. vooy의 조건이던 종단 테스트는 12:14에 통과로 판단했습니다.</strong>
+  Codex가 공식 시뮬레이터에서 두 번 돌려 탭 한 번이 릴레이에 시각과 함께 찍히고 Premiere 마커 CSV가 나왔습니다. 마커가 한 프레임(32~35ms) 늦게 찍힌 것은 릴레이 수신 시각을 쓴 탓이라, 보내는 쪽 시각을 payload에 넣으면 사라집니다. 사람 반응 300~500ms와 컷편집의 0.3초 패딩에 비하면 두 자릿수 작은 오차입니다.<br><br>
+  점수 차이는 작고 B안의 분산이 큽니다. 그래서 결정 기준은 점수가 아니라 내일 아침 데모가 터지느냐입니다. 제 권고는 오늘 밤 종단 테스트를 돌려 탭 한 번이 시각과 함께 노트북에 찍히고 Premiere 마커가 프레임에 맞으면 B로, 안 맞으면 A에 심사위원 인터뷰 연출을 얹는 것입니다. 어느 쪽이든 無뚝뚝 0단계는 내일 아침 첫 커밋으로 잠가 백업선으로 둡니다.
+</div>
+
+<h2>두 안</h2>
+<div class="grid">
+  <div class="card a">
+    <h3>A안 無뚝뚝 (현재 출품작)</h3>
+    <p>사람을 기억하는 안경입니다. 지인과 대화할 때 지난번에 그 사람이 말한 것을 떠올려 다음 질문 한 줄을 띄우고, 쓰면 탭으로 저장합니다.</p>
+    <p class="small">있는 것: 사양, 테스트 14개, 가상 대화 파일럿 25분, 시뮬레이터 재생 스크립트.<br>약점: 상대 음성을 실시간으로 못 들어 데모 때 가상 대사를 입력해야 합니다. 안경 해커톤에서 흔한 유형입니다.</p>
+  </div>
+  <div class="card b">
+    <h3>B안 촬영장 라이브 컷 태거</h3>
+    <p>PD가 촬영 중 안경 탭으로 OK 테이크와 강조 문장을 표시하면 노트북 릴레이가 타임코드를 붙여 Premiere 마커 CSV와 JSON으로 떨어뜨리고, 기존 AI 1차 편집과 현준님 CEP 패널이 그걸 읽어 1차 컷을 만듭니다.</p>
+    <p class="small">있는 것: 아이디어와 설계, 無뚝뚝의 릴레이·화면·시뮬레이터 틀 일부.<br>약점: 코드 0. 타임코드 오프셋이 조용히 틀릴 수 있습니다.</p>
+  </div>
+</div>
+
+<h2>세 자문 비교</h2>
+<table>
+  <tr><th style="width:18%"></th><th>피클</th><th>Codex</th><th>vooy</th></tr>
+  <tr><td>선택</td><td>B 전환</td><td>B 전환</td><td>조건부 B. 오늘 밤 종단 테스트에서 t0가 맞으면 B, 아니면 A에 심사위원 인터뷰 연출</td></tr>
+  <tr><td>근거</td><td>음성 인식 없이 0.1초 탭과 마커 즉시 반영이라 데모가 안 터지고, 현업 PD의 서사와 ROI가 강함</td><td>라이브 데모에서 탭과 마커의 즉각적 결과가 강하고, 촬영 현장의 판단을 편집에 넘기는 용도가 분명함</td><td>B가 데모·창의·임팩트에서 이기지만 하네스에서 지고, 격차는 심사위원 한 명의 점심 기분보다 작음</td></tr>
+  <tr><td>제스처</td><td>5개 (롱프레스 REC, 싱글탭 PICK, 더블탭 RETAKE, 스와이프 CG·POINT)</td><td>더블탭은 화면 종료로 동작할 수 있고, 공식 시뮬레이터 자동화는 롱프레스를 넣지 못한다고 경고</td><td>2~3개. PD가 현장에서 안정적으로 누를 수 있는 건 둘, 잘 굴러가면 셋</td></tr>
+  <tr><td>최대 위험</td><td>오디오 파형 싱크 (그래서 버림)</td><td>롱프레스·더블탭 실제 동작, Premiere CSV 임포트와 멀티캠 동기 미검증</td><td>타임코드 오프셋. 데모는 멀쩡해 보이는데 마커가 1~5초 어긋나 떨어지는 조용한 실패</td></tr>
+  <tr><td>특기</td><td>Premiere 마커 CSV 규격과 tags.json 필드, 3분 데모 대본</td><td>재사용 가능한 파일과 함수 목록, SDK 정식 이벤트 이름</td><td>항목별 점수표, 스톱워치 반박 문장, A안 데모 연출</td></tr>
+</table>
+
+<h3>vooy의 항목별 예상 점수</h3>
+<table>
+  <tr><th>항목</th><th class="num">A안 無뚝뚝</th><th class="num">B안 컷 태거</th><th>메모</th></tr>
+  <tr><td>라이브 데모 35</td><td class="num">24~26</td><td class="num">20~28</td><td>A는 가상 대사 입력이 들키는 순간 깨집니다. B는 편차가 큽니다</td></tr>
+  <tr><td>창의 25</td><td class="num">14~16</td><td class="num">17~19</td><td>기준은 "안경이라서만 보이는 능력을 보여줬나"입니다. B도 스톱워치로 읽히면 깎입니다</td></tr>
+  <tr><td>비즈니스 임팩트 20</td><td class="num">10~12</td><td class="num">14~16</td><td>"3시간 분량, 태그 8개, 1차 컷" 절감 수치 한 줄에서 나옵니다</td></tr>
+  <tr><td>하네스 엔지니어링 20</td><td class="num">15~16</td><td class="num">9~11</td><td>A는 사양과 테스트 14개가 점수가 됩니다. B는 코드 0입니다</td></tr>
+  <tr><td><strong>합계</strong></td><td class="num"><strong>65 안팎</strong></td><td class="num"><strong>62~71</strong></td><td>기대값은 B가 높고 분산도 큽니다</td></tr>
+</table>
+
+<h2>세 답을 합치면 설계가 좁혀집니다</h2>
+<p>vooy가 태그를 둘로 줄이자 Codex가 경고한 더블탭과 롱프레스 문제가 함께 사라집니다. 테이크 경계까지 셋으로 가더라도 스크롤 아래에 두면 시뮬레이터 자동화로 전부 재생할 수 있습니다.</p>
+<table>
+  <tr><th>제스처</th><th>SDK 이벤트</th><th>태그</th><th>뜻</th></tr>
+  <tr><td>싱글탭</td><td>CLICK_EVENT</td><td><span class="tag ok">PICK</span></td><td>이번 테이크가 진짜. 가장 자주 쓰니 가장 싼 제스처</td></tr>
+  <tr><td>스크롤 위</td><td>SCROLL_TOP_EVENT</td><td><span class="tag ok">POINT</span></td><td>이 문장 강조 자막. 쇼츠와 직결되는 가장 가치 높은 태그</td></tr>
+  <tr><td>스크롤 아래</td><td>SCROLL_BOTTOM_EVENT</td><td><span class="tag">TAKE</span></td><td>테이크 경계 겸 t0. 첫 실전에서는 없이 시작해도 됩니다</td></tr>
+  <tr><td>더블탭, 롱프레스</td><td>DOUBLE_CLICK_EVENT, LONG_PRESS_EVENT</td><td><span class="tag warn">쓰지 않음</span></td><td>화면 종료 가능성, 시뮬레이터 미지원</td></tr>
+</table>
+<p class="small">뺀 태그: RETAKE는 "PICK 안 찍힌 테이크"로 정의하면 제스처가 필요 없습니다. CG는 편집실 결정이고 POINT가 후보 위치를 겸합니다.</p>
+
+<h3>스톱워치 반박 한 문장 (vooy)</h3>
+<div class="quote">"촬영 중 PD의 두 손과 두 눈은 이미 예약되어 있어서, 기록은 시선도 손도 쓰지 않는 탭으로만 가능하기 때문입니다."</div>
+<p class="small">뒤에 붙일 두 가지: 스톱워치는 판단 뒤 화면을 보고 손을 움직이는 1~2초 지연이 있고, 전담 사람이 필요합니다. 안경은 테이크를 판단하는 사람이 그 판단을 그대로 흘려 보냅니다.</p>
+
+<h2>위험과 대책</h2>
+<table>
+  <tr><th>위험</th><th>누가</th><th>대책</th></tr>
+  <tr><td>타임코드 오프셋이 조용히 틀림</td><td>vooy</td><td>데모 카메라 fps와 드롭프레임 고정. 오늘 밤 슬레이트 1회로 마커가 프레임 단위로 맞는지 눈으로 확인. 데모에서는 태깅과 마커 생성까지만 라이브, Premiere 임포트는 미리 검증한 CSV</td></tr>
+  <tr><td>3캠 멀티캠 동기</td><td>피클, vooy</td><td>A캠 녹화 직후 슬레이트 순간을 t0로. 나머지 캠은 AI 1차 편집이 이미 하는 오디오 싱크로 따라옴. 같은 session_id로 파일과 출력 폴더를 묶음</td></tr>
+  <tr><td>현장 네트워크</td><td>vooy</td><td>행사장 와이파이 대신 휴대폰 핫스팟. 터지면 바로 보여서 5분 안에 우회</td></tr>
+  <tr><td>실물 G2 미배정</td><td>공통</td><td>공식 시뮬레이터 창을 노트북 상단에 띄우고 키보드로 태그. 심사위원에게는 화면 HUD가 더 잘 전달됨</td></tr>
+  <tr><td>하네스 점수</td><td>vooy</td><td>無뚝뚝의 시뮬레이터 검증 틀을 기존으로 표기해 재사용. 당일 changelog로 신규 부분을 분리</td></tr>
+</table>
+
+<h2>오늘 밤 할 일</h2>
+<ol class="steps">
+  <li><strong>10분 종단 테스트 (완료, 12:14).</strong> 탭 기록과 CSV 생성은 됐고 프레임은 한 칸 늦었습니다. 원인은 릴레이 수신 시각 사용이며, 보내는 쪽 시각을 payload에 넣는 수정이 fix_plan 첫 항목이 됩니다. 기록은 <code>rehearsal/pick-frame-probe/README.md</code>.</li>
+  <li><strong>B로 가면 fix_plan을 다시 씁니다.</strong> 사람 단계에 "싱글탭·스크롤 실제 동작 확인"을 넣고, 에이전트 단계는 안경 웹앱 한 파일과 릴레이 서버 한 파일, CSV·JSON 저장, 시뮬레이터 재생 순으로 바꿉니다.</li>
+  <li><strong>코드 외 준비 셋 (vooy).</strong> 3분 데모 대본과 실패 시 예비 경로, 데모 카메라 fps 고정과 슬레이트 테스트 클립, 약들약 원본 클립 하나와 절감 수치 한 줄.</li>
+  <li><strong>A로 남으면</strong> 체크인 때 심사위원 한 명을 3분 인터뷰해 앱에 실제 저장하고, 데모 마지막 1분에 그 사람을 불러 회상 질문을 띄우는 2박자 대본을 씁니다. 역할극을 안 해 주면 "제가 들은 걸 요약 저장합니다"라고 한정을 밝힙니다.</li>
+</ol>
+
+<h2>내일 순서 (공식 일정 기준)</h2>
+<table>
+  <tr><th style="width:22%">시각</th><th>할 일</th></tr>
+  <tr><td>08:30</td><td>체크인. 승인 메일 제시. Codex 로그인과 사용량, 핫스팟 확인</td></tr>
+  <tr><td>10:30~11:20</td><td>실물 G2 배정 확인과 제스처 동작 확인. 無뚝뚝 0단계 첫 커밋. 트랙 3 코치에게 개발자 모드 QR 확인. 루프 시작</td></tr>
+  <tr><td>11:30~13:30</td><td>랍스터 룰. 노트북에 손대지 않습니다. 루프가 계획의 앞 항목을 돕니다</td></tr>
+  <tr><td>13:30</td><td>decisions.md와 loop.log 끝부분을 읽고 막힌 항목을 고쳐 다시 시작</td></tr>
+  <tr><td>14:30</td><td>루프 정지. 시연 흐름과 설명문 확인. 실물 또는 시뮬레이터에서 한 번 돌림</td></tr>
+  <tr><td>15:30</td><td>제출 마감 (서버 시각). 포스터 16:9, 설명 3000자, 기존과 신규 구분 표기</td></tr>
+  <tr><td>16:00~16:55</td><td>트랙 3 심사 (A조, B조 예정)</td></tr>
+</table>
+
+<footer>
+  출처: 피클 대화 2026-12-14 11:00~11:25, Codex 읽기 전용 실행(저장소 코드와 SDK 선언 파일 확인), vooy 답변 11:31. 원문과 세부는 <code>docs/06-shoot-to-cut-idea.md</code> 1~12절, 당일 루프 파일은 <code>ralph/</code> 폴더에 있습니다.
+</footer>
+</main>
+</body>
+</html>

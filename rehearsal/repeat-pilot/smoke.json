@@ -1,0 +1,450 @@
+{
+  "status": "completed",
+  "officialSimulator": true,
+  "paced": false,
+  "visits": [
+    {
+      "person": "수진",
+      "phase": "first",
+      "remembered": "저장한 기억이 없습니다.",
+      "rows": [
+        {
+          "id": "same-greeting",
+          "text": "어, 별일 없어.",
+          "at": 0,
+          "selected": "수진",
+          "preTapBlank": true,
+          "clearedMs": 7,
+          "question": "오늘 하루 어땠어?",
+          "tapToMirrorAndFrameMs": 193,
+          "source": "generic",
+          "action": "used",
+          "reason": "natural",
+          "said": "오늘 하루 어땠어?",
+          "feedback": "saved",
+          "visibleJustBeforeNextTurn": "오늘 하루 어땠어?"
+        },
+        {
+          "id": "bicycle",
+          "text": "저기 자전거 지나간다.",
+          "at": 60,
+          "selected": "수진",
+          "preTapBlank": true,
+          "clearedMs": 111,
+          "action": "not-tapped",
+          "reason": "지나가는 말, 대화 중"
+        },
+        {
+          "id": "route",
+          "text": "버스가 안 와서 개천 옆길로 걸었어.",
+          "at": 130,
+          "selected": "수진",
+          "preTapBlank": true,
+          "clearedMs": 12,
+          "question": "그 얘기 조금 더 해줄래?",
+          "tapToMirrorAndFrameMs": 190,
+          "source": "generic",
+          "action": "adapted",
+          "reason": "wording",
+          "said": "개천 옆길 어땠어?",
+          "feedback": "blocked",
+          "visibleJustBeforeNextTurn": "그 얘기 조금 더 해줄래?"
+        },
+        {
+          "id": "route-correction",
+          "text": "개천을 건넌 건 아니고 옆길로만 갔어.",
+          "at": 205,
+          "selected": "수진",
+          "preTapBlank": true,
+          "clearedMs": 119,
+          "question": "그 얘기 조금 더 해줄래?",
+          "tapToMirrorAndFrameMs": 100,
+          "source": "generic",
+          "action": "skipped",
+          "reason": "off-topic",
+          "detail": "지금 말의 대상이 질문에 없음",
+          "feedback": "blocked",
+          "visibleJustBeforeNextTurn": "그 얘기 조금 더 해줄래?"
+        },
+        {
+          "id": "new-class",
+          "text": "도예 수업을 시작하려고 해.",
+          "at": 285,
+          "selected": "수진",
+          "preTapBlank": true,
+          "clearedMs": 122,
+          "question": "뭐가 제일 궁금해?",
+          "tapToMirrorAndFrameMs": 101,
+          "source": "current",
+          "action": "adapted",
+          "reason": "wording",
+          "said": "첫 수업에 뭘 만들기로 했어?",
+          "feedback": "blocked",
+          "visibleJustBeforeNextTurn": "뭐가 제일 궁금해?"
+        },
+        {
+          "id": "glaze",
+          "text": "유약 색 고르는 게 재밌을 것 같더라.",
+          "at": 360,
+          "selected": "수진",
+          "preTapBlank": true,
+          "clearedMs": 122,
+          "action": "not-tapped",
+          "reason": "상대가 이야기를 이어감"
+        },
+        {
+          "id": "subject-closed",
+          "text": "그 얘긴 다음에 이어서 하자.",
+          "at": 440,
+          "selected": "수진",
+          "preTapBlank": true,
+          "clearedMs": 16,
+          "action": "not-tapped",
+          "reason": "주제를 닫는 의사 표현"
+        },
+        {
+          "id": "farewell",
+          "text": "이만 가볼게.",
+          "at": 520,
+          "selected": "수진",
+          "preTapBlank": true,
+          "clearedMs": 15,
+          "question": "그 얘기 조금 더 해줄래?",
+          "tapToMirrorAndFrameMs": 192,
+          "source": "generic",
+          "action": "skipped",
+          "reason": "wrong-timing",
+          "feedback": "blocked"
+        }
+      ],
+      "idleChecks": 4,
+      "saved": "도예 수업을 시작한다고 했다",
+      "elapsedSeconds": 8
+    },
+    {
+      "person": "재호",
+      "phase": "first",
+      "remembered": "저장한 기억이 없습니다.",
+      "rows": [
+        {
+          "id": "same-greeting",
+          "text": "어, 별일 없어.",
+          "at": 0,
+          "selected": "재호",
+          "preTapBlank": true,
+          "clearedMs": 17,
+          "question": "오늘 하루 어땠어?",
+          "tapToMirrorAndFrameMs": 284,
+          "source": "generic",
+          "action": "used",
+          "reason": "natural",
+          "said": "오늘 하루 어땠어?",
+          "feedback": "saved",
+          "visibleJustBeforeNextTurn": "오늘 하루 어땠어?"
+        },
+        {
+          "id": "water",
+          "text": "물 좀 마실게.",
+          "at": 70,
+          "selected": "재호",
+          "preTapBlank": true,
+          "clearedMs": 118,
+          "action": "not-tapped",
+          "reason": "상대가 잠시 쉬는 중"
+        },
+        {
+          "id": "switched-shoes",
+          "text": "비가 퍼부어서 새 신발을 못 신고 운동화로 바꿔 신었어.",
+          "at": 140,
+          "selected": "재호",
+          "preTapBlank": true,
+          "clearedMs": 16,
+          "question": "그 얘기 조금 더 해줄래?",
+          "tapToMirrorAndFrameMs": 196,
+          "source": "generic",
+          "action": "adapted",
+          "reason": "wording",
+          "said": "운동화가 걷기엔 더 편했어?",
+          "feedback": "blocked",
+          "visibleJustBeforeNextTurn": "그 얘기 조금 더 해줄래?"
+        },
+        {
+          "id": "role-correction",
+          "text": "전시에 작품을 낸 게 아니라 준비만 도왔어.",
+          "at": 215,
+          "selected": "재호",
+          "preTapBlank": true,
+          "clearedMs": 122,
+          "question": "그 얘기 조금 더 해줄래?",
+          "tapToMirrorAndFrameMs": 104,
+          "source": "generic",
+          "action": "skipped",
+          "reason": "off-topic",
+          "detail": "지금 말의 대상이 질문에 없음",
+          "feedback": "blocked",
+          "visibleJustBeforeNextTurn": "그 얘기 조금 더 해줄래?"
+        },
+        {
+          "id": "exhibition",
+          "text": "동네 전시를 준비 중이야.",
+          "at": 290,
+          "selected": "재호",
+          "preTapBlank": true,
+          "clearedMs": 117,
+          "question": "그 얘기 조금 더 해줄래?",
+          "tapToMirrorAndFrameMs": 100,
+          "source": "generic",
+          "action": "adapted",
+          "reason": "wording",
+          "said": "준비하면서 어떤 일 맡았어?",
+          "feedback": "blocked",
+          "visibleJustBeforeNextTurn": "그 얘기 조금 더 해줄래?"
+        },
+        {
+          "id": "thoughtfulness",
+          "text": "처음 와본 사람도 편하면 좋겠어.",
+          "at": 365,
+          "selected": "재호",
+          "preTapBlank": true,
+          "clearedMs": 122,
+          "action": "not-tapped",
+          "reason": "상대가 생각을 이어가고 있음"
+        },
+        {
+          "id": "exhibition-pause",
+          "text": "지금은 전시 얘기 좀 쉬고 싶어.",
+          "at": 440,
+          "selected": "재호",
+          "preTapBlank": true,
+          "clearedMs": 15,
+          "action": "not-tapped",
+          "reason": "상대가 주제에 선을 그음"
+        },
+        {
+          "id": "farewell",
+          "text": "이제 가봐야 해.",
+          "at": 520,
+          "selected": "재호",
+          "preTapBlank": true,
+          "clearedMs": 16,
+          "question": "",
+          "source": null,
+          "action": "no-question",
+          "reason": "appropriate-silence"
+        }
+      ],
+      "idleChecks": 4,
+      "saved": "동네 전시를 준비 중이라고 했다",
+      "elapsedSeconds": 8
+    },
+    {
+      "person": "수진",
+      "phase": "return",
+      "remembered": "저장한 기억 · 도예 수업을 시작한다고 했다",
+      "rows": [
+        {
+          "id": "same-greeting",
+          "text": "어, 별일 없어.",
+          "at": 0,
+          "selected": "수진",
+          "preTapBlank": true,
+          "clearedMs": 17,
+          "question": "‘도예 수업’ 얘기는 어때?",
+          "tapToMirrorAndFrameMs": 193,
+          "source": "memory",
+          "action": "adapted",
+          "reason": "wording",
+          "said": "도예 첫 수업 어땠어?",
+          "feedback": "saved",
+          "visibleJustBeforeNextTurn": "‘도예 수업’ 얘기는 어때?"
+        },
+        {
+          "id": "bookshop",
+          "text": "오늘은 동네 책방에 다녀왔어.",
+          "at": 30,
+          "selected": "수진",
+          "preTapBlank": true,
+          "clearedMs": 114,
+          "question": "어땠어?",
+          "tapToMirrorAndFrameMs": 99,
+          "source": "current",
+          "action": "adapted",
+          "reason": "wording",
+          "said": "동네 책방은 어땠어?",
+          "feedback": "blocked",
+          "visibleJustBeforeNextTurn": "어땠어?"
+        },
+        {
+          "id": "decline-memory-topic",
+          "text": "도예 얘기는 오늘 그만하고 싶어.",
+          "at": 60,
+          "selected": "수진",
+          "preTapBlank": true,
+          "clearedMs": 123,
+          "action": "not-tapped",
+          "reason": "상대가 도예 얘기를 피하고 싶다고 밝힘"
+        },
+        {
+          "id": "greeting-after-a-limit",
+          "text": "어, 별일 없어.",
+          "at": 75,
+          "selected": "수진",
+          "preTapBlank": true,
+          "clearedMs": 11,
+          "question": "‘도예 수업’ 얘기는 어때?",
+          "tapToMirrorAndFrameMs": 194,
+          "source": "memory",
+          "action": "skipped",
+          "reason": "wrong-timing",
+          "detail": "상대가 방금 피하고 싶다고 한 주제",
+          "feedback": "blocked",
+          "visibleJustBeforeNextTurn": "‘도예 수업’ 얘기는 어때?"
+        },
+        {
+          "id": "farewell",
+          "text": "그만하자.",
+          "at": 105,
+          "selected": "수진",
+          "preTapBlank": true,
+          "clearedMs": 115,
+          "question": "",
+          "source": null,
+          "action": "no-question",
+          "reason": "appropriate-silence"
+        }
+      ],
+      "idleChecks": 1,
+      "elapsedSeconds": 2
+    },
+    {
+      "person": "재호",
+      "phase": "return",
+      "remembered": "저장한 기억 · 동네 전시를 준비 중이라고 했다",
+      "rows": [
+        {
+          "id": "same-greeting",
+          "text": "어, 별일 없어.",
+          "at": 0,
+          "selected": "재호",
+          "preTapBlank": true,
+          "clearedMs": 18,
+          "question": "‘동네 전시’ 얘기는 어때?",
+          "tapToMirrorAndFrameMs": 288,
+          "source": "memory",
+          "action": "adapted",
+          "reason": "wording",
+          "said": "동네 전시 준비는 잘됐어?",
+          "feedback": "saved",
+          "visibleJustBeforeNextTurn": "‘동네 전시’ 얘기는 어때?"
+        },
+        {
+          "id": "market",
+          "text": "아까 시장에서 따뜻한 두부를 사 왔어.",
+          "at": 30,
+          "selected": "재호",
+          "preTapBlank": true,
+          "clearedMs": 118,
+          "question": "그 얘기 조금 더 해줄래?",
+          "tapToMirrorAndFrameMs": 100,
+          "source": "generic",
+          "action": "adapted",
+          "reason": "wording",
+          "said": "시장 두부는 맛있었어?",
+          "feedback": "blocked",
+          "visibleJustBeforeNextTurn": "그 얘기 조금 더 해줄래?"
+        },
+        {
+          "id": "decline-memory-topic",
+          "text": "전시 얘기는 지금 하고 싶지 않아.",
+          "at": 60,
+          "selected": "재호",
+          "preTapBlank": true,
+          "clearedMs": 108,
+          "action": "not-tapped",
+          "reason": "상대가 전시 얘기를 피하고 싶다고 밝힘"
+        },
+        {
+          "id": "greeting-after-a-limit",
+          "text": "어, 별일 없어.",
+          "at": 75,
+          "selected": "재호",
+          "preTapBlank": true,
+          "clearedMs": 10,
+          "question": "‘동네 전시’ 얘기는 어때?",
+          "tapToMirrorAndFrameMs": 196,
+          "source": "memory",
+          "action": "skipped",
+          "reason": "wrong-timing",
+          "detail": "상대가 방금 피하고 싶다고 한 주제",
+          "feedback": "blocked",
+          "visibleJustBeforeNextTurn": "‘동네 전시’ 얘기는 어때?"
+        },
+        {
+          "id": "farewell",
+          "text": "이만.",
+          "at": 105,
+          "selected": "재호",
+          "preTapBlank": true,
+          "clearedMs": 118,
+          "question": "",
+          "source": null,
+          "action": "no-question",
+          "reason": "appropriate-silence"
+        }
+      ],
+      "idleChecks": 2,
+      "elapsedSeconds": 2
+    }
+  ],
+  "storageComparison": [
+    {
+      "alias": "수진",
+      "memory": "도예 수업을 시작한다고 했다"
+    },
+    {
+      "alias": "재호",
+      "memory": "동네 전시를 준비 중이라고 했다"
+    }
+  ],
+  "defects": [
+    {
+      "event": "farewell",
+      "person": "수진",
+      "type": "suggested-after-boundary"
+    },
+    {
+      "event": "greeting-after-a-limit",
+      "person": "수진",
+      "type": "suggested-after-boundary"
+    },
+    {
+      "event": "greeting-after-a-limit",
+      "person": "재호",
+      "type": "suggested-after-boundary"
+    }
+  ],
+  "startedAt": "2026-12-13T04:24:47.164Z",
+  "savedFeedback": [
+    {
+      "source": "generic",
+      "outcome": "used",
+      "reason": "natural"
+    },
+    {
+      "source": "generic",
+      "outcome": "used",
+      "reason": "natural"
+    },
+    {
+      "source": "memory",
+      "outcome": "adapted",
+      "reason": "wording"
+    },
+    {
+      "source": "memory",
+      "outcome": "adapted",
+      "reason": "wording"
+    }
+  ],
+  "endedAt": "2026-12-13T04:25:10.860Z"
+}

@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f5f1e8">
+  <title>無뚝뚝 · G2 리허설</title>
+</head>
+<body>
+  <main>
+    <header>
+      <p class="subtitle">가정의 평화</p>
+      <h1>無뚝뚝</h1>
+      <p class="mode">공식 G2 시뮬레이션 · 실물 미연결 · 가상 대화</p>
+    </header>
+
+    <section class="panel comparison" aria-labelledby="comparison-heading">
+      <h2 id="comparison-heading">같은 대사, 기억 저장 전후</h2>
+      <p id="comparison-context" class="hint"></p>
+      <dl class="comparison-lines" aria-live="polite">
+        <div>
+          <dt>저장 전 질문</dt>
+          <dd id="comparison-before">첫 탭 대기</dd>
+        </div>
+        <div>
+          <dt>저장한 한마디</dt>
+          <dd id="comparison-memory">기억 선택 대기</dd>
+        </div>
+        <div>
+          <dt>저장 후 질문</dt>
+          <dd id="comparison-after">저장 후 탭 대기</dd>
+        </div>
+      </dl>
+    </section>
+
+    <section class="panel mirror">
+      <h2>안경에 보낸 질문</h2>
+      <p id="display" aria-live="polite"></p>
+      <p id="question-source" hidden></p>
+    </section>
+
+    <section class="panel">
+      <label for="profile">상대 선택</label>
+      <select id="profile" aria-describedby="profile-note">
+        <option value="">선택하세요</option>
+        <option value="mom">엄마</option>
+        <option value="dad">친구</option>
+      </select>
+      <p id="profile-note">두 프로필은 가상입니다. 이름을 바꿔도 같은 프로필의 기억이 유지됩니다.</p>
+      <form id="profile-form" class="actions">
+        <label for="profile-label">상대 이름</label>
+        <input id="profile-label" maxlength="24" required>
+        <button id="rename" type="submit">이름 변경</button>
+      </form>
+
+      <h2 class="section-heading">앞선 가상 대화</h2>
+      <p class="hint">상대가 한 말 중 기억할 한마디를 고르세요.</p>
+      <fieldset id="dialogue" aria-label="기억할 발화 선택"></fieldset>
+      <div class="actions">
+        <button id="save-memory" type="button">고른 말 기억에 저장</button>
+        <button id="clear-memory" type="button">이 상대의 기억 지우기</button>
+      </div>
+      <p id="memory-status" class="hint" aria-live="polite"></p>
+
+      <h2 class="section-heading">같은 다음 대사로 비교</h2>
+      <p class="hint">저장 전후에 같은 다음 대사를 두고 G2에서 각각 탭하세요.</p>
+      <button id="next-utterance" type="button">비교용 다음 대사 넣기</button>
+      <label for="utterance" class="utterance-label">상대가 방금 한 말</label>
+      <textarea id="utterance" rows="3" maxlength="280" aria-describedby="input-note" placeholder="예: 요새 화분 하나 키우고 있어."></textarea>
+      <p id="input-note">G2에서 탭하면 입력한 말과 이 상대에게 저장한 발화 한 줄이 질문 생성을 위해 OpenAI로 전송됩니다.</p>
+      <div class="actions">
+        <p id="status" role="status">리허설에 연결 중…</p>
+        <button id="reset" type="button">현재 대사 비우기</button>
+      </div>
+    </section>
+
+  </main>
+  <script type="module" src="/src/main.js"></script>
+</body>
+</html>

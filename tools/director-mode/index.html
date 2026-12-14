@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>촬영장 디렉터</title>
+  <style>
+    body { margin: 0; background: #f6f5ef; color: #22251f; font: 16px system-ui, sans-serif; }
+    main { max-width: 620px; padding: 44px 24px; margin: auto; }
+    header { margin-bottom: 30px; }
+    h1 { margin: 8px 0; font-size: 2.2rem; }
+    section { margin-bottom: 20px; background: white; border: 1px solid #deded5; border-radius: 12px; padding: 20px; }
+    label, h2 { font-weight: 700; font-size: 1rem; }
+    label { display: block; margin-bottom: 9px; }
+    button, select { padding: 9px 13px; font: inherit; color: inherit; background: white; border: 1px solid #697160; border-radius: 6px; margin: 4px 6px 4px 0; }
+    button:not(:disabled) { cursor: pointer; }
+    button:disabled { opacity: .45; }
+    output { display: block; min-height: 1.5em; font-size: 1.3rem; color: #24563c; overflow-wrap: anywhere; }
+    #status { margin-bottom: 0; }
+  </style>
+</head>
+<body>
+  <main>
+    <header>
+      <small>시뮬레이션 · 실물 미연결</small>
+      <h1>촬영장 디렉터</h1>
+      <p>갈로아 초대석 2편 · 전사 재생</p>
+    </header>
+    <div id="laptop" hidden>
+      <section>
+        <label for="mode">촬영 모드</label>
+        <select id="mode">
+          <option value="idle">대기</option>
+          <option value="interview">인터뷰 · 30초 단위</option>
+          <option value="live">인터뷰 · 실제 속도</option>
+        </select>
+        <div id="live-controls" hidden>
+          <label for="scene">재생할 장면</label>
+          <select id="scene"><option value="portion">한 마리 무게</option><option value="body">하루 필요량과 체중</option></select>
+          <button id="live-play" type="button">실제 속도로 재생</button>
+        </div>
+        <p id="position"></p>
+        <button id="next" type="button">다음 30초</button>
+        <button id="play" type="button">자동 재생</button>
+        <button id="reset" type="button">처음으로</button>
+        <p id="status" role="status"></p>
+      </section>
+      <section>
+        <h2>안경에 보낸 질문</h2>
+        <output id="mirror" aria-live="polite"></output>
+      </section>
+    </div>
+    <p id="simulator" role="status" hidden></p>
+  </main>
+  <script type="module" src="./main.mjs"></script>
+</body>
+</html>

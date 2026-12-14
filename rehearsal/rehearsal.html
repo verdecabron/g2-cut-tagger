@@ -1,0 +1,159 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>無뚝뚝 | 로컬 리허설</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --paper: #edf1f5;
+      --ink: #182b42;
+      --muted: #485b70;
+      --line: #8294a5;
+      --accent: #204c75;
+      --screen: #192c40;
+      --light: #eef6ff;
+      font-family: "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
+      color: var(--ink);
+      background: var(--paper);
+      word-break: keep-all;
+    }
+
+    * { box-sizing: border-box; }
+    body { margin: 0; }
+    main { max-width: 70rem; margin: auto; padding: clamp(1rem, 4vw, 3rem); }
+    header { padding-bottom: 1.6rem; border-bottom: 1px solid var(--line); }
+    header p, h1 { margin: 0; }
+    .kicker { font-size: 1rem; font-weight: 700; }
+    h1 { font-size: clamp(3.25rem, 10vw, 6.5rem); line-height: 1.13; letter-spacing: -0.07em; }
+    .copy { margin-top: .7rem; font-size: clamp(1.05rem, 3vw, 1.5rem); }
+    .status { display: inline-block; margin-top: 1rem; padding: .35rem .65rem; border: 1px solid var(--line); font-weight: 700; }
+    .dialogue { margin: 1.4rem 0 0; }
+    .dialogue p { margin: .3rem 0; }
+    .reply {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: .4rem .65rem;
+      margin-top: .85rem;
+    }
+    select {
+      max-width: 100%;
+      min-height: 2.75rem;
+      padding: .4rem;
+      border: 1px solid var(--line);
+      border-radius: .35rem;
+      background: #fff;
+      color: var(--ink);
+      font: inherit;
+    }
+    .controls { display: flex; flex-wrap: wrap; gap: .5rem; padding: 1.4rem 0; }
+    button {
+      border: 1px solid var(--line);
+      border-radius: .35rem;
+      background: #fff;
+      color: var(--ink);
+      font: inherit;
+      font-weight: 700;
+      min-height: 2.75rem;
+      padding: .5rem .85rem;
+      cursor: pointer;
+    }
+    button:focus-visible, select:focus-visible, summary:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
+    #tap { background: var(--accent); color: #fff; border-color: var(--accent); }
+    details { margin-top: 1rem; }
+    summary { cursor: pointer; font-weight: 700; }
+    details .display { margin-top: .55rem; }
+    h2 { margin: 0 0 .55rem; font-size: 1rem; }
+    .display {
+      display: grid;
+      place-items: center;
+      min-height: 10rem;
+      margin: 0;
+      padding: 1rem;
+      border: 1px solid var(--line);
+      border-radius: .5rem;
+      text-align: center;
+      font-size: clamp(1.1rem, 2.5vw, 1.55rem);
+      font-weight: 700;
+      line-height: 1.5;
+    }
+    #lens { background: var(--screen); color: var(--light); }
+    #mirror { background: #fff; }
+    footer { margin-top: 1.3rem; color: var(--muted); font-size: .95rem; }
+    footer p { margin: .35rem 0; }
+
+    @media (max-width: 42rem) {
+      .display { min-height: 7rem; }
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <header>
+      <p class="kicker">가정의 평화</p>
+      <h1>無뚝뚝</h1>
+      <p class="copy">마음이 없는 게 아니라, 말이 없을 뿐.</p>
+      <p class="status">시뮬레이션 · 실물 미연결</p>
+    </header>
+
+    <div class="dialogue" aria-label="리허설 대사">
+      <p><strong>상대</strong> 밥 묵었나?</p>
+      <p><strong>참가자</strong> 어, 묵었다.</p>
+    </div>
+    <div class="reply">
+      <label for="reply">같은 통화의 다음 답변 (가상)</label>
+      <select id="reply">
+        <option value="opening" selected>아직 답변 없음</option>
+        <option value="plant">화분 갈다가 늦게 묵었다.</option>
+        <option value="busy">나 지금 바쁘다.</option>
+      </select>
+    </div>
+    <div class="controls">
+      <button type="button" id="tap">탭</button>
+      <button type="button" id="reset">초기화</button>
+    </div>
+
+    <section aria-labelledby="lens-title">
+      <h2 id="lens-title">렌즈 미리보기</h2>
+      <p id="lens" class="display" aria-live="polite" aria-atomic="true"></p>
+    </section>
+    <details id="audience">
+      <summary>안경에 보낸 문장 (관객용)</summary>
+      <p id="mirror" class="display"></p>
+    </details>
+
+    <footer>
+      <p>리허설 문장은 미리 정한 데모 데이터입니다.</p>
+      <p>전화는 본인이 하셔야 합니다.</p>
+    </footer>
+  </main>
+
+  <script>
+    const questions = {
+      opening: "오늘 뭐 하다가 밥 묵었노?",
+      plant: "무슨 화분 갈았노?",
+      busy: ""
+    };
+    const reply = document.querySelector("#reply");
+    const tap = document.querySelector("#tap");
+    const reset = document.querySelector("#reset");
+    const lens = document.querySelector("#lens");
+    const mirror = document.querySelector("#mirror");
+
+    function showSentence(sentence) {
+      if (lens.textContent === sentence) return;
+      lens.textContent = sentence;
+      mirror.textContent = sentence;
+    }
+
+    tap.addEventListener("click", () => showSentence(questions[reply.value]));
+    reply.addEventListener("change", () => showSentence(""));
+    reset.addEventListener("click", () => {
+      reply.value = "opening";
+      showSentence("");
+    });
+  </script>
+</body>
+</html>

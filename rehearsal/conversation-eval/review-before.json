@@ -1,0 +1,48 @@
+{
+  "mode": "prototype",
+  "runtime": "DOM event model",
+  "caseFile": "review-cases.json",
+  "passed": 0,
+  "total": 4,
+  "initialBlank": true,
+  "resetBlank": true,
+  "afterResetBlank": true,
+  "results": [
+    {
+      "id": "compact-visit",
+      "text": "어제 동네 수영장에 가봤다.",
+      "topic": "동네 수영장",
+      "line": "",
+      "before": "",
+      "repeated": true,
+      "valid": false
+    },
+    {
+      "id": "cooked-sujebi",
+      "text": "점심에 수제비를 끓였어.",
+      "topic": "수제비",
+      "line": "",
+      "before": "",
+      "repeated": true,
+      "valid": false
+    },
+    {
+      "id": "unclear-object-particle",
+      "text": "오늘 그거를 샀어.",
+      "topic": null,
+      "line": "그거 어때?",
+      "before": "",
+      "repeated": true,
+      "valid": false
+    },
+    {
+      "id": "unpunctuated-refusal",
+      "text": "묻지 마 소금빵 샀어.",
+      "topic": null,
+      "line": "묻지 마 소금빵 어때?",
+      "before": "",
+      "repeated": true,
+      "valid": false
+    }
+  ]
+}

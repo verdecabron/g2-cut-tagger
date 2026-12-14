@@ -1,0 +1,35 @@
+{
+  "fixture": {
+    "fps": 25,
+    "firstPts": 2,
+    "slatePts": 3,
+    "targetPts": 5,
+    "slateIndex": 25,
+    "targetIndex": 75,
+    "expected": "00:00:03:00"
+  },
+  "status": "failed",
+  "schedule": {
+    "slate": 3112.534792,
+    "planned": 5122.534792,
+    "slateIso": "2026-12-14T03:14:08.020Z",
+    "sent": 5123.919375,
+    "sentIso": "2026-12-14T03:14:10.031Z"
+  },
+  "csv": {
+    "rowCount": 1,
+    "timecode": "00:00:03:01",
+    "frame": 76
+  },
+  "error": "Saved marker frame differs from decoded target\n\n76 !== 75\n",
+  "count": 1,
+  "receipts": [
+    {
+      "received": 5156.254125,
+      "iso": "2026-12-14T03:14:10.064Z",
+      "sinceSlateMs": 2043.7193330000005,
+      "frame": 76,
+      "timecode": "00:00:03:01"
+    }
+  ]
+}

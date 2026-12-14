@@ -1,0 +1,86 @@
+{
+  "officialSimulator": true,
+  "runtimeSeconds": 8,
+  "rows": [
+    {
+      "id": "commute",
+      "line": "개천 옆길 어땠어?",
+      "tapToFrameMs": 98
+    },
+    {
+      "id": "unknown",
+      "line": "",
+      "tapToFrameMs": 92
+    },
+    {
+      "id": "workshop",
+      "line": "역 앞 공방 어땠어?",
+      "tapToFrameMs": 95
+    },
+    {
+      "id": "closure",
+      "line": "",
+      "tapToFrameMs": 92
+    },
+    {
+      "id": "tea",
+      "line": "생강차 어떻게 만들었어?",
+      "tapToFrameMs": 95
+    },
+    {
+      "id": "not-walked",
+      "line": "",
+      "tapToFrameMs": 95
+    },
+    {
+      "id": "detour",
+      "line": "운동장 옆길 어땠어?",
+      "tapToFrameMs": 94
+    },
+    {
+      "id": "refusal",
+      "line": "",
+      "tapToFrameMs": 94
+    },
+    {
+      "id": "walk-question",
+      "line": "",
+      "tapToFrameMs": 96
+    },
+    {
+      "id": "noncommittal",
+      "line": "",
+      "tapToFrameMs": 98
+    },
+    {
+      "id": "walk-together",
+      "line": "사촌이랑 어디 걸었어?",
+      "tapToFrameMs": 96
+    },
+    {
+      "id": "unresolved-route",
+      "line": "",
+      "tapToFrameMs": 92
+    },
+    {
+      "id": "spoken-comma",
+      "line": "개천 옆길 어땠어?",
+      "tapToFrameMs": 90
+    },
+    {
+      "id": "plain-ending",
+      "line": "운동장 옆길 어땠어?",
+      "tapToFrameMs": 94
+    },
+    {
+      "id": "told-to-stop",
+      "line": "",
+      "tapToFrameMs": 97
+    },
+    {
+      "id": "two-topics",
+      "line": "",
+      "tapToFrameMs": 96
+    }
+  ]
+}

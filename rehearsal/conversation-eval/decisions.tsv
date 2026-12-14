@@ -1,0 +1,12 @@
+ts	phase	decision	why	evidence	result
+2026-12-13T03:43:09Z	frame	가상 대사로 질문 또는 빈 화면을 비교합니다.	대화 상대가 한 말에 근거한 한 줄을 확인합니다.	PLAN.md	통과 기준 고정
+2026-12-13T03:44:50Z	baseline	기존 감사 데모를 후속 질문 기준에 대입했습니다.	실패를 확인한 뒤 변화를 비교합니다.	baseline.json	7/13
+2026-12-13T03:44:50Z	verify	Chrome은 기본 권한에서 종료되었습니다. DOM 이벤트 모형으로 확인했습니다.	새 승인 없이 탭 동작을 검증합니다.	check.mjs	Chrome 미검증
+2026-12-13T03:44:50Z	iteration-1	방문·만들기·시작에서 발화 속 주제를 꺼냈습니다.	고정 문구 없이 상대 경험을 물을 수 있는지를 확인합니다.	prototype.json, independent-before.json	13/13, 별도 5/10
+2026-12-13T03:45:28Z	iteration-2	구매·산책·수확과 방문 변형을 실험에 넣었습니다.	별도 사례에서 비어 있던 질문을 확인했습니다.	final.json, independent-after.json	고정 13/13, 규칙에 반영한 사례 10/10
+2026-12-13T03:46:36Z	iteration-3	수확 표현은 심은 단서가 있을 때만 묻고, 거절과 대명사를 먼저 검사합니다.	문이 열린 대사와 거절 직후에 부자연스러운 질문이 나왔습니다.	edge-before.json, edge-after.json, review-before.json, review-after.json	경계 6/6, 검토 사례 4/4
+2026-12-13T03:47:24Z	verify	최종 규칙을 고정한 뒤 별도 가상 대사로 재검증했습니다.	규칙을 맞춘 사례의 점수로 일반화하지 않습니다.	holdout.json	7/8, 복합 문장 1건 빈 화면
+2026-12-13T04:14:36Z	service	원인절과 마지막 사건을 나눠 걷기 대사를 되묻습니다.	버스가 오지 않았어도 뒤의 걷기는 실제 경험입니다.	service-before.json, service-after.json	10/12에서 12/12
+2026-12-13T04:16:33Z	service-review	원인절 쉼표와 걷기 종결형을 보강하고 거절을 우선했습니다.	독립 검토에서 일반 문장 누락과 거절 뒤 잘못된 표시가 드러났습니다.	service-edges-before.json, service-edges-after.json	4/4
+2026-12-13T04:19:56Z	g2	공식 시뮬레이터로 가상 발화 12개를 5분 6초 동안 재생했습니다.	여러 화제와 두 차례 쉬는 구간에서 탭 직전과 리셋 뒤를 확인합니다.	g2-results.json, g2-display.png	12/12
+2026-12-13T04:20:06Z	g2-regression	마지막 수정의 16개 발화와 종료를 공식 시뮬레이터에서 재검증했습니다.	31초 침묵 검증은 앞선 5분 실행에서 확인했습니다.	g2-quick-results.json	16/16, 정상 종료

@@ -1,0 +1,398 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>컷 태거 G2 화면 시연</title>
+<meta name="claude:search" content="스마트 안경 화면(576×288 녹색 단색)에서 촬영 중 탭으로 편집 마커를 남기는 도구를 눌러 보는 시연 페이지입니다. 녹화를 시작하고 싱글탭, 스크롤 위, 스크롤 아래 버튼이나 키를 누르면 안경 화면, 타임라인, 릴레이 기록, Premiere 마커 CSV가 함께 바뀝니다. 아래에는 화면 네 가지 상태와 데이터 흐름도가 있습니다. 인터랙티브 목업, HUD 시뮬레이터라고도 부릅니다.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+  /* 레이아웃: 위에 안경 화면과 조작, 그 옆에 릴레이 기록과 CSV. 아래에 상태 네 장과 흐름도. 단일 테마(스튜디오 회색). */
+  :root {
+    --bg: #f2f2ef; --card: #ffffff; --ink: #1d1f22; --mute: #6a6e75; --line: #dcdcd6;
+    --pick: #1f6f4a; --point: #b4651a; --take: #4b5563; --g2: #39ff7a;
+    --font-body: "IBM Plex Sans KR", -apple-system, "Apple SD Gothic Neo", sans-serif;
+    --font-mono: "IBM Plex Mono", "SF Mono", Menlo, monospace;
+    color-scheme: light;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--ink); font-family: var(--font-body); line-height: 1.6; font-size: 15px; }
+  main { max-width: 1080px; margin: 0 auto; padding: 36px 20px 80px; }
+  h1 { font-size: 26px; margin: 0 0 6px; text-wrap: balance; font-weight: 600; }
+  h2 { font-size: 18px; margin: 40px 0 12px; font-weight: 600; }
+  p { margin: 0 0 10px; }
+  .lead { color: var(--mute); max-width: 68ch; }
+  .sim { display: grid; grid-template-columns: 1.15fr .85fr; gap: 18px; margin-top: 18px; }
+  @media (max-width: 820px) { .sim { grid-template-columns: 1fr; } }
+  .panel { background: var(--card); border: 1px solid var(--line); border-radius: 10px; padding: 16px; }
+  .panel h3 { margin: 0 0 10px; font-size: 14px; color: var(--mute); font-weight: 600; letter-spacing: .02em; }
+
+  /* G2 화면: 576×288 를 비율로 축소. 글꼴 크기 조절이 없으므로 줄 높이 27/288 비율을 지킨다. */
+  .g2wrap { background: #0b0d0b; border-radius: 10px; padding: 14px; border: 1px solid #222; }
+  .g2 { position: relative; width: 100%; aspect-ratio: 2 / 1; background: #000; overflow: hidden; border-radius: 4px;
+        box-shadow: inset 0 0 40px rgba(57,255,122,.08); container-type: inline-size; }
+  .g2 .line { position: absolute; left: 4.2%; font-family: var(--font-mono); color: var(--g2); white-space: pre;
+              font-size: 6.6cqw; line-height: 9.4cqw; text-shadow: 0 0 6px rgba(57,255,122,.45); }
+  .g2 .l1 { top: 4.5cqw; }
+  .g2 .l2 { top: 13.9cqw; }
+  .g2 .l4 { top: 32.7cqw; }
+  .g2 .l5 { top: 42.1cqw; }
+  .g2 .dim { color: #1f8f4c; text-shadow: none; }
+  .g2 .flash { color: #c8ffd9; text-shadow: 0 0 10px rgba(57,255,122,.9); }
+  .g2 .grid { position: absolute; inset: 0; background-image: linear-gradient(rgba(57,255,122,.04) 1px, transparent 1px); background-size: 100% 9.4cqw; pointer-events: none; }
+  .g2cap { color: #8a8f88; font-size: 12px; margin-top: 8px; font-family: var(--font-mono); }
+
+  .controls { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
+  button { font: inherit; border: 1px solid var(--line); background: var(--card); color: var(--ink); border-radius: 8px; padding: 9px 14px; cursor: pointer; }
+  button:hover { border-color: var(--ink); }
+  button:focus-visible { outline: 2px solid var(--pick); outline-offset: 2px; }
+  button.rec { border-color: #c0392b; color: #c0392b; }
+  button.rec.on { background: #c0392b; color: #fff; }
+  button .key { display: inline-block; margin-left: 8px; font-family: var(--font-mono); font-size: 12px; color: var(--mute); border: 1px solid var(--line); border-radius: 4px; padding: 0 5px; }
+  button.pick { border-color: var(--pick); color: var(--pick); }
+  button.point { border-color: var(--point); color: var(--point); }
+  button.take { border-color: var(--take); color: var(--take); }
+  button:disabled { opacity: .45; cursor: default; }
+
+  /* 타임라인 */
+  .tl { margin-top: 14px; }
+  .track { position: relative; height: 44px; background: #e9e9e4; border-radius: 6px; overflow: hidden; }
+  .take-seg { position: absolute; top: 0; bottom: 0; background: #d3d3cc; border-right: 2px solid var(--take); }
+  .take-seg.kept { background: #cfe9da; }
+  .take-seg .lbl { position: absolute; left: 6px; top: 4px; font-size: 11px; font-family: var(--font-mono); color: var(--take); }
+  .mk { position: absolute; top: 0; bottom: 0; width: 2px; }
+  .mk.pick { background: var(--pick); }
+  .mk.point { background: var(--point); }
+  .mk::after { content: attr(data-l); position: absolute; bottom: 3px; left: 4px; font-size: 10px; font-family: var(--font-mono); color: inherit; }
+  .mk.pick::after { color: var(--pick); } .mk.point::after { color: var(--point); }
+  .legend { display: flex; gap: 14px; font-size: 12px; color: var(--mute); margin-top: 6px; flex-wrap: wrap; }
+  .legend i { display: inline-block; width: 10px; height: 10px; border-radius: 2px; margin-right: 5px; vertical-align: -1px; }
+
+  /* 릴레이 기록과 CSV */
+  .log { font-family: var(--font-mono); font-size: 12.5px; background: #15171a; color: #d7dbd2; border-radius: 8px; padding: 10px 12px; height: 150px; overflow: auto; white-space: pre; }
+  .log .p { color: #7ee2a8; } .log .o { color: #f0b36b; } .log .t { color: #a8b0bb; } .log .m { color: #7a828c; }
+  table { width: 100%; border-collapse: collapse; font-family: var(--font-mono); font-size: 12.5px; margin-top: 10px; }
+  th, td { text-align: left; padding: 6px 8px; border-bottom: 1px solid var(--line); white-space: nowrap; }
+  th { color: var(--mute); font-weight: 500; }
+  .tablewrap { overflow-x: auto; }
+  .csvhead { display: flex; justify-content: space-between; align-items: center; margin-top: 12px; }
+  .csvhead h3 { margin: 0; }
+  .copy { padding: 5px 10px; font-size: 12px; }
+  .empty { color: var(--mute); font-size: 13px; padding: 8px 0; }
+
+  /* 상태 네 장 */
+  .states { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; }
+  @media (max-width: 900px) { .states { grid-template-columns: repeat(2, 1fr); } }
+  @media (max-width: 480px) { .states { grid-template-columns: 1fr; } }
+  .state .g2 { border-radius: 6px; }
+  .state figcaption { font-size: 13px; color: var(--ink); margin-top: 8px; }
+  .state figcaption b { display: block; font-weight: 600; }
+  figure { margin: 0; }
+
+  /* 흐름도 */
+  .flow { display: grid; grid-template-columns: repeat(5, 1fr); gap: 10px; align-items: stretch; }
+  @media (max-width: 820px) { .flow { grid-template-columns: 1fr; } }
+  .node { background: var(--card); border: 1px solid var(--line); border-radius: 10px; padding: 12px 14px; position: relative; }
+  .node h4 { margin: 0 0 4px; font-size: 14px; font-weight: 600; }
+  .node p { margin: 0; font-size: 13px; color: var(--mute); }
+  .node .who { font-size: 11px; color: var(--mute); font-family: var(--font-mono); margin-bottom: 4px; }
+  .node.new { border-color: var(--pick); }
+  .node.new .who { color: var(--pick); }
+  .flownote { display: flex; gap: 14px; font-size: 12px; color: var(--mute); margin-top: 8px; }
+  .flownote i { display: inline-block; width: 18px; height: 0; border-top: 2px solid var(--pick); margin-right: 5px; vertical-align: 3px; }
+  .flownote i.old { border-color: var(--line); }
+  .small { font-size: 13px; color: var(--mute); }
+  /* 대본 장면 목록 */
+  .script { margin-top: 12px; border: 1px solid var(--line); border-radius: 8px; padding: 10px 12px; }
+  .script h3 { margin: 0 0 6px; }
+  .script ol { margin: 0; padding-left: 0; list-style: none; display: grid; gap: 3px; }
+  .script li { display: grid; grid-template-columns: 54px 1fr auto; gap: 8px; font-size: 13px; padding: 3px 6px; border-radius: 5px; align-items: baseline; }
+  .script li .no { font-family: var(--font-mono); color: var(--mute); }
+  .script li .cue { color: var(--mute); font-size: 12px; }
+  .script li.cur { background: #eef3ee; outline: 1px solid var(--pick); }
+  .script li.done .cue::after { content: " · 살린 테이크 있음"; color: var(--pick); }
+  .script li .st { font-family: var(--font-mono); font-size: 12px; color: var(--mute); }
+  /* 상태 카드의 촬영장 맥락 */
+  .state .ctx { font-size: 13px; background: var(--card); border: 1px solid var(--line); border-bottom: 0; border-radius: 8px 8px 0 0; padding: 8px 10px; }
+  .state .ctx b { font-weight: 600; }
+  .state .ctx .say { color: var(--mute); display: block; }
+  .state .g2 { border-radius: 0 0 6px 6px; }
+  .states { grid-template-columns: repeat(2, 1fr); }
+  @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+</style>
+</head>
+<body>
+<main>
+  <h1>컷 태거, G2 화면으로 보기</h1>
+  <p class="lead">약들약 촬영은 대본을 장면(S1, S2, ...) 단위로 찍고, 한 장면을 고약사가 두세 번 다시 갑니다. PD는 "이번 게 진짜"를 현장에서 알지만 그 판단이 편집실까지 안 갑니다. 컷 태거는 그 판단을 안경 탭으로 타임코드와 함께 남깁니다. Even Realities G2는 한쪽 눈에 576×288 녹색 단색 화면이 뜨고, 글꼴 크기와 굵기를 바꿀 수 없으며 줄 높이는 27px입니다. 그 안에서 촬영 중 탭 한 번이 어떻게 보이고 어디로 가는지, 아래에서 직접 눌러 볼 수 있습니다. 숫자는 이 페이지에서 만든 예시이고 실물 지연은 반영하지 않았습니다.</p>
+
+  <section class="sim">
+    <div class="panel">
+      <h3>안경 화면 (576×288, 실제 비율)</h3>
+      <div class="g2wrap">
+        <div class="g2" id="g2" aria-live="polite">
+          <div class="grid"></div>
+          <div class="line l1" id="hud1">STANDBY</div>
+          <div class="line l2 dim" id="hud2">tap: start take</div>
+          <div class="line l4" id="hud4"></div>
+          <div class="line l5 dim" id="hud5"></div>
+        </div>
+        <div class="g2cap">textColor 밝기 0~4만 조절됩니다. 태그는 1.5초 밝게 떴다가 평소 줄로 돌아갑니다. 갱신은 120ms 디바운스.</div>
+      </div>
+      <div class="script">
+        <h3>오늘 찍는 대본 (예시, app/scenes.txt 다섯 줄)</h3>
+        <ol id="scenes"></ol>
+        <div class="small" style="margin-top:6px">둘째 줄의 S번호가 이 목록을 따라갑니다. PICK이 장면을 닫고, 그다음 스크롤 아래는 다음 장면의 첫 테이크입니다. PICK 없이 스크롤 아래를 누르면 같은 장면의 다음 테이크입니다.</div>
+      </div>
+      <div class="controls">
+        <button class="rec" id="btnRec">녹화 시작 (슬레이트 = t0)<span class="key">Space</span></button>
+        <button class="take" id="btnTake" disabled>스크롤 아래 · TAKE 경계<span class="key">↓</span></button>
+        <button class="pick" id="btnPick" disabled>싱글탭 · PICK<span class="key">P</span></button>
+        <button class="point" id="btnPoint" disabled>스크롤 위 · POINT<span class="key">↑</span></button>
+        <button id="btnReset">초기화</button>
+      </div>
+      <div class="tl">
+        <div class="track" id="track"></div>
+        <div class="legend">
+          <span><i style="background:#cfe9da"></i>PICK 찍힌 테이크 (살림)</span>
+          <span><i style="background:#d3d3cc"></i>PICK 없는 테이크 (버림)</span>
+          <span><i style="background:var(--point)"></i>POINT 걸림(훅 후보·용어) 자리</span>
+          <span><i style="background:var(--take)"></i>TAKE 경계</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="panel">
+      <h3>노트북 릴레이 기록</h3>
+      <div class="log" id="log"><span class="m"># 녹화를 시작하면 여기에 찍힙니다.
+# sent 는 안경 웹앱이 찍은 시각, recv 는 릴레이 도착 시각.
+# 마커는 sent 기준입니다(수신 시각을 쓰면 한 프레임 늦습니다).</span></div>
+      <div class="csvhead"><h3>markers.csv (Premiere 마커 가져오기 형식, 59.94fps)</h3><button class="copy" id="btnCopy">복사</button></div>
+      <div class="tablewrap">
+        <table id="csv">
+          <thead><tr><th>Marker Name</th><th>Description</th><th>In</th><th>Out</th><th>Duration</th><th>Marker Type</th></tr></thead>
+          <tbody id="csvBody"><tr><td colspan="6" class="empty">아직 마커가 없습니다.</td></tr></tbody>
+        </table>
+      </div>
+      <h3 style="margin-top:14px">tags.json (AI 1차 편집·CEP 패널용)</h3>
+      <div class="log" id="json" style="height:110px"><span class="m">{ "session_id": "20261215_YDY_EP01", "fps": 59.94, "scenes": 5, "events": [] }</span></div>
+    </div>
+  </section>
+
+  <h2>화면 네 가지 상태, 촬영장에서 벌어지는 일과 함께</h2>
+  <p class="small">위 칸이 촬영장(대본 어디, 고약사가 무슨 말을 하는 순간, PD가 무엇을 하는지), 아래 칸이 그 순간 PD 안경에 보이는 것입니다. 글자 크기를 못 키우므로 태그는 밝기와 넷째 줄 자리로만 구분합니다. 대본은 예시입니다.</p>
+  <div class="states">
+    <figure class="state">
+      <div class="ctx"><b>촬영 전.</b> 카메라 세 대 준비, 고약사 자리 잡음. PD가 안경을 끼고 대본 1번 장면을 봅니다.<span class="say">PD: 아직 아무것도 안 누름</span></div>
+      <div class="g2"><div class="grid"></div><div class="line l1">STANDBY</div><div class="line l2 dim">S1 오프닝 · scroll down</div></div>
+      <figcaption><b>대기</b>첫 장면 이름만 보입니다. A캠 녹화 직후 슬레이트를 치는 순간 스크롤 아래를 눌러 t0를 잡습니다.</figcaption>
+    </figure>
+    <figure class="state">
+      <div class="ctx"><b>S3 성분표, 두 번째 테이크 진행 중.</b> 첫 테이크는 중간에 말이 꼬여 다시 가는 중입니다.<span class="say">고약사: "파운다요 성분표를 보시면요, 세마글루타이드가..."</span></div>
+      <div class="g2"><div class="grid"></div><div class="line l1">REC  00:02:15</div><div class="line l2 dim">S3 성분표  T2</div></div>
+      <figcaption><b>녹화 중</b>경과 시간, 장면, 테이크 번호만 보입니다. 첫 테이크(T1)는 PICK이 없었으니 편집에서 자동으로 버려집니다.</figcaption>
+    </figure>
+    <figure class="state">
+      <div class="ctx"><b>S3 두 번째 테이크가 깔끔하게 끝남.</b> 고약사가 문장을 맺는 순간 PD가 안경다리를 한 번 톡 칩니다.<span class="say">PD: 싱글탭. "이번 게 진짜"</span></div>
+      <div class="g2"><div class="grid"></div><div class="line l1">REC  00:02:31</div><div class="line l2 dim">S3 성분표  T2</div><div class="line l4 flash">[ PICK ]  S3 T2</div><div class="line l5 dim">saved 00:02:31:08</div></div>
+      <figcaption><b>PICK 직후 1.5초</b>S3는 T2로 확정됩니다. 편집에서 S3 자리에 T2만 남습니다. 다음 스크롤 아래는 S4의 첫 테이크입니다.</figcaption>
+    </figure>
+    <figure class="state">
+      <div class="ctx"><b>S4 부작용, 첫 테이크 중.</b> 쇼츠로 뽑을 만한 한 문장이 나오자 PD가 안경다리를 위로 쓸어 올립니다.<span class="say">고약사: "구역감은 첫 2주가 고비입니다"</span></div>
+      <div class="g2"><div class="grid"></div><div class="line l1">REC  00:03:41</div><div class="line l2 dim">S4 부작용  T1</div><div class="line l4 flash">[ POINT ]  S4 T1</div><div class="line l5 dim">saved 00:03:41:22</div></div>
+      <figcaption><b>POINT 직후 1.5초</b>"여기 걸린다"가 남습니다. 전사에 그 장면의 용어가 있으면 용어, 없으면 훅 후보로 shotlog에 적히고, 용어면 다음 TAKE가 풀어 말한 테이크로 묶입니다.</figcaption>
+    </figure>
+  </div>
+
+  <h2>탭 한 번이 가는 길</h2>
+  <div class="flow">
+    <div class="node new"><div class="who">신규 · 안경 웹앱</div><h4>G2 + Even 앱</h4><p>SDK 이벤트 CLICK, SCROLL_TOP, SCROLL_BOTTOM을 받아 시각을 찍고 화면 줄을 바꿉니다.</p></div>
+    <div class="node new"><div class="who">신규 · 노트북 한 파일</div><h4>릴레이 서버</h4><p>/tag 로 받은 시각에서 t0를 빼 타임코드를 만들고, 정지 때 두 파일을 씁니다.</p></div>
+    <div class="node new"><div class="who">신규 · 산출물</div><h4>markers.csv · tags.json</h4><p>Premiere 마커 형식과 파이프라인용 JSON. 같은 session_id로 묶입니다.</p></div>
+    <div class="node"><div class="who">기존 · Premiere</div><h4>마커 가져오기</h4><p>마커 패널에서 Import Markers. PICK 초록, POINT 주황으로 타임라인에 꽂힙니다.</p></div>
+    <div class="node"><div class="who">기존 · AI 1차 편집, YDYCUT·YDYPOINT</div><h4>1차 컷과 강조 자막</h4><p>PICK 없는 테이크를 버리고, 훅 후보는 오프닝 후보로, 용어는 풀어 말한 테이크와 함께 용어 카드 소재로 넘깁니다.</p></div>
+  </div>
+  <div class="flownote"><span><i></i>내일 만드는 것 세 칸</span><span><i class="old"></i>이미 있는 것 두 칸</span></div>
+
+  <h2>3분 데모에서 보이는 순서</h2>
+  <div class="tablewrap">
+  <table>
+    <thead><tr><th>시각</th><th>화면 왼쪽 (촬영 영상)</th><th>안경 / 시뮬레이터</th><th>화면 오른쪽 (릴레이, Premiere)</th></tr></thead>
+    <tbody>
+      <tr><td>0:40</td><td>슬레이트 박수</td><td>스크롤 아래 → REC 00:00:00, S1 오프닝 T1</td><td>t0 기록</td></tr>
+      <tr><td>0:55</td><td>테이크 1, 말이 꼬임</td><td>(아무것도 안 누름)</td><td>기록 없음 = 버림</td></tr>
+      <tr><td>1:05</td><td>테이크 2 시작</td><td>스크롤 아래 → S1 오프닝 T2</td><td>경계 기록</td></tr>
+      <tr><td>1:25</td><td>테이크 2 깔끔하게 끝남</td><td>싱글탭 → [ PICK ] S1 T2 (S1 확정)</td><td>PICK 00:00:45:12</td></tr>
+      <tr><td>1:30</td><td>S2로 넘어가 "성분표를 보시죠"</td><td>스크롤 아래 → S2 T1, 스크롤 위 → [ POINT ] S2 T1</td><td>POINT 00:00:52:03</td></tr>
+      <tr><td>1:40</td><td>컷</td><td>스크롤 아래 길게 → STOP</td><td>markers.csv, tags.json 생성, Premiere에 마커 꽂힘</td></tr>
+    </tbody>
+  </table>
+  </div>
+  <p class="small">실물 G2가 없으면 공식 시뮬레이터 창을 노트북 상단에 띄우고 같은 키로 태그를 보냅니다. 심사위원에게는 화면의 녹색 HUD가 안경 렌즈보다 잘 보입니다.</p>
+</main>
+
+<script>
+(function () {
+  var FPS = 59.94;
+  var SCENES = [
+    { no: 1, name: '오프닝', cue: '"약들약입니다. 오늘은 먹는 비만약 파운다요"' },
+    { no: 2, name: '뭐가 다른가', cue: '주사 위고비와 먹는 약의 차이' },
+    { no: 3, name: '성분표', cue: '"성분표를 보시면요" 뒤 성분 설명' },
+    { no: 4, name: '부작용', cue: '구역감, 첫 2주 고비' },
+    { no: 5, name: '마무리', cue: '"약은 약사와 상의하세요"' }
+  ];
+  var hud1 = document.getElementById('hud1'), hud2 = document.getElementById('hud2'),
+      hud4 = document.getElementById('hud4'), hud5 = document.getElementById('hud5');
+  var btnRec = document.getElementById('btnRec'), btnTake = document.getElementById('btnTake'),
+      btnPick = document.getElementById('btnPick'), btnPoint = document.getElementById('btnPoint'),
+      btnReset = document.getElementById('btnReset'), btnCopy = document.getElementById('btnCopy');
+  var log = document.getElementById('log'), csvBody = document.getElementById('csvBody'),
+      jsonBox = document.getElementById('json'), track = document.getElementById('track');
+
+  var st = { rec: false, t0: 0, take: 0, scene: 0, sceneDone: false, events: [], takes: [], flashUntil: 0, flashText: '', flashSub: '' };
+  var timer = null, lastHud = 0;
+
+  function sceneLabel() { var s = SCENES[st.scene]; return 'S' + s.no + ' ' + s.name + '  T' + st.take; }
+  function renderScenes() {
+    var ol = document.getElementById('scenes');
+    ol.innerHTML = SCENES.map(function (s, i) {
+      var cls = (st.rec && i === st.scene) ? 'cur' : '';
+      var done = st.takes.some(function (t) { return t.scene === i && t.pick; });
+      if (done) cls += ' done';
+      var state = done ? 'PICK T' + st.takes.filter(function (t) { return t.scene === i && t.pick; }).pop().no : (st.rec && i === st.scene ? 'T' + st.take + ' 진행' : '');
+      return '<li class="' + cls + '"><span class="no">S' + s.no + '</span><span>' + s.name + ' <span class="cue">' + s.cue + '</span></span><span class="st">' + state + '</span></li>';
+    }).join('');
+  }
+  function pad(n, w) { n = String(n); while (n.length < (w || 2)) n = '0' + n; return n; }
+  function tc(ms) {
+    var f = Math.floor(ms / 1000 * FPS);
+    var fr = Math.floor(FPS);
+    var s = Math.floor(f / fr), frames = f % fr;
+    return pad(Math.floor(s / 3600)) + ':' + pad(Math.floor(s / 60) % 60) + ':' + pad(s % 60) + ':' + pad(frames);
+  }
+  function clock(ms) { var s = Math.floor(ms / 1000); return pad(Math.floor(s / 3600)) + ':' + pad(Math.floor(s / 60) % 60) + ':' + pad(s % 60); }
+  function now() { return performance.now(); }
+  function elapsed() { return now() - st.t0; }
+
+  function render() {
+    if (!st.rec) { hud1.textContent = 'STANDBY'; hud2.textContent = 'S1 ' + SCENES[0].name + ' \u00b7 scroll down'; hud4.textContent = ''; hud5.textContent = ''; return; }
+    var t = now();
+    if (t - lastHud < 120) return;   // SDK 권장 디바운스
+    lastHud = t;
+    hud1.textContent = 'REC  ' + clock(elapsed());
+    hud2.textContent = sceneLabel();
+    if (t < st.flashUntil) { hud4.textContent = st.flashText; hud5.textContent = st.flashSub; }
+    else { hud4.textContent = ''; hud5.textContent = ''; }
+  }
+
+  function addLog(html) {
+    if (log.querySelector('.m')) log.innerHTML = '';
+    var d = document.createElement('div'); d.innerHTML = html; log.appendChild(d); log.scrollTop = log.scrollHeight;
+  }
+  function latency() { return 28 + Math.random() * 10; }   // 시뮬레이터 실측 32~35ms 근처의 예시값
+
+  function sendTag(tag) {
+    var sent = elapsed();
+    var recv = sent + latency();
+    var ev = { tag: tag, sent: sent, recv: recv, tc: tc(sent), take: st.take, scene: SCENES[st.scene].no };
+    st.events.push(ev);
+    addLog('<span class="' + (tag === 'PICK' ? 'p' : tag === 'POINT' ? 'o' : 't') + '">' + tag.padEnd(5) + '</span> sent ' + sent.toFixed(1).padStart(9) + 'ms  recv ' + recv.toFixed(1).padStart(9) + 'ms  → ' + ev.tc + ' (S' + SCENES[st.scene].no + ' T' + st.take + ')');
+    rebuildOutputs();
+  }
+
+  function startRec() {
+    st.rec = true; st.t0 = now(); st.take = 1; st.scene = 0; st.sceneDone = false; st.events = []; st.takes = [{ no: 1, start: 0, pick: false, scene: 0 }];
+    btnRec.classList.add('on'); btnRec.firstChild.textContent = '정지 (STOP)';
+    btnTake.disabled = btnPick.disabled = btnPoint.disabled = false;
+    addLog('<span class="t">t0   </span> slate. session 20261215_YDY_EP01, fps 59.94');
+    timer = setInterval(function () { render(); drawTrack(); }, 50);
+    render(); renderScenes();
+  }
+  function stopRec() {
+    st.rec = false; clearInterval(timer);
+    var ms = elapsed();
+    addLog('<span class="t">STOP </span> ' + ms.toFixed(0) + 'ms. markers.csv ' + csvRows().length + '행, tags.json ' + st.events.length + '건 저장');
+    btnRec.classList.remove('on'); btnRec.firstChild.textContent = '녹화 시작 (슬레이트 = t0)';
+    btnTake.disabled = btnPick.disabled = btnPoint.disabled = true;
+    st.takes[st.takes.length - 1].end = ms;
+    render(); drawTrack(); renderScenes();
+  }
+  function flash(text, sub) { st.flashUntil = now() + 1500; st.flashText = text; st.flashSub = sub; lastHud = 0; render(); }
+
+  function doTake() {
+    if (!st.rec) return;
+    var ms = elapsed();
+    st.takes[st.takes.length - 1].end = ms;
+    if (st.sceneDone && st.scene < SCENES.length - 1) { st.scene += 1; st.take = 1; st.sceneDone = false; }
+    else { st.take += 1; }
+    st.takes.push({ no: st.take, start: ms, pick: false, scene: st.scene });
+    sendTag('TAKE'); flash('[ TAKE ]  ' + sceneLabel(), ''); renderScenes();
+  }
+  function doPick() {
+    if (!st.rec) return;
+    var ev = sendTagReturn('PICK'); st.takes[st.takes.length - 1].pick = true; st.sceneDone = true;
+    flash('[ PICK ]  S' + SCENES[st.scene].no + ' T' + st.take, 'saved ' + ev.tc); renderScenes();
+  }
+  function doPoint() {
+    if (!st.rec) return;
+    var ev = sendTagReturn('POINT');
+    flash('[ POINT ]  S' + SCENES[st.scene].no + ' T' + st.take, 'saved ' + ev.tc);
+  }
+  function sendTagReturn(tag) { sendTag(tag); return st.events[st.events.length - 1]; }
+
+  function csvRows() {
+    return st.events.filter(function (e) { return e.tag !== 'TAKE'; }).map(function (e) {
+      return [e.tag, 'S' + e.scene + ' T' + e.take + (e.tag === 'PICK' ? ' best take' : ' highlight'), e.tc, e.tc, '00:00:00:00', 'Comment'];
+    });
+  }
+  function rebuildOutputs() {
+    var rows = csvRows();
+    if (!rows.length) { csvBody.innerHTML = '<tr><td colspan="6" class="empty">아직 마커가 없습니다.</td></tr>'; }
+    else { csvBody.innerHTML = rows.map(function (r) { return '<tr>' + r.map(function (c) { return '<td>' + c + '</td>'; }).join('') + '</tr>'; }).join(''); }
+    var ev = st.events.map(function (e) {
+      return '    { "tc": "' + e.tc + '", "sec": ' + (e.sent / 1000).toFixed(2) + ', "tag": "' + e.tag + '", "scene": ' + e.scene + ', "take": ' + e.take + ', "action": "' + ({ PICK: 'keep_take', POINT: 'flag_point', TAKE: 'take_boundary' })[e.tag] + '" }';
+    });
+    jsonBox.textContent = '{\n  "session_id": "20261215_YDY_EP01",\n  "fps": 59.94,\n  "events": [\n' + ev.join(',\n') + '\n  ]\n}';
+  }
+  function drawTrack() {
+    var total = Math.max(elapsed(), 20000);
+    var html = '';
+    st.takes.forEach(function (t) {
+      var end = t.end != null ? t.end : elapsed();
+      html += '<div class="take-seg' + (t.pick ? ' kept' : '') + '" style="left:' + (t.start / total * 100) + '%;width:' + ((end - t.start) / total * 100) + '%"><span class="lbl">S' + SCENES[t.scene].no + ' T' + t.no + (t.pick ? ' ✓' : '') + '</span></div>';
+    });
+    st.events.forEach(function (e) {
+      if (e.tag === 'TAKE') return;
+      html += '<div class="mk ' + e.tag.toLowerCase() + '" data-l="' + e.tag + '" style="left:' + (e.sent / total * 100) + '%"></div>';
+    });
+    track.innerHTML = html;
+  }
+  function reset() {
+    if (st.rec) stopRec();
+    st = { rec: false, t0: 0, take: 0, scene: 0, sceneDone: false, events: [], takes: [], flashUntil: 0, flashText: '', flashSub: '' };
+    log.innerHTML = '<span class="m"># 녹화를 시작하면 여기에 찍힙니다.\n# sent 는 안경 웹앱이 찍은 시각, recv 는 릴레이 도착 시각.\n# 마커는 sent 기준입니다(수신 시각을 쓰면 한 프레임 늦습니다).</span>';
+    rebuildOutputs(); track.innerHTML = ''; render(); renderScenes();
+  }
+
+  btnRec.addEventListener('click', function () { st.rec ? stopRec() : startRec(); });
+  btnTake.addEventListener('click', doTake);
+  btnPick.addEventListener('click', doPick);
+  btnPoint.addEventListener('click', doPoint);
+  btnReset.addEventListener('click', reset);
+  btnCopy.addEventListener('click', function () {
+    var text = 'Marker Name,Description,In,Out,Duration,Marker Type\n' + csvRows().map(function (r) { return r.join(','); }).join('\n');
+    try { navigator.clipboard.writeText(text).then(function () { btnCopy.textContent = '복사됨'; setTimeout(function () { btnCopy.textContent = '복사'; }, 1200); }); } catch (e) { btnCopy.textContent = '복사 불가'; }
+  });
+  document.addEventListener('keydown', function (e) {
+    if (e.target.tagName === 'INPUT' || e.target.tagName === 'TEXTAREA') return;
+    if (e.code === 'Space') { e.preventDefault(); btnRec.click(); }
+    else if (e.key === 'p' || e.key === 'P') doPick();
+    else if (e.key === 'ArrowUp') { e.preventDefault(); doPoint(); }
+    else if (e.key === 'ArrowDown') { e.preventDefault(); doTake(); }
+  });
+  rebuildOutputs(); render(); renderScenes();
+})();
+</script>
+</body>
+</html>

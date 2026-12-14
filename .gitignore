@@ -1,0 +1,14 @@
+node_modules/
+dist/
+.env.local
+.omc/state/
+.gstack/
+.DS_Store
+out/
+demo/*.wav
+
+# 공개 저장소에서 빼는 것 (12/14): 내부 상태, 제3자 참고 코드, 내부 제작 자료
+.omc/
+.claude/
+reference/
+docs/research/samples/

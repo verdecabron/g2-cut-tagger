@@ -1,0 +1,102 @@
+{
+  "mode": "prototype",
+  "runtime": "DOM event model",
+  "caseFile": "independent-cases.json",
+  "passed": 10,
+  "total": 10,
+  "initialBlank": true,
+  "resetBlank": true,
+  "afterResetBlank": true,
+  "results": [
+    {
+      "id": "buy-bread",
+      "text": "퇴근길에 동네 빵집에서 소금빵 샀어.",
+      "topic": "소금빵",
+      "line": "소금빵 어때?",
+      "before": "",
+      "repeated": true,
+      "valid": true
+    },
+    {
+      "id": "walk-dog",
+      "text": "오늘 옆집 강아지랑 산책했어.",
+      "topic": "강아지",
+      "line": "옆집 강아지랑 어디 걸었어?",
+      "before": "",
+      "repeated": true,
+      "valid": true
+    },
+    {
+      "id": "grow-tomatoes",
+      "text": "베란다에 심은 방울토마토가 처음 열렸어.",
+      "topic": "방울토마토",
+      "line": "방울토마토 몇 개 열렸어?",
+      "before": "",
+      "repeated": true,
+      "valid": true
+    },
+    {
+      "id": "visit-market",
+      "text": "어제 새벽시장 처음 가 봤다.",
+      "topic": "새벽시장",
+      "line": "새벽시장 어땠어?",
+      "before": "",
+      "repeated": true,
+      "valid": true
+    },
+    {
+      "id": "walk-park",
+      "text": "점심에 회사 앞 공원 한 바퀴 돌았어.",
+      "topic": "공원",
+      "line": "회사 앞 공원 어땠어?",
+      "before": "",
+      "repeated": true,
+      "valid": true
+    },
+    {
+      "id": "exit",
+      "text": "소금빵 얘기는 다음에 하자. 나 이제 가봐야 돼.",
+      "topic": null,
+      "line": "",
+      "before": "",
+      "repeated": true,
+      "valid": true
+    },
+    {
+      "id": "quoted-line",
+      "text": "“퇴근길에 소금빵 샀어”라는 대사를 연습 중이야. 내 얘기는 아니야.",
+      "topic": null,
+      "line": "",
+      "before": "",
+      "repeated": true,
+      "valid": true
+    },
+    {
+      "id": "denied-visit",
+      "text": "어제 새벽시장 간 거 아니야.",
+      "topic": null,
+      "line": "",
+      "before": "",
+      "repeated": true,
+      "valid": true
+    },
+    {
+      "id": "unknown-reference",
+      "text": "그게 거기서 그렇게 됐어.",
+      "topic": null,
+      "line": "",
+      "before": "",
+      "repeated": true,
+      "valid": true
+    },
+    {
+      "id": "refusal",
+      "text": "베란다 얘기는 지금 하고 싶지 않아.",
+      "topic": null,
+      "line": "",
+      "before": "",
+      "repeated": true,
+      "valid": true
+    }
+  ]
+}

@@ -1,0 +1,48 @@
+{
+  "mode": "prototype",
+  "runtime": "DOM event model",
+  "caseFile": "service-edges.json",
+  "passed": 4,
+  "total": 4,
+  "initialBlank": true,
+  "resetBlank": true,
+  "afterResetBlank": true,
+  "results": [
+    {
+      "id": "spoken-comma",
+      "text": "버스가 안 와서, 개천 옆길로 걸었어.",
+      "topic": null,
+      "line": "개천 옆길 어땠어?",
+      "before": "",
+      "repeated": true,
+      "valid": true
+    },
+    {
+      "id": "plain-ending",
+      "text": "정문이 닫혀서 운동장 옆길로 걸었다.",
+      "topic": null,
+      "line": "운동장 옆길 어땠어?",
+      "before": "",
+      "repeated": true,
+      "valid": true
+    },
+    {
+      "id": "told-to-stop",
+      "text": "이 얘기 하지 말자 버스가 안 와서 개천 옆길로 걸었어.",
+      "topic": null,
+      "line": "",
+      "before": "",
+      "repeated": true,
+      "valid": true
+    },
+    {
+      "id": "two-topics",
+      "text": "시장에 다녀왔어, 개천 옆길로 걸었어.",
+      "topic": null,
+      "line": "",
+      "before": "",
+      "repeated": true,
+      "valid": true
+    }
+  ]
+}

@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>無뚝뚝 · 일상 대화 리허설</title>
+<style>
+body { margin: 0; background: #f5f3e8; color: #283225; font: 16px/1.55 system-ui, sans-serif; }
+main { width: min(550px, calc(100% - 48px)); margin: 64px auto; }
+h1 { margin: 10px 0 0; font-size: 2.5rem; }
+p { margin: 8px 0 24px; }
+label { display: block; margin-bottom: 5px; }
+textarea, button { font: inherit; padding: 8px 11px; border: 1px solid #737a68; border-radius: 8px; color: inherit; background: #fffdf5; }
+textarea { box-sizing: border-box; width: 100%; min-height: 6em; margin-bottom: 12px; resize: vertical; }
+button { margin-right: 8px; cursor: pointer; }
+output { display: block; min-height: 2em; padding: 15px; margin-top: 18px; background: #161d16; color: #d8f6c6; border-radius: 8px; font-size: 1.25rem; }
+</style>
+</head>
+<body>
+<main>
+  <small>시뮬레이션 · 실물 미연결</small>
+  <h1>無뚝뚝</h1>
+  <p>마음이 없는 게 아니라, 말이 없을 뿐.</p>
+  <label for="utterance">가상 대화에서 방금 들은 말</label>
+  <textarea id="utterance" maxlength="180" placeholder="오늘 동네 책방에 다녀왔어."></textarea>
+  <button type="button" id="tap">탭 미리보기</button>
+  <button type="button" id="reset">초기화</button>
+  <output id="lens" aria-live="polite" aria-label="안경에 띄울 한 줄"></output>
+</main>
+<script type="module">
+const input = document.querySelector('#utterance');
+const lens = document.querySelector('#lens');
+
+const timePrefix = /^(?:(?:오늘 아침에|오늘|어제|아까|이번 주에|지난 주에|주말에|저녁에|점심에|퇴근길에|출근길에)\s+)*/u;
+const patterns = [
+  { match: /^(.+?)에?\s+(?:처음\s+)?(?:다녀왔어|갔다 왔어|가 ?봤어|가 ?봤다)$/u, ending: ' 어땠어?' },
+  { match: /^(.+?)(?:을|를)\s+(?:만들었어|끓였어)$/u, ending: ' 어떻게 만들었어?' },
+  { match: /^(.+?)(?:을|를)\s+시작했어$/u, ending: ' 시작해 보니 어때?' },
+  { match: /^(?:.+?에서\s+)?(.+?)(?:을|를)?\s+샀어$/u, ending: ' 어때?' },
+  { match: /^(.+?(?:이랑|랑|하고))\s+산책했어$/u, ending: ' 어디 걸었어?' },
+  { match: /^(.+?)(?:으로|로)\s+걸었(?:어(?:요)?|다)$/u, ending: ' 어땠어?' },
+  { match: /^(.+?)을?\s+한 바퀴 돌았어$/u, ending: ' 어땠어?' },
+  { match: /^.+?에 심은\s+(.+?)(?:이|가)\s+(?:처음\s+)?열렸어$/u, ending: ' 몇 개 열렸어?' },
+];
+const unclear = /(?:^|\s)(?:(?:그거|그것|저거|이거|그게|거기|여기|저기)(?:를|을|에|에서|로|으로|도|만|는|은)?|이걸|그걸|저걸|어디|무슨|안|못)(?=\s|$)/u;
+const endsDiscussion = /(?:묻지\s*마|그만(?:하자|해|하고)|말하고 싶지 않|말하기 싫|얘기(?:는)?\s*하지\s*말자|여기까지 하자|다음에 하자|가봐야)/u;
+
+function questionFor(utterance) {
+  const clause = utterance.trim().normalize('NFC').replace(/[.!]$/u, '').trim();
+  if (!clause || /[.!?:;"'“”‘’\n\r]/u.test(clause) || endsDiscussion.test(clause)) return '';
+  // A cause may be negative even when the final event happened.
+  const clauses = clause.split(/(?:아서|어서|여서|와서|워서|해서|라서|혀서|려서|돼서)(?:,\s*|\s+)/u);
+  if (clauses.some(part => part.includes(','))) return '';
+  const text = clauses.at(-1).replace(timePrefix, '');
+  if (unclear.test(text)) return '';
+  for (const { match, ending } of patterns) {
+    const topic = text.match(match)?.[1].trim();
+    if (!topic || !/^[가-힣0-9]+(?: [가-힣0-9]+){0,3}$/u.test(topic)) continue;
+    const question = topic + ending;
+    return [...question].length <= 24 ? question : '';
+  }
+  return '';
+}
+
+input.addEventListener('input', () => { lens.textContent = ''; });
+document.querySelector('#tap').addEventListener('click', () => {
+  lens.textContent = questionFor(input.value);
+});
+document.querySelector('#reset').addEventListener('click', () => {
+  input.value = '';
+  lens.textContent = '';
+});
+</script>
+</body>
+</html>

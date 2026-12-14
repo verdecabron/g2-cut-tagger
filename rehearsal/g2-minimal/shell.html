@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="ko">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>無뚝뚝 · 한 줄 리허설</title>
+<style>
+body { margin: 0; background: #f5f3e8; color: #283225; font: 16px/1.55 system-ui,sans-serif; }
+main { width: min(550px, calc(100% - 48px)); margin: 70px auto; }
+h1 { margin: 10px 0 0; font-size: 2.5rem; }
+p { margin: 8px 0 24px; } label { display: block; margin-bottom: 5px; }
+select, button { font: inherit; padding: 8px 11px; border: 1px solid #737a68; border-radius: 8px; color: inherit; background: #fffdf5; }
+select { width: 100%; margin-bottom: 12px; } button { margin-right: 8px; cursor: pointer; }
+output { display: block; min-height: 2em; padding: 15px; margin-top: 18px; background: #161d16; color: #d8f6c6; border-radius: 8px; font-size: 1.25rem; }
+</style></head>
+<body>
+<main>
+<small>시뮬레이션 · 실물 미연결</small>
+<h1>無뚝뚝</h1>
+<p>마음이 없는 게 아니라, 말이 없을 뿐.</p>
+<label for="utterance">가상 대화에서 방금 들은 말</label>
+<select id="utterance"><option value="">대사를 고르세요</option></select>
+<button id="tap">탭 미리보기</button><button id="reset">초기화</button>
+<output id="lens" aria-live="polite" aria-label="안경에 띄울 한 줄"></output>
+<small id="status" role="status">가상 대사 · 고마움 표현</small>
+</main>
+<div id="report" hidden></div>
+<script type="module">/* OFFLINE_BUNDLE */</script>
+</body></html>

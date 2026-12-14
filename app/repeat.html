@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>無뚝뚝 · 대화 연습</title>
+  <link rel="stylesheet" href="./src/repeat.css">
+</head>
+<body>
+  <main id="repeat-controls">
+    <header>
+      <p class="eyebrow">시뮬레이션 · 실물 미연결</p>
+      <h1>無뚝뚝</h1>
+      <p>마음이 없는 게 아니라, 말이 없을 뿐.</p>
+    </header>
+    <section aria-labelledby="contact-title">
+      <h2 id="contact-title">대화 상대</h2>
+      <label for="contact">상대 선택</label>
+      <select id="contact"></select>
+      <form id="add-contact" autocomplete="off">
+        <label for="alias">새 상대의 별명</label>
+        <div class="row">
+          <input id="alias" maxlength="24" required placeholder="예: 친구">
+          <button>상대 추가</button>
+        </div>
+      </form>
+    </section>
+    <section aria-labelledby="memory-title">
+      <h2 id="memory-title">다음에 다시 묻고 싶은 이야기</h2>
+      <p id="saved-memory"></p>
+      <form id="memory-form" autocomplete="off">
+        <fieldset id="memory-controls">
+          <label for="note">기억할 한마디</label>
+          <input id="note" maxlength="120" required placeholder="예: 도예 수업을 시작한다고 했다">
+          <label for="memory-question">다음에 물을 말 (선택, 24자 이내)</label>
+          <input id="memory-question" maxlength="24" placeholder="예: 도예 수업은 어땠어?">
+          <div class="row">
+            <button id="save-memory">기억 저장</button>
+            <button id="remove-memory" type="button" class="secondary">기억 지우기</button>
+            <button id="discard-memory" type="button" class="secondary" hidden>기억 입력 되돌리기</button>
+          </div>
+        </fieldset>
+      </form>
+      <p class="detail">저장한 기억은 이 브라우저에 남습니다. 짧은 안부에는 직접 적어 둔 질문이나 기억에서 찾은 주제를 꺼냅니다.</p>
+    </section>
+    <section aria-labelledby="conversation-title">
+      <h2 id="conversation-title">지금 대화</h2>
+      <form id="conversation-form" autocomplete="off">
+        <label for="voice-file">가상 대화 음성 파일</label>
+        <input id="voice-file" type="file" accept="audio/*,.wav,.mp3,.m4a,.webm,.aiff">
+        <p id="voice-status" class="detail" role="status"></p>
+        <label for="utterance">상대가 방금 한 말</label>
+        <textarea id="utterance" rows="2" maxlength="280" placeholder="예: 어, 별일 없어."></textarea>
+        <p class="detail">방금 한 말은 이 대화에서만 씁니다. 현재 대화의 몇 가지 단서와 직접 저장한 질문을 바탕으로 제안합니다.</p>
+        <div class="row">
+          <button id="tap" aria-describedby="tap-hint">탭 미리보기</button>
+          <button id="next" type="button" class="secondary">다음 대화 시작</button>
+        </div>
+        <p id="tap-hint" class="detail"></p>
+      </form>
+      <h3 id="mirror-title">안경에 보낸 문장 미리보기</h3>
+      <p id="simulator-status" class="detail" role="status" hidden></p>
+      <output id="lens" aria-live="polite"></output>
+      <p id="tap-status" class="detail" role="status"></p>
+      <form id="feedback" hidden autocomplete="off">
+        <fieldset id="feedback-controls">
+          <legend>이 질문을 어떻게 썼나요?</legend>
+          <label for="reason">이유 (선택)</label>
+          <select id="reason">
+            <option value="">선택하지 않음</option>
+            <option value="natural">말하기 자연스러웠어요</option>
+            <option value="off-topic">지금 이야기와 달랐어요</option>
+            <option value="wrong-timing">지금 묻기엔 때가 아니었어요</option>
+            <option value="wording">내 말투와 달랐어요</option>
+          </select>
+          <div class="row">
+            <button name="outcome" value="used">그대로 말함</button>
+            <button name="outcome" value="adapted">바꿔 말함</button>
+            <button name="outcome" value="skipped">건너뜀</button>
+          </div>
+        </fieldset>
+      </form>
+    </section>
+    <section aria-labelledby="history-title">
+      <h2 id="history-title">질문 사용 기록</h2>
+      <p id="counts"></p>
+      <button id="export" type="button" class="secondary">사용 기록 JSON 내려받기</button>
+      <p class="detail">내려받는 파일에는 질문의 근거 유형, 사용 여부, 선택한 이유, 질문 규칙 버전만 들어갑니다.</p>
+    </section>
+    <p id="status" role="status"></p>
+  </main>
+  <main id="repeat-simulator" hidden>
+    <p>공식 G2 시뮬레이터 · 실물 미연결</p>
+    <p id="g2-status" role="status">G2 시뮬레이터에 연결 중입니다.</p>
+  </main>
+  <script type="module" src="./src/repeat-entry.js"></script>
+</body>
+</html>

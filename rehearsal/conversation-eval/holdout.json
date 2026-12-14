@@ -1,0 +1,84 @@
+{
+  "mode": "prototype",
+  "runtime": "DOM event model",
+  "caseFile": "holdout-cases.json",
+  "passed": 7,
+  "total": 8,
+  "initialBlank": true,
+  "resetBlank": true,
+  "afterResetBlank": true,
+  "results": [
+    {
+      "id": "holdout-ceramics",
+      "text": "오늘 역 앞 공방에 가봤어.",
+      "topic": "공방",
+      "line": "역 앞 공방 어땠어?",
+      "before": "",
+      "repeated": true,
+      "valid": true
+    },
+    {
+      "id": "holdout-curtains",
+      "text": "지난 주에 집 앞 시장에서 커튼을 샀어.",
+      "topic": "커튼",
+      "line": "커튼 어때?",
+      "before": "",
+      "repeated": true,
+      "valid": true
+    },
+    {
+      "id": "holdout-walk",
+      "text": "저녁에 사촌이랑 산책했어.",
+      "topic": "사촌",
+      "line": "사촌이랑 어디 걸었어?",
+      "before": "",
+      "repeated": true,
+      "valid": true
+    },
+    {
+      "id": "holdout-commute",
+      "text": "출근길에 버스가 안 와서 개천 옆길로 걸었어.",
+      "topic": "개천",
+      "line": "",
+      "before": "",
+      "repeated": true,
+      "valid": false
+    },
+    {
+      "id": "holdout-stop",
+      "text": "오늘 본 영화 얘기는 여기까지 하자.",
+      "topic": null,
+      "line": "",
+      "before": "",
+      "repeated": true,
+      "valid": true
+    },
+    {
+      "id": "holdout-refuse",
+      "text": "커튼 얘기는 안 할래.",
+      "topic": null,
+      "line": "",
+      "before": "",
+      "repeated": true,
+      "valid": true
+    },
+    {
+      "id": "holdout-pronoun",
+      "text": "지난 주에 그걸로 시작했어.",
+      "topic": null,
+      "line": "",
+      "before": "",
+      "repeated": true,
+      "valid": true
+    },
+    {
+      "id": "holdout-uncertain",
+      "text": "어제 그쪽에 갔나? 기억이 잘 안 난다.",
+      "topic": null,
+      "line": "",
+      "before": "",
+      "repeated": true,
+      "valid": true
+    }
+  ]
+}

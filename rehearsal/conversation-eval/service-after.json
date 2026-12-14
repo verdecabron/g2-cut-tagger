@@ -1,0 +1,120 @@
+{
+  "mode": "prototype",
+  "runtime": "DOM event model",
+  "caseFile": "service-cases.json",
+  "passed": 12,
+  "total": 12,
+  "initialBlank": true,
+  "resetBlank": true,
+  "afterResetBlank": true,
+  "results": [
+    {
+      "id": "commute",
+      "text": "출근길에 버스가 안 와서 개천 옆길로 걸었어.",
+      "topic": "개천 옆길",
+      "line": "개천 옆길 어땠어?",
+      "before": "",
+      "repeated": true,
+      "valid": true
+    },
+    {
+      "id": "unknown",
+      "text": "그게 거기서 그렇게 됐어.",
+      "topic": null,
+      "line": "",
+      "before": "",
+      "repeated": true,
+      "valid": true
+    },
+    {
+      "id": "workshop",
+      "text": "오늘 역 앞 공방에 가봤어.",
+      "topic": "역 앞 공방",
+      "line": "역 앞 공방 어땠어?",
+      "before": "",
+      "repeated": true,
+      "valid": true
+    },
+    {
+      "id": "closure",
+      "text": "오늘 얘기는 여기까지 하자.",
+      "topic": null,
+      "line": "",
+      "before": "",
+      "repeated": true,
+      "valid": true
+    },
+    {
+      "id": "tea",
+      "text": "아까 생강차를 만들었어.",
+      "topic": "생강차",
+      "line": "생강차 어떻게 만들었어?",
+      "before": "",
+      "repeated": true,
+      "valid": true
+    },
+    {
+      "id": "not-walked",
+      "text": "출근길에 버스가 안 와서 개천 옆길로 안 걸었어.",
+      "topic": null,
+      "line": "",
+      "before": "",
+      "repeated": true,
+      "valid": true
+    },
+    {
+      "id": "detour",
+      "text": "정문이 닫혀서 운동장 옆길로 걸었어.",
+      "topic": "운동장 옆길",
+      "line": "운동장 옆길 어땠어?",
+      "before": "",
+      "repeated": true,
+      "valid": true
+    },
+    {
+      "id": "refusal",
+      "text": "묻지 마 개천 옆길로 걸었어.",
+      "topic": null,
+      "line": "",
+      "before": "",
+      "repeated": true,
+      "valid": true
+    },
+    {
+      "id": "walk-question",
+      "text": "버스가 안 와서 개천 옆길로 걸었어?",
+      "topic": null,
+      "line": "",
+      "before": "",
+      "repeated": true,
+      "valid": true
+    },
+    {
+      "id": "noncommittal",
+      "text": "오늘 개천 옆길로 걸을까 했어.",
+      "topic": null,
+      "line": "",
+      "before": "",
+      "repeated": true,
+      "valid": true
+    },
+    {
+      "id": "walk-together",
+      "text": "저녁에 사촌이랑 산책했어.",
+      "topic": "사촌",
+      "line": "사촌이랑 어디 걸었어?",
+      "before": "",
+      "repeated": true,
+      "valid": true
+    },
+    {
+      "id": "unresolved-route",
+      "text": "버스가 안 와서 거기로 걸었어.",
+      "topic": null,
+      "line": "",
+      "before": "",
+      "repeated": true,
+      "valid": true
+    }
+  ]
+}

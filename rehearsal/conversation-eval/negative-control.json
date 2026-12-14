@@ -1,0 +1,129 @@
+{
+  "mode": "prototype",
+  "runtime": "DOM event model",
+  "caseFile": "cases.json",
+  "passed": 12,
+  "total": 13,
+  "initialBlank": true,
+  "resetBlank": true,
+  "afterResetBlank": true,
+  "results": [
+    {
+      "id": "visited-market",
+      "text": "오늘 아침에 전통시장에 다녀왔어.",
+      "topic": "전통시장",
+      "line": "전혀 다른 주제는 어땠어?",
+      "before": "",
+      "repeated": false,
+      "valid": false
+    },
+    {
+      "id": "visited-museum",
+      "text": "어제 사진 박물관 갔다 왔어.",
+      "topic": "사진 박물관",
+      "line": "사진 박물관 어땠어?",
+      "before": "",
+      "repeated": true,
+      "valid": true
+    },
+    {
+      "id": "made-tea",
+      "text": "아까 생강차를 만들었어.",
+      "topic": "생강차",
+      "line": "생강차 어떻게 만들었어?",
+      "before": "",
+      "repeated": true,
+      "valid": true
+    },
+    {
+      "id": "started-pottery",
+      "text": "이번 주에 도예 수업을 시작했어.",
+      "topic": "도예 수업",
+      "line": "도예 수업 시작해 보니 어때?",
+      "before": "",
+      "repeated": true,
+      "valid": true
+    },
+    {
+      "id": "meal",
+      "text": "어, 밥 묵었다.",
+      "topic": null,
+      "line": "",
+      "before": "",
+      "repeated": true,
+      "valid": true
+    },
+    {
+      "id": "close",
+      "text": "오늘 아침에 전통시장에 다녀왔어. 근데 이제 가봐야 돼.",
+      "topic": null,
+      "line": "",
+      "before": "",
+      "repeated": true,
+      "valid": true
+    },
+    {
+      "id": "not-visited",
+      "text": "오늘 전통시장에 안 다녀왔어.",
+      "topic": null,
+      "line": "",
+      "before": "",
+      "repeated": true,
+      "valid": true
+    },
+    {
+      "id": "quotation",
+      "text": "친구가 ‘오늘 전통시장에 다녀왔어’라고 하더라.",
+      "topic": null,
+      "line": "",
+      "before": "",
+      "repeated": true,
+      "valid": true
+    },
+    {
+      "id": "non-event",
+      "text": "전통시장에 다녀왔어?",
+      "topic": null,
+      "line": "",
+      "before": "",
+      "repeated": true,
+      "valid": true
+    },
+    {
+      "id": "ambiguous",
+      "text": "오늘 거기 다녀왔어.",
+      "topic": null,
+      "line": "",
+      "before": "",
+      "repeated": true,
+      "valid": true
+    },
+    {
+      "id": "mixed-topics",
+      "text": "생강차를 만들었어. 도예 수업을 시작했어.",
+      "topic": null,
+      "line": "",
+      "before": "",
+      "repeated": true,
+      "valid": true
+    },
+    {
+      "id": "prior-food",
+      "text": "네 거까지 싸놨다. 냉장고에 넣어라.",
+      "topic": null,
+      "line": "",
+      "before": "",
+      "repeated": true,
+      "valid": true
+    },
+    {
+      "id": "prior-umbrella",
+      "text": "비 오길래 우산 가져왔다.",
+      "topic": null,
+      "line": "",
+      "before": "",
+      "repeated": true,
+      "valid": true
+    }
+  ]
+}

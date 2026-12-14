@@ -1,0 +1,43 @@
+:root {
+  font-family: "Apple SD Gothic Neo", "Malgun Gothic", system-ui, sans-serif;
+  color: #221f1b;
+  background: #f5f1e8;
+  --line: #d5cdbd;
+  --accent: #a13c2b;
+}
+* { box-sizing: border-box; }
+body { margin: 0; }
+main { max-width: 42rem; padding: clamp(1.5rem, 6vw, 4rem) 1.25rem; margin: auto; }
+p { margin: 0; }
+h1 { margin: 0.2rem 0 0.75rem; font-family: "Songti SC", "AppleMyungjo", serif; font-size: clamp(3rem, 11vw, 5.75rem); line-height: 1; }
+.subtitle { font-size: 0.9rem; color: var(--accent); font-weight: 700; }
+.mode { font-size: 0.9rem; margin-bottom: 1.6rem; }
+.panel { border: 1px solid var(--line); padding: 1rem; margin-top: 0.8rem; background: #fffcf5; }
+.comparison-lines { display: grid; gap: 0.35rem; margin: 0; }
+.comparison-lines > div { display: grid; grid-template-columns: 7em minmax(0, 1fr); gap: 0.4rem; padding: 0.35rem 0.5rem; background: #f5f1e8; }
+.comparison-lines dt { font-size: 0.8rem; font-weight: 700; }
+.comparison-lines dd { margin: 0; overflow-wrap: anywhere; }
+#comparison-context { margin: 0.35rem 0 0.65rem; overflow-wrap: anywhere; }
+label, h2 { font-size: 0.95rem; font-weight: 700; }
+h2 { margin: 0; }
+textarea { display: block; width: 100%; resize: vertical; margin: 0.6rem 0; padding: 0.7rem; font: inherit; color: inherit; border: 1px solid var(--line); background: inherit; }
+select { display: block; margin: 0.6rem 0; padding: 0.4rem 0.65rem; font: inherit; color: inherit; border: 1px solid var(--line); background: inherit; }
+textarea:focus-visible, select:focus-visible, input:focus-visible, button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+#input-note, #profile-note, .hint { color: #5a5146; font-size: 0.8rem; margin-bottom: 0.65rem; }
+.actions { display: flex; align-items: center; justify-content: space-between; gap: 0.65rem; }
+#status { font-size: 0.85rem; }
+button { flex: none; border: 1px solid var(--line); background: inherit; color: inherit; padding: 0.4rem 0.65rem; font: inherit; cursor: pointer; }
+.mirror { color: #d6f5b1; background: #202819; border-color: #202819; min-height: 6rem; }
+.mirror h2 { font-size: 0.8rem; font-weight: 500; }
+#display { min-height: 1.5em; margin-top: 0.65rem; font-size: 1.18rem; }
+#question-source { margin-top: 0.35rem; font-size: 0.8rem; }
+
+.section-heading { margin: 1rem 0 0.5rem; }
+#profile-form { justify-content: flex-start; flex-wrap: wrap; }
+#profile-label { border: 1px solid var(--line); background: inherit; padding: 0.4rem 0.65rem; font: inherit; }
+#dialogue { border: 0; margin: 0 0 0.65rem; padding: 0; }
+#dialogue label { display: block; font-weight: 400; padding: 0.3rem 0; }
+#dialogue input { margin: 0 0.5rem 0 0; }
+#memory-status { margin: 0.65rem 0 0; }
+.utterance-label { display: block; margin-top: 0.85rem; }
+button:disabled { opacity: 0.55; cursor: default; }

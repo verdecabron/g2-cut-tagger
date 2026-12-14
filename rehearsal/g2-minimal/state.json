@@ -1,0 +1,51 @@
+{
+  "goalHash": "4b72d38ae27a9a736698f39d2ed8e0e0a66abf6d8c85cb49260a38936b93c713",
+  "openedAt": 1797132977698,
+  "records": [
+    {
+      "round": 1,
+      "id": "blank",
+      "at": "2026-12-13T03:36:17.698Z",
+      "ok": true,
+      "detail": "초기 상태와 선택 직후 빈 화면 확인"
+    },
+    {
+      "round": 2,
+      "id": "context",
+      "at": "2026-12-13T03:36:19.788Z",
+      "ok": true,
+      "detail": "내 몫까지 챙겨줘서 고마워. / 우산 챙겨줘서 고마워. / 빈 화면"
+    },
+    {
+      "round": 3,
+      "id": "bridge",
+      "at": "2026-12-13T03:36:20.757Z",
+      "ok": true,
+      "detail": "내 몫까지 챙겨줘서 고마워. / 우산 챙겨줘서 고마워. / 빈 화면"
+    },
+    {
+      "round": 4,
+      "id": "official",
+      "at": "2026-12-13T03:36:21.674Z",
+      "ok": false,
+      "detail": "error: invalid URL format (expected http:// or https://)",
+      "cause": "serverless-url"
+    },
+    {
+      "round": 5,
+      "id": "official",
+      "at": "2026-12-13T03:36:22.010Z",
+      "ok": false,
+      "detail": "error: invalid URL format (expected http:// or https://)",
+      "cause": "serverless-url"
+    }
+  ],
+  "passed": [
+    "blank",
+    "context",
+    "bridge"
+  ],
+  "stopped": "같은 원인 두 번: error: invalid URL format (expected http:// or https://)",
+  "goodHash": "e455f6bc86e011d6d92dbe1716e06e9dcaae8bfa7e0eaeee90d39e6131122b6a",
+  "next": "official"
+}

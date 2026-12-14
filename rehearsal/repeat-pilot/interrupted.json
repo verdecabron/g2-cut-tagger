@@ -1,0 +1,77 @@
+{
+  "status": "failed",
+  "officialSimulator": true,
+  "paced": true,
+  "visits": [
+    {
+      "person": "수진",
+      "phase": "first",
+      "remembered": "저장한 기억이 없습니다.",
+      "rows": [
+        {
+          "id": "same-greeting",
+          "text": "어, 별일 없어.",
+          "at": 0,
+          "selected": "수진",
+          "preTapBlank": true,
+          "clearedMs": 8,
+          "question": "오늘 하루 어땠어?",
+          "tapToMirrorAndFrameMs": 194,
+          "source": "generic",
+          "action": "used",
+          "reason": "natural",
+          "said": "오늘 하루 어땠어?",
+          "feedback": "saved",
+          "visibleJustBeforeNextTurn": "오늘 하루 어땠어?"
+        },
+        {
+          "id": "bicycle",
+          "text": "저기 자전거 지나간다.",
+          "at": 60,
+          "selected": "수진",
+          "preTapBlank": true,
+          "clearedMs": 171,
+          "action": "not-tapped",
+          "reason": "지나가는 말, 대화 중"
+        },
+        {
+          "id": "route",
+          "text": "버스가 안 와서 개천 옆길로 걸었어.",
+          "at": 130,
+          "selected": "수진",
+          "preTapBlank": true,
+          "clearedMs": 30,
+          "question": "그 얘기 조금 더 해줄래?",
+          "tapToMirrorAndFrameMs": 119,
+          "source": "generic",
+          "action": "adapted",
+          "reason": "wording",
+          "said": "개천 옆길 어땠어?",
+          "feedback": "blocked",
+          "visibleJustBeforeNextTurn": "그 얘기 조금 더 해줄래?"
+        },
+        {
+          "id": "route-correction",
+          "text": "개천을 건넌 건 아니고 옆길로만 갔어.",
+          "at": 205,
+          "selected": "수진",
+          "preTapBlank": true,
+          "clearedMs": 164,
+          "question": "그 얘기 조금 더 해줄래?",
+          "tapToMirrorAndFrameMs": 102,
+          "source": "generic",
+          "action": "skipped",
+          "reason": "off-topic",
+          "detail": "지금 말의 대상이 질문에 없음",
+          "feedback": "blocked"
+        }
+      ],
+      "idleChecks": 12
+    }
+  ],
+  "storageComparison": [],
+  "defects": [],
+  "startedAt": "2026-12-13T04:25:36.396Z",
+  "error": "Runtime.evaluate timeout",
+  "endedAt": "2026-12-13T04:45:38.109Z"
+}

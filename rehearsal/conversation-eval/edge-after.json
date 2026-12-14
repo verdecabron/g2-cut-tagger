@@ -1,0 +1,66 @@
+{
+  "mode": "prototype",
+  "runtime": "DOM event model",
+  "caseFile": "edge-cases.json",
+  "passed": 6,
+  "total": 6,
+  "initialBlank": true,
+  "resetBlank": true,
+  "afterResetBlank": true,
+  "results": [
+    {
+      "id": "raised-peppers",
+      "text": "텃밭에 심은 청양고추가 열렸어.",
+      "topic": "청양고추",
+      "line": "청양고추 몇 개 열렸어?",
+      "before": "",
+      "repeated": true,
+      "valid": true
+    },
+    {
+      "id": "free-open",
+      "text": "회의실 문이 열렸어.",
+      "topic": null,
+      "line": "",
+      "before": "",
+      "repeated": true,
+      "valid": true
+    },
+    {
+      "id": "requested-stop",
+      "text": "그 얘긴 그만하고 공원에 다녀왔어.",
+      "topic": null,
+      "line": "",
+      "before": "",
+      "repeated": true,
+      "valid": true
+    },
+    {
+      "id": "literal-book-title",
+      "text": "‘동네 한 바퀴’라는 책을 샀어.",
+      "topic": null,
+      "line": "",
+      "before": "",
+      "repeated": true,
+      "valid": true
+    },
+    {
+      "id": "unresolved-as-object",
+      "text": "오늘 이걸 샀어.",
+      "topic": null,
+      "line": "",
+      "before": "",
+      "repeated": true,
+      "valid": true
+    },
+    {
+      "id": "unresolved-as-place",
+      "text": "어제 거기도 가 봤어.",
+      "topic": null,
+      "line": "",
+      "before": "",
+      "repeated": true,
+      "valid": true
+    }
+  ]
+}
