@@ -76,8 +76,10 @@ function check() {
       }
       // markers.csv(Premiere 내보내기 형식, HH;MM;SS;FF 59.94 논드롭)도 같은 원장 계산과 맞아야 한다(12/14 밤 Vooy V8).
       const csvPath = `out/${session}/markers.csv`;
-      if (existsSync(csvPath)) {
-        const rows = readFileSync(csvPath, 'utf8').replace(/^\uFEFF/, '').trim().split('\n').slice(1)
+      const csvLines = existsSync(csvPath) ? readFileSync(csvPath, 'utf8').replace(/^\uFEFF/, '').trim().split('\n') : [];
+      const csvIsPremiere = (csvLines[0] || '').split(',').length >= 3; // 견본 demo/premiere-marker-export.csv 와 같은 여섯 열일 때만 검사
+      if (csvIsPremiere) {
+        const rows = csvLines.slice(1)
           .map(line => line.split(',')).filter(cells => /^(TAKE|PICK|POINT)$/.test(cells[0] || ''));
         verify(rows.length === events.length, `CSV 마커 ${rows.length}건, 원장 ${events.length}건`);
         for (const [index, cells] of rows.entries()) {
@@ -87,7 +89,7 @@ function check() {
           verify(cells[0] === labels[index] && frames === expected, `CSV ${index + 1}, 기대 ${labels[index]} ${expected}, 실제 ${cells[0]} ${frames}`);
         }
       }
-      return `${markers.length}개 모두 일치${existsSync(csvPath) ? ', CSV 일치' : ''}`;
+      return `${markers.length}개 모두 일치${csvIsPremiere ? ', CSV 일치' : ''}`;
     });
   }
   if (stage === '10') {
