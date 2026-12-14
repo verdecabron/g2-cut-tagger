@@ -25,3 +25,4 @@ cd ~/samdu34/g2-hackathon/rehearsal/poster && "/Applications/Google Chrome.app/C
 - v9(12/14 21:55): 본문·띠 문장 매끄럽게(설명 4줄, 띠 3줄). WebP·JPG 재생성.
 
 - v10(12/14 밤): 역할 목표 분리에 맞춰 문안 수정. 설명문의 용어 문장을 호스트 안경으로, 띠 둘째 칸을 「오늘 12/15 · 호스트 모드」로. 정지 이미지와 `poster-submit.webp`(13프레임, 1.55MB, 無편집 5초 → 교차 0.5초 → 無뚝뚝 2.5초 → 교차)를 다시 만들었다. Pillow는 CLT python3에 있다.
+- v11(12/14 밤): 오른쪽 아래에 상황판 QR(`status-qr.svg`, https://g2-cut-tagger-status.vercel.app, npx 캐시의 qrcode 패키지로 생성)과 「루프 상황판 · 실시간」 캡션. 작은 글 폭 850px. PNG·JPG·WebP 재생성. WebP의 둘째 그림은 여전히 `poster-draft.png`(어두운 초안)라 안경 화면 모형이 지금 사양(호스트/PD 분리)과 다르다.
