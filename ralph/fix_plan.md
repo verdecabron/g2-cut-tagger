@@ -32,10 +32,12 @@
 ## 사람 단계 (10:30~11:20)
 
 - [ ] 위 오늘 밤 항목이 다 있는지 다시 봅니다.
+- [ ] 08:30 체크인 뒤 바로. Even Hub(hub.evenrealities.com)에 Even Realities 앱 계정으로 로그인되는지, Codex 로그인·잔여 사용량·리셋권(help.openai.com 「How resets work in Codex」)을 확인한다. Codex 크레딧 300달러는 체크인 후 안내대로 받는다(받을 계정에 미리 로그인).
+- [ ] 팀 배정 대비. 운영진이 당일 트랙별로 팀을 임의 배정한다(12/14 확정 메일). 같은 팀이 되면 README와 이 파일의 "왜 만드는가"를 먼저 보여 주고, 랍스터 룰 때문에 루프는 이 노트북 하나에서만 돌리니 팀원에게는 Discord 질문, 데모 리허설(14:30), 제출 폼 작성(팀원 이름·루마 이메일 필요), 팀 사진을 나눈다. 제출은 팀에서 한 명이 한다.
 - [ ] 실물 G2 배정 여부 확인. 받았으면 2번 항목이 끝난 뒤 `evenhub qr --url "http://$(ipconfig getifaddr en0):5173/tagger.html"`로 띄워 싱글탭·스크롤 위·스크롤 아래가 각각 다른 이벤트로 오는지 봅니다. 그 전에는 `rehearsal/pick-frame-probe/run-g2.mjs --verify`로 시뮬레이터만 확인합니다. 못 받았으면 시뮬레이터 경로로 제출한다고 `decisions.md`에 적습니다.
 - [x] 백업 커밋 완료(12/14 밤, 7469c98). 無뚝뚝 0단계, pick-frame-probe, 컷 태거 계획이 `main`에 있습니다. 공개 저장소라 `.omc/`, `.claude/`, `reference/`(제3자 코드), `docs/research/samples/`(내부 제작 자료)는 `.gitignore`로 뺐고 로컬에는 그대로 있습니다. 아침에는 `git status --short`만 보고 바뀐 게 있으면 한 번 더 커밋합니다.
 - [ ] 노트북 핫스팟 연결, 릴레이가 쓸 노트북 IP를 `decisions.md` 첫 줄에 적는다.
-- [ ] 트랙 3 코치(유승호 님)에게 개발자 모드 QR 허용 여부 확인, 답을 `docs/00-brief.md`에 적는다.
+- [ ] 개발자 모드 QR 허용 여부를 묻는다. 창구는 Discord #운영-질문이다(12/14 FAQ: 팀명·자리·해 본 일을 적는다. API 키와 수정 링크는 가린다). 현장 코치 유승호 님에게 직접 물어도 된다. 답을 `docs/00-brief.md`에 적는다.
 - [ ] 첫 프롬프트를 고정한다. 백업 커밋 뒤 `git add ralph docs demo/galloa-events.json demo/audio-transcript.txt app/scenes.txt && git commit -m "첫 프롬프트: 컷 태거 fix_plan·PROMPT"`. 심사자가 첫 프롬프트와 그 변화를 묻는다(`docs/04-ralphthon.md` 5절). 13:30 뒤 PROMPT나 fix_plan을 고치면 그때마다 커밋해 변화가 git log에 남게 한다.
 - [x] GitHub 공개 저장소 https://github.com/verdecabron/g2-cut-tagger 에 푸시 완료(12/14 밤). 제출 링크의 '저장소'가 이것입니다. 루프 중 커밋은 에이전트가 하지 않으니 13:30 뒤 사람이 `git add -A && git commit && git push`로 올립니다.
 - [ ] `caffeinate -dims ralph/loop.sh` 시작. 11:30 전에 루프 1번이 돌기 시작하는 것까지 본다.
