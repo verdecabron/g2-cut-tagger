@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE xmeml>
+<xmeml version="5">
+ <sequence id="tagger-markers-sample">
+  <name>tagger-markers-sample</name>
+  <duration>10789</duration>
+  <rate><timebase>60</timebase><ntsc>TRUE</ntsc></rate>
+  <media>
+   <video><format><samplecharacteristics><width>1920</width><height>1080</height><rate><timebase>60</timebase><ntsc>TRUE</ntsc></rate></samplecharacteristics></format></video>
+   <audio>
+    <track>
+     <clipitem id="a1-1">
+      <name>g2-marker-test.wav</name><enabled>TRUE</enabled>
+      <duration>10789</duration>
+      <rate><timebase>60</timebase><ntsc>TRUE</ntsc></rate>
+      <start>0</start><end>10789</end>
+      <in>0</in><out>10789</out>
+      <file id="file-1">
+       <name>g2-marker-test.wav</name>
+       <pathurl>file:///Users/ydystudio/Desktop/g2-marker-test.wav</pathurl>
+       <rate><timebase>60</timebase><ntsc>TRUE</ntsc></rate>
+       <duration>10789</duration>
+       <media><audio><samplecharacteristics><depth>16</depth><samplerate>16000</samplerate></samplecharacteristics><channelcount>1</channelcount></audio></media>
+      </file>
+      <sourcetrack><mediatype>audio</mediatype><trackindex>1</trackindex></sourcetrack>
+     </clipitem>
+    </track>
+   </audio>
+  </media>
+  <marker><name>PICK</name><comment>S1 T2 pick</comment><in>2712</in><out>-1</out></marker>
+  <marker><name>POINT</name><comment>S2 T1 term 아세트알데하이드</comment><in>3123</in><out>-1</out></marker>
+  <marker><name>TAKE</name><comment>S2 T2</comment><in>4200</in><out>-1</out></marker>
+ </sequence>
+</xmeml>

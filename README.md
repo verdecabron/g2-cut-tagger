@@ -1,4 +1,4 @@
-# 無뚝뚝 — Even Realities G2 해커톤 (BOLD SEOUL 2026 랄프톤)
+# 컷 태거 · Even Realities G2 해커톤 (BOLD SEOUL 2026 랄프톤)
 
 행사장에서는 Codex 로 작업합니다. 진입 문서는 `AGENTS.md`(Codex) 와 `CLAUDE.md`(Claude Code) 이고 내용은 같습니다.
 
@@ -27,6 +27,7 @@
 | `docs/14-ceo-review.md` | 계획 심사(gstack HOLD SCOPE): 구현 가능성, 실패 경로, 고친 점, Codex 외부 리뷰 |
 | `demo/galloa-events.json` | 갈로아 2편 실제 사건 8건, 태거 상태 테스트 고정값 |
 | `rehearsal/POSTER-tagger.md` | 컷 태거 포스터 문안과 3분 데모 멘트 |
+| `demo/premiere-roundtrip/` | 12/14 Premiere 2027 왕복 증거. XML 가져오기는 되고 CSV는 안 됨 |
 | `demo/audio.wav` · `audio-transcript.txt` | 장홍제 편 촬영 원본 11:54~14:54, 3분. 4번 음성 추적 입력과 --transcript 대체 입력 |
 | `ralph/` | 당일 랄프 루프: 첫 프롬프트, 계획, 결정 기록, `loop.sh` |
 

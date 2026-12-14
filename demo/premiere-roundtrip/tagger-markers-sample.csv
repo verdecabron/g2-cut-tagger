@@ -1,0 +1,4 @@
+Marker Name,Description,In,Out,Duration,Marker Type
+PICK,S1 T2 pick,00:00:45:12,00:00:45:12,00:00:00:00,Comment
+POINT,S2 T1 term 아세트알데하이드,00:00:52:03,00:00:52:03,00:00:00:00,Comment
+TAKE,S2 T2,00:01:10:00,00:01:10:00,00:00:00:00,Comment

@@ -118,9 +118,9 @@
       │                                        │                                        ▼
       │                                  scene-match.js ◀── whisper-server(:8178) ◀── demo/audio.wav 5초 조각
       │                                        │                                        │
-      └────────────────────────────────────────┴──── out/<session>/markers.csv · tags.json · shotlog.md
+      └────────────────────────────────────────┴──── out/<session>/markers.xml · markers.csv · tags.json · shotlog.md
                                                                        │
-                                                             13:45 Premiere Import Markers
+                                                             13:45 Premiere 파일 > 가져오기(markers.xml)
 ```
 
 경계는 셋입니다. 안경 쪽은 상태와 표시만 알고 시각은 보내기만 합니다. 릴레이는 시각과 파일을 쥡니다. 음성은 릴레이 안의 한 갈래이고 안경에는 "장면이 바뀌었다"만 밉니다.
@@ -241,7 +241,7 @@ AI 슬롭 위험은 낮습니다. 글꼴 크기 조절이 없고 네 줄 안에�
 | 8 | (Codex 지적) t0Ms는 릴레이 시계가 아니라 첫 TAKE의 sentMs. 새로 고침 시 시계 리셋 주의 | fix_plan 확정 사양 | 반영됨(사실 정정) |
 | 9 | (Codex 지적) Vite가 127.0.0.1에만 묶여 QR 접속 불가, /tag가 릴레이에 안 닿음. 릴레이가 esbuild 번들로 앱을 직접 서빙하고 0.0.0.0:5173 | fix_plan 확정 사양·1·2번, PROMPT | 반영됨(D5) |
 | 10 | (Codex 지적) "POINT 뒤 TAKE면 용어 쌍"은 훅 POINT 뒤 정상 TAKE를 오분류. 전사의 용어 일치로 구분하고 용어 POINT에만 다음 TAKE 연결 | fix_plan 확정 사양·4번 | 반영됨(D6) |
-| 11 | (Codex 지적) Premiere는 내보내기 샘플만으론 가져오기 보장 없음. 오늘 밤 같은 파일을 Import Markers로 왕복 확인 | fix_plan 사람 단계 | 반영됨(사람 몫) |
+| 11 | (Codex 지적) Premiere는 내보내기 샘플만으론 가져오기 보장 없음. 오늘 밤 왕복 확인 | fix_plan 사람 단계 | 확인됨(12/14 18:20). 지적이 맞았습니다. Premiere에 CSV 마커 가져오기가 없어 산출물에 FCP XML(markers.xml)을 추가했고 XML 왕복은 프레임까지 일치 |
 | 12 | (Codex 지적) `git add -A` 범위. .gitignore에 .DS_Store, out/, demo/*.wav 추가하고 커밋 전 git status 확인 | .gitignore, fix_plan | 반영됨 |
 | 13 | 제출 설명문에 "음성 입력은 오늘 파일, 마이크 경로 없음"을 한 문장으로 | fix_plan 6번 | 반영됨(Codex 지적 수용) |
 

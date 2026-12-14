@@ -210,7 +210,7 @@
     <div class="node new"><div class="who">신규 · 안경 웹앱</div><h4>G2 + Even 앱</h4><p>SDK 이벤트 CLICK, SCROLL_TOP, SCROLL_BOTTOM을 받아 시각을 찍고 화면 줄을 바꿉니다.</p></div>
     <div class="node new"><div class="who">신규 · 노트북 한 파일</div><h4>릴레이 서버</h4><p>/tag 로 받은 시각에서 t0를 빼 타임코드를 만들고, 정지 때 두 파일을 씁니다.</p></div>
     <div class="node new"><div class="who">신규 · 산출물</div><h4>markers.csv · tags.json</h4><p>Premiere 마커 형식과 파이프라인용 JSON. 같은 session_id로 묶입니다.</p></div>
-    <div class="node"><div class="who">기존 · Premiere</div><h4>마커 가져오기</h4><p>마커 패널에서 Import Markers. PICK 초록, POINT 주황으로 타임라인에 꽂힙니다.</p></div>
+    <div class="node"><div class="who">기존 · Premiere</div><h4>마커 가져오기</h4><p>파일 &gt; 가져오기로 markers.xml을 열면 마커가 든 59.94 시퀀스가 생깁니다(12/14 Premiere 2027 확인. CSV는 Premiere가 마커로 못 읽습니다).</p></div>
     <div class="node"><div class="who">기존 · AI 1차 편집, YDYCUT·YDYPOINT</div><h4>1차 컷과 강조 자막</h4><p>PICK 없는 테이크를 버리고, 훅 후보는 오프닝 후보로, 용어는 풀어 말한 테이크와 함께 용어 카드 소재로 넘깁니다.</p></div>
   </div>
   <div class="flownote"><span><i></i>내일 만드는 것 세 칸</span><span><i class="old"></i>이미 있는 것 두 칸</span></div>
@@ -225,7 +225,7 @@
       <tr><td>1:05</td><td>테이크 2 시작</td><td>스크롤 아래 → S1 오프닝 T2</td><td>경계 기록</td></tr>
       <tr><td>1:25</td><td>테이크 2 깔끔하게 끝남</td><td>싱글탭 → [ PICK ] S1 T2 (S1 확정)</td><td>PICK 00:00:45:12</td></tr>
       <tr><td>1:30</td><td>S2로 넘어가 "성분표를 보시죠"</td><td>스크롤 아래 → S2 T1, 스크롤 위 → [ POINT ] S2 T1</td><td>POINT 00:00:52:03</td></tr>
-      <tr><td>1:40</td><td>컷</td><td>스크롤 아래 길게 → STOP</td><td>markers.csv, tags.json 생성, Premiere에 마커 꽂힘</td></tr>
+      <tr><td>1:40</td><td>컷</td><td>스크롤 아래 길게 → STOP</td><td>markers.xml·markers.csv·tags.json 생성, Premiere에 XML 가져오기로 마커 꽂힘</td></tr>
     </tbody>
   </table>
   </div>
