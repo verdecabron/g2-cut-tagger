@@ -13,6 +13,7 @@
 
 ## 규칙
 
+- 한 항목을 두 루프 연속 못 끝냈으면 세 번째 루프에서는 그 항목을 `ralph/IMPOSSIBLE.md`에 적고(항목 번호, 시도한 방법, 실패한 검증 출력 마지막 10줄, 막힌 이유 한 줄) 체크하지 않은 채 다음 항목으로 넘어간다. 같은 명령을 세 번 똑같이 돌리지 않는다.
 - 한 루프에 한 항목. 항목이 끝나면 `fix_plan.md`의 체크박스를 `[x]`로 바꾸고 "끝났다는 증거" 칸에 실제 결과를 적는다. 끝나지 않았으면 체크하지 말고 `decisions.md`에 막힌 이유를 적는다.
 - 고치기 전에 먼저 검색한다. 이미 있는 틀을 다시 만들지 않는다. 화면 생성과 갱신은 `app/src/repeat-g2.js`, 릴레이 전송은 `app/src/repeat-relay-client.js`, 시뮬레이터 자동화와 esbuild 번들·서빙·markers.csv 쓰기는 `rehearsal/pick-frame-probe/run-g2.mjs`, 자식 프로세스와 타임아웃은 `app/repeat-voice.js`에 있다. 본떠서 새 파일로 만들고 원본은 두지 않는다.
 - 無뚝뚝 코드는 백업선이라 건드리지 않는다. `app/src/main.js`, `app/src/repeat*.js`, `app/src/question.js`, `app/index.html`, `app/vite.config.js`, `rehearsal/repeat-pilot/`은 읽기만 한다. Vite를 띄우지 않는다. 안경 앱은 `app/server/tagger-relay.mjs`가 서빙한다.
