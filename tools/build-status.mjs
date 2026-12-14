@@ -109,6 +109,19 @@ const humanBlocks = humanSecs.map(s => `<h3>${esc(s.title)} <small>${s.human.fil
 const timeline = [...changelog.map(l => ({ k: 'codex', t: l })), ...reviews.map(r => ({ k: 'claude', t: `루프 ${r.n} 검토: ${r.verdict}. ${r.body.slice(0, 160)}` }))]
   .sort((a, b) => (+(a.t.match(/루프 (\d+)/) || [0, 0])[1]) - (+(b.t.match(/루프 (\d+)/) || [0, 0])[1]));
 
+const reviewMd = (() => {
+  const line = (t, n = 160) => String(t).replace(/\s+/g, ' ').trim().slice(0, n);
+  const out = [];
+  out.push('# 컷 태거 랄프 루프 상태 (검수용)', '', `- 현재 시각: {{NOW}}`, `- 13:30 전환까지: {{UNTIL}}`, `- 빌드 ${kst} · 커밋 ${commit} ${line(commitMsg, 60)}`, `- 루프 ${lastLoop}바퀴 · 상태 ${board?.status || (loopDone ? '종료' : lastLoop ? '가동' : '시작 전')}${boardActive ? ' · 진행 ' + boardActive : ''}`, '');
+  out.push('## 항목', ...agent.map(a => `- [${a.done ? 'x' : ' '}] ${a.no}. ${line(a.text, 90)}`), '');
+  out.push('## 최근 바퀴', ...(reviews.length ? reviews.slice(-6).map(r => `- 루프 ${r.n} ${r.verdict}: ${line(r.body, 140)}`) : ['- 없음']), '');
+  out.push('## FIX / IMPOSSIBLE', `- FIX ${reviews.filter(r => r.verdict === 'FIX').length}건 / PASS ${reviews.filter(r => r.verdict === 'PASS').length}건`, ...(impossibleAgent.length ? impossibleAgent.map(l => `- IMPOSSIBLE: ${line(l.replace(/^- /, ''), 140)}`) : ['- IMPOSSIBLE 없음']), ...(warnings.length ? warnings.map(w => `- 경고: ${line(w)}`) : []), '');
+  out.push('## decisions.md', ...(decisions.length ? decisions.map(l => `- ${line(l.replace(/^- /, ''), 140)}`) : ['- 없음']), '');
+  out.push('## 사람 단계', `- ${humanDone}/${humanAll.length} 완료 · 다음: ${line(humanNow, 120)}`, '');
+  out.push('## 사용량', `- Codex 토큰: 이번 바퀴 ${tokensThis.toLocaleString('en-US')} · 누적 ${tokensAll.toLocaleString('en-US')}`, `- Claude: 검토 $${reviewUsd.toFixed(2)} + 용어 $${termUsd.toFixed(2)} = $${totalUsd.toFixed(2)} · 바퀴당 $${perLoopUsd.toFixed(2)}`, '');
+  out.push('## loop.log 끝', '```', ...(logTail.length ? logTail.slice(-12) : ['(비어 있음)']), '```');
+  return out.join('\n');
+})();
 const html = `<!DOCTYPE html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta http-equiv="refresh" content="120">
 <title>컷 태거 랄프 루프 상황판</title>
 <style>
@@ -130,6 +143,7 @@ code{font-size:12.5px;background:var(--line);padding:0 4px}
 .tl li{margin-bottom:4px}.tl .codex::before{content:"Codex ";color:var(--red);font-weight:700}.tl .claude::before{content:"Claude ";color:var(--ok);font-weight:700}
 pre{background:var(--card);border:1px solid var(--line);padding:10px;font-size:12.5px;overflow:auto}
 .empty{color:var(--mute);font-style:normal}
+#copy{float:right;font:inherit;font-size:13px;font-weight:700;color:var(--ink);background:var(--card);border:2px solid var(--ink);padding:6px 10px;cursor:pointer;margin-left:12px}#copy:active{transform:translateY(1px)}#copy.ok{background:var(--ink);color:var(--card)}
 .warn{display:none;background:var(--red);color:#fff;font-weight:700;padding:10px 14px;margin:-8px 0 14px;border:2px solid var(--ink)}.warn.on{display:block}.warn div{font-weight:400;margin-top:2px}
 .clock{display:flex;gap:18px;flex-wrap:wrap;font-size:13px;color:var(--mute);margin:-8px 0 12px}.clock b{color:var(--ink)}.clock .late{color:var(--red);font-weight:900}
 .pipe{background:var(--card);border:2px solid var(--ink);padding:10px 12px;margin:10px 0 4px;overflow:auto}
@@ -146,7 +160,7 @@ ul.files{columns:2;font-size:13px}ul.files li{list-style:none;color:var(--mute)}
 @media(max-width:800px){.g2s{grid-template-columns:1fr}ul.files{columns:1}}
 @media(max-width:800px){.roles,.two{grid-template-columns:1fr}}
 </style></head><body><main>
-<header><h1>컷 태거 랄프 루프 상황판</h1><small>빌드 ${kst} · 커밋 ${esc(commit)} ${esc(commitMsg.slice(0, 60))} · 2분마다 새로 고침 · <a href="https://github.com/verdecabron/g2-cut-tagger">저장소</a></small></header>
+<header><h1>컷 태거 랄프 루프 상황판 <button id="copy" type="button" title="현재 상태를 마크다운으로 클립보드에 복사">📋 검수용 상태 복사</button></h1><small>빌드 ${kst} · 커밋 ${esc(commit)} ${esc(commitMsg.slice(0, 60))} · 2분마다 새로 고침 · <a href="https://github.com/verdecabron/g2-cut-tagger">저장소</a></small></header>
 
 <div id="warn" class="warn${warnings.length ? ' on' : ''}">${warnings.length ? '경고' : ''}${warnings.map(w => `<div>${esc(w)}</div>`).join('')}<div id="warn-stale" hidden></div></div>
 <div class="clock"><span>마지막 갱신 후 <b id="elapsed">계산 중</b></span><span>13:30 전환까지 <b id="until">계산 중</b></span><span>루프 ${loopRunning ? '가동 중' : loopDone ? '종료' : '시작 전'}</span></div>
@@ -204,8 +218,16 @@ ul.files{columns:2;font-size:13px}ul.files li{list-style:none;color:var(--mute)}
     un.textContent=left>0?(Math.floor(left/60)+'시간 '+(left%60)+'분'):'지남 (5·6 전환)';
   }
   tick(); setInterval(tick,30000);
+  var btn=document.getElementById('copy');
+  btn.addEventListener('click', function(){
+    var k=kstParts(new Date()), nowS=k.day+' '+String(k.h).padStart(2,'0')+':'+String(k.m).padStart(2,'0')+' KST';
+    var text=document.getElementById('md').textContent.replace('{{NOW}}', nowS).replace('{{UNTIL}}', un.textContent).replace('{{ELAPSED}}', el.textContent);
+    function done(ok){ btn.textContent=ok?'✅ 복사됨':'❌ 복사 실패 · 아래 상자에서 복사'; btn.classList.toggle('ok',ok); setTimeout(function(){btn.textContent='📋 검수용 상태 복사'; btn.classList.remove('ok');},2500); if(!ok){var ta=document.createElement('textarea'); ta.value=text; ta.style.cssText='width:100%;height:240px;margin:8px 0'; btn.closest('header').after(ta); ta.select();} }
+    if(navigator.clipboard&&window.isSecureContext){ navigator.clipboard.writeText(text).then(function(){done(true)},function(){done(false)}); } else { done(false); }
+  });
 })();
 </script>
+<script id="md" type="text/plain">${reviewMd.replace(/<\/script/gi, '<\\/script')}</script>
 </main></body></html>`;
 mkdirSync('status', { recursive: true });
 writeFileSync('status/index.html', html);
