@@ -1,0 +1,15 @@
+{
+  "source": "demo/audio-transcript.txt(술_장홍제 11:54~14:54)에서 Claude가 12/14 밤 읽고 붙인 정답. 기준은 '중학생이 그 자리에서 알아들을 말이 나왔나'. 사람이 고치면 이 줄에 적는다.",
+  "labels": [
+    { "term": "유전 형질", "sec": 27.7, "explained": false, "missing": "타고난 체질이라는 뜻" },
+    { "term": "에탄올", "sec": 33.2, "explained": true, "evidence": "알코올의 핵심은 에탄올이라는 물질" },
+    { "term": "아세트알데하이드", "sec": 38.1, "explained": true, "evidence": "숙취를 유발하고 빨갛게 만들고 두통을 일으키는 독" },
+    { "term": "효소", "sec": 38.1, "explained": false, "missing": "몸속에서 물질을 바꿔 주는 일꾼" },
+    { "term": "아세트산", "sec": 55.3, "explained": true, "evidence": "식초의 성분, 독성은 없다" },
+    { "term": "혈관 확장", "sec": 72.1, "explained": true, "evidence": "얼굴·목·앞가슴이 빨갛게 달아오른다" },
+    { "term": "아시안 플러시", "sec": 106.4, "explained": true, "evidence": "아시아인들이 붉게 변하는 현상" },
+    { "term": "초산", "sec": 150.1, "explained": false, "missing": "아세트산과 같은 말, 식초 성분" },
+    { "term": "인지력", "sec": 164.8, "explained": false, "missing": "판단하고 알아차리는 힘" }
+  ],
+  "pass": "9개 중 7개 이상 일치"
+}

@@ -5,11 +5,12 @@
 ## 매 루프 처음에 읽을 것
 
 1. `ralph/fix_plan.md`. 체크되지 않은 항목 중 가장 위에 있는 것 하나만 이번 루프에서 한다.
-2. `ralph/fix_plan.md` 맨 위 "왜 만드는가"와 "확정 사양" 절. 제스처 셋, POINT의 용어·훅 구분은 전사로, t0는 첫 TAKE의 sentMs, 59.94fps 내림, 표시 장면과 기록 장면은 두 변수, 화면 줄 구성, 산출물 다섯(markers.xml 포함), 릴레이가 앱도 서빙.
-3. 그 항목이 가리키는 파일과 `docs/06-shoot-to-cut-idea.md` 2~4절(동기, 태그, 출력 형식)과 13절(종단 테스트 결과), `docs/14-ceo-review.md`의 "2. 실패 경로"와 "4. 데이터 흐름" 표.
-4. `docs/02-g2-facts.md`의 화면 제약과 입력 이벤트 번호(클릭 0, 스크롤 위 1, 스크롤 아래 2).
-5. 1번 항목 전에는 `reference/everything-evenhub/skills/`의 handle-input, design-guidelines, build-and-deploy를 읽는다. 싱글탭은 sysEvent, 스크롤은 textEvent로 나뉘어 들어오고, CLICK_EVENT가 0이라 protobuf에서 undefined로 올 수 있다. `reference/evenhub-templates/minimal`이 1번 뼈대, `asr`이 4번 연결 틀이다.
-6. 외부 저장소 목록은 `docs/13-reference-repos.md`. 읽고 구조만 참고하며, 복사한 줄이 있으면 `ralph/changelog.md`에 출처를 적는다. 네트워크로 새로 클론하지 않는다.
+2. `ralph/GOOD.md`. 항목마다 "좋은 결과"가 무엇이고 무엇으로 점검하는지 적혀 있다. 테스트 통과는 끝의 필요조건이지 충분조건이 아니다.
+3. `ralph/fix_plan.md` 맨 위 "왜 만드는가"와 "확정 사양" 절. 제스처 셋, POINT의 용어·훅 구분은 전사로, t0는 첫 TAKE의 sentMs, 59.94fps 내림, 표시 장면과 기록 장면은 두 변수, 화면 줄 구성, 산출물 다섯(markers.xml 포함), 릴레이가 앱도 서빙.
+4. 그 항목이 가리키는 파일과 `docs/06-shoot-to-cut-idea.md` 2~4절(동기, 태그, 출력 형식)과 13절(종단 테스트 결과), `docs/14-ceo-review.md`의 "2. 실패 경로"와 "4. 데이터 흐름" 표.
+5. `docs/02-g2-facts.md`의 화면 제약과 입력 이벤트 번호(클릭 0, 스크롤 위 1, 스크롤 아래 2).
+6. 1번 항목 전에는 `reference/everything-evenhub/skills/`의 handle-input, design-guidelines, build-and-deploy를 읽는다. 싱글탭은 sysEvent, 스크롤은 textEvent로 나뉘어 들어오고, CLICK_EVENT가 0이라 protobuf에서 undefined로 올 수 있다. `reference/evenhub-templates/minimal`이 1번 뼈대, `asr`이 4번 연결 틀이다.
+7. 외부 저장소 목록은 `docs/13-reference-repos.md`. 읽고 구조만 참고하며, 복사한 줄이 있으면 `ralph/changelog.md`에 출처를 적는다. 네트워크로 새로 클론하지 않는다.
 
 ## 규칙
 

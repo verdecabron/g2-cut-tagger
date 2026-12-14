@@ -1,17 +1,98 @@
 {
   "source": "docs/10-galloa-backtest.md, 갈로아 2편 원본 A.srt에서 뽑은 실제 사건 8건",
-  "note": "sec는 원본 영상 기준 초. tag는 PD가 그 순간 눌렀을 제스처. expect는 그 사건 뒤 안경이 보여야 할 테이크 번호(장면은 S1 하나로 두고 테이크 수만 검사)",
+  "note": "sec는 원본 영상 기준 초. tag는 PD가 그 순간 눌렀을 제스처. expect는 그 사건 뒤 안경이 보여야 할 테이크 번호(장면은 S1 하나로 두고 테이크 수만 검사) 1930초 POINT는 실제 편집자가 훅으로 쓴 대목이다(좋은 훅 POINT의 정답 1건, ralph/GOOD.md).",
   "fps": 59.94,
   "events": [
-    { "sec": 31, "tag": "TAKE", "note": "녹화 시작, 진행자 인사", "expect": { "scene": 1, "take": 1 } },
-    { "sec": 39, "tag": "TAKE", "note": "\"자 오늘은 다시 가겠습니다\" 오프닝 테이크 다시", "expect": { "scene": 1, "take": 2 } },
-    { "sec": 65, "tag": "TAKE", "note": "\"저 소개 다시 한번\" 게스트 소개 다시", "expect": { "scene": 1, "take": 3 } },
-    { "sec": 236, "tag": "TAKE", "note": "\"아 잠시만 다시 할게요\" 문장 재촬영", "expect": { "scene": 1, "take": 4 } },
-    { "sec": 581, "tag": "POINT", "note": "\"PD님 드셔보실래요\" PD 개입 시작, 걸림 표시", "expect": { "scene": 1, "take": 4 } },
-    { "sec": 590, "tag": "TAKE", "note": "PD 개입 뒤 재개", "expect": { "scene": 1, "take": 5 } },
-    { "sec": 1213, "tag": "TAKE", "note": "\"물 좀 주실래요\" PD 개입 뒤 재개", "expect": { "scene": 1, "take": 6 } },
-    { "sec": 1513, "tag": "TAKE", "note": "\"아 다시 할게요\" 문장 재촬영", "expect": { "scene": 1, "take": 7 } },
-    { "sec": 1836, "tag": "TAKE", "note": "\"다시 할게요\" 문장 재촬영", "expect": { "scene": 1, "take": 8 } }
+    {
+      "sec": 31,
+      "tag": "TAKE",
+      "note": "녹화 시작, 진행자 인사",
+      "expect": {
+        "scene": 1,
+        "take": 1
+      }
+    },
+    {
+      "sec": 39,
+      "tag": "TAKE",
+      "note": "\"자 오늘은 다시 가겠습니다\" 오프닝 테이크 다시",
+      "expect": {
+        "scene": 1,
+        "take": 2
+      }
+    },
+    {
+      "sec": 65,
+      "tag": "TAKE",
+      "note": "\"저 소개 다시 한번\" 게스트 소개 다시",
+      "expect": {
+        "scene": 1,
+        "take": 3
+      }
+    },
+    {
+      "sec": 236,
+      "tag": "TAKE",
+      "note": "\"아 잠시만 다시 할게요\" 문장 재촬영",
+      "expect": {
+        "scene": 1,
+        "take": 4
+      }
+    },
+    {
+      "sec": 581,
+      "tag": "POINT",
+      "note": "\"PD님 드셔보실래요\" PD 개입 시작, 걸림 표시",
+      "expect": {
+        "scene": 1,
+        "take": 4
+      }
+    },
+    {
+      "sec": 590,
+      "tag": "TAKE",
+      "note": "PD 개입 뒤 재개",
+      "expect": {
+        "scene": 1,
+        "take": 5
+      }
+    },
+    {
+      "sec": 1213,
+      "tag": "TAKE",
+      "note": "\"물 좀 주실래요\" PD 개입 뒤 재개",
+      "expect": {
+        "scene": 1,
+        "take": 6
+      }
+    },
+    {
+      "sec": 1513,
+      "tag": "TAKE",
+      "note": "\"아 다시 할게요\" 문장 재촬영",
+      "expect": {
+        "scene": 1,
+        "take": 7
+      }
+    },
+    {
+      "sec": 1836,
+      "tag": "TAKE",
+      "note": "\"다시 할게요\" 문장 재촬영",
+      "expect": {
+        "scene": 1,
+        "take": 8
+      }
+    },
+    {
+      "sec": 1930,
+      "tag": "POINT",
+      "note": "바퀴벌레 우유 대목(1925~1992). 실제 편집에서 쿨오픈으로 쓴 자리. 11/28 본문에서 빠져 사람이 지적함",
+      "expect": {
+        "scene": 1,
+        "take": 8
+      }
+    }
   ],
   "expected_take_count": 8
 }
