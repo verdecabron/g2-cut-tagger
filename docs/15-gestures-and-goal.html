@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>제스처 셋과 가편집 단축</title>
+<meta name="claude:search" content="촬영장 라이브 컷 태거의 안경 제스처 세 가지(TAKE, PICK, POINT)가 각각 언제 눌리고 무슨 뜻이며 편집 뒷단에서 무엇을 만드는지 설명하는 페이지입니다. 콘텐츠 유형별 태그의 뜻, 촬영에서 최종 편집까지의 시간 흐름, 갈로아 2편 사후 검증 근거, 단계별 목표를 표와 카드로 보여 줍니다. 해커톤 설계 설명서, 제품 개요서에 해당합니다.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700&family=Noto+Serif+KR:wght@600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  /* 신문 해설면: 서체 제목, 세 가지 제스처는 세 가지 잉크색, 근거 표는 작은 활자 */
+  --paper:#f4f3ee; --ink:#1d2228; --muted:#5d6670; --line:#d6d3ca; --panel:#ffffff;
+  --take:#1f6f8b; --pick:#b4461f; --point:#5a3e8c;
+  --good:#2f7a3d; --half:#b8860b; --bad:#a83232;
+  --display:"Noto Serif KR",serif; --body:"Noto Sans KR","Apple SD Gothic Neo",sans-serif;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --paper:#15181c; --ink:#e8e6df; --muted:#a2a9b1; --line:#333941; --panel:#1e2228;
+    --take:#6fb6d0; --pick:#e8865f; --point:#a98fd6; --good:#6fc07e; --half:#e0b94a; --bad:#e07070;
+    color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --paper:#15181c; --ink:#e8e6df; --muted:#a2a9b1; --line:#333941; --panel:#1e2228;
+  --take:#6fb6d0; --pick:#e8865f; --point:#a98fd6; --good:#6fc07e; --half:#e0b94a; --bad:#e07070;
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{background:var(--paper);color:var(--ink);font-family:var(--body);line-height:1.65;font-size:16px}
+main{max-width:980px;margin:0 auto;padding:40px 20px 80px}
+h1,h2,h3{font-family:var(--display);text-wrap:balance;margin:0}
+h1{font-size:34px;line-height:1.25}
+h2{font-size:22px;margin-top:56px;padding-bottom:8px;border-bottom:2px solid var(--ink)}
+h3{font-size:17px}
+p{max-width:68ch;margin:12px 0}
+.lede{font-size:18px;color:var(--ink);max-width:70ch}
+.kicker{font-size:13px;letter-spacing:.08em;color:var(--muted);text-transform:uppercase;margin-bottom:10px}
+.goal{margin-top:24px;padding:18px 22px;border-left:4px solid var(--ink);background:var(--panel)}
+.goal p{margin:6px 0}
+.cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:20px}
+.card{background:var(--panel);border:1px solid var(--line);border-top:6px solid var(--c);padding:18px 18px 16px}
+.card .tag{font-family:var(--display);font-size:26px;color:var(--c);letter-spacing:.02em}
+.card .gest{font-size:14px;color:var(--muted);margin-top:2px}
+.card dl{margin:14px 0 0;display:grid;grid-template-columns:auto 1fr;gap:6px 10px;font-size:14px}
+.card dt{color:var(--muted);white-space:nowrap}
+.card dd{margin:0}
+.t-take{--c:var(--take)} .t-pick{--c:var(--pick)} .t-point{--c:var(--point)}
+.note{font-size:14px;color:var(--muted);max-width:70ch}
+table{width:100%;border-collapse:collapse;font-size:14px;margin-top:16px;background:var(--panel)}
+th,td{text-align:left;vertical-align:top;padding:10px 12px;border-bottom:1px solid var(--line)}
+th{font-weight:700;background:var(--paper);border-bottom:2px solid var(--ink)}
+.wrap{overflow-x:auto}
+.pill{display:inline-block;padding:1px 8px;border-radius:3px;font-size:12px;font-weight:700;color:#fff}
+.p-good{background:var(--good)} .p-half{background:var(--half)} .p-bad{background:var(--bad)}
+.flow{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:10px;margin-top:20px}
+.step{background:var(--panel);border:1px solid var(--line);padding:12px 12px 10px;font-size:13.5px;position:relative}
+.step .n{font-family:var(--display);font-size:13px;color:var(--muted)}
+.step .h{font-weight:700;margin:2px 0 6px;font-size:15px}
+.step.now{border:2px solid var(--pick)}
+.step.auto{border-style:dashed}
+.legend{font-size:13px;color:var(--muted);margin-top:10px}
+.legend span{display:inline-block;margin-right:16px}
+.legend i{display:inline-block;width:14px;height:10px;vertical-align:middle;margin-right:6px;border:2px solid var(--pick)}
+.legend i.d{border:1px dashed var(--muted)}
+.stages{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:20px}
+.stage{background:var(--panel);border:1px solid var(--line);padding:16px}
+.stage h3{margin-bottom:8px}
+.stage ul{margin:0;padding-left:18px;font-size:14px}
+.stage li{margin:4px 0}
+.stage .when{font-size:12px;color:var(--muted);letter-spacing:.06em}
+ul.plain{padding-left:18px;max-width:70ch}
+ul.plain li{margin:6px 0}
+code{font-family:ui-monospace,Menlo,monospace;font-size:.92em;background:var(--paper);padding:0 4px;border:1px solid var(--line);border-radius:3px}
+@media (max-width:760px){
+  .cards,.stages{grid-template-columns:1fr}
+  .flow{grid-template-columns:repeat(2,minmax(0,1fr))}
+  h1{font-size:28px}
+}
+</style>
+</head>
+<body>
+<main>
+  <div class="kicker">촬영장 라이브 컷 태거 · 설계 설명</div>
+  <h1>제스처 셋과 가편집 단축</h1>
+  <p class="lede">PD가 촬영 중에 안경을 세 가지로 두드려 남긴 판단이, 촬영이 끝나는 순간 편집의 입력이 됩니다. 이 페이지는 세 제스처의 뜻과 뒷단, 그리고 그것으로 가편집의 어느 부분이 촬영 시간 안으로 들어오는지를 적습니다.</p>
+
+  <div class="goal">
+    <p><strong>최종 목표.</strong> AI 편집에서 시간이 가장 많이 드는 가편집 구간 중 "사람이 판단하는 부분"을 촬영 시간 안으로 옮기고, 그 판단을 입력으로 받아 1판 가편집을 자동으로 만듭니다. 편집자는 0판이 아니라 1판에서 시작하고, 태그는 콜드오픈·강조 자막·용어 카드로 최종 편집까지 이어집니다.</p>
+    <p><strong>한 줄 근거.</strong> 갈로아 2편(39분)은 나흘 동안 13판을 거쳤습니다. 가장 큰 사고 둘(오프닝 소개 삭제, 훅 대목 누락)은 태그가 있었으면 1판에서 나지 않았습니다.</p>
+  </div>
+
+  <h2>1. 제스처 셋</h2>
+  <p>손동작은 셋뿐이고 더 늘리지 않습니다. 촬영 중 PD의 두 손과 두 눈은 이미 카메라와 출연자에게 가 있어서, 기록은 시선도 손도 쓰지 않는 탭으로만 가능합니다. 셋 다 시뮬레이터가 재생할 수 있어 사람 없이 종단 테스트가 됩니다.</p>
+  <div class="cards">
+    <div class="card t-take">
+      <div class="tag">TAKE</div>
+      <div class="gest">스크롤 아래 · SCROLL_BOTTOM_EVENT(2)</div>
+      <dl>
+        <dt>언제</dt><dd>흐름이 끊겼다 다시 시작하는 모든 순간. 문장 재촬영, PD가 끼어든 뒤 재개, 질문을 넘길 때.</dd>
+        <dt>뜻</dt><dd>테이크 경계. 첫 번째 TAKE가 t0(00:00:00:00)입니다.</dd>
+        <dt>뒷단</dt><dd>재개점이 파일에 있으므로 "어디서 다시 말했나"를 사람에게 묻지 않습니다. PICK 없는 테이크는 cut 후보.</dd>
+        <dt>근거</dt><dd>갈로아 2편 재촬영 5곳 중 3곳이 문장 재촬영. PD 개입 3곳은 18판까지 남아 있었습니다.</dd>
+      </dl>
+    </div>
+    <div class="card t-pick">
+      <div class="tag">PICK</div>
+      <div class="gest">싱글탭 · CLICK_EVENT(0)</div>
+      <dl>
+        <dt>언제</dt><dd>이 테이크가 진짜라고 느낀 순간. 같은 설명을 여러 번 했을 때 마지막에, 질문형에서는 답이 좋았을 때.</dd>
+        <dt>뜻</dt><dd>이번 테이크를 살린다. 기록 장면이 다음으로 넘어갑니다.</dd>
+        <dt>뒷단</dt><dd>PICK 테이크만 keep. 1판 가편집의 뼈대가 됩니다. 가장 자주 쓰니 가장 싼 제스처에 둡니다.</dd>
+        <dt>근거</dt><dd>오프닝 소개 삭제 사고. "다시 가겠습니다" 문장 안에 소개가 들어 있어 통째로 잘렸습니다. PICK이 있었으면 살았습니다.</dd>
+      </dl>
+    </div>
+    <div class="card t-point">
+      <div class="tag">POINT</div>
+      <div class="gest">스크롤 위 · SCROLL_TOP_EVENT(1)</div>
+      <dl>
+        <dt>언제</dt><dd>여기 걸린다. 반응이 컸던 대목(훅), 어려운 용어가 나온 대목, 질문형에서 좋은 질문.</dd>
+        <dt>뜻</dt><dd>구분은 전사가 합니다. 앞뒤 문장에 그 장면의 용어가 있으면 "용어", 없으면 "훅 후보".</dd>
+        <dt>뒷단</dt><dd>훅은 콜드오픈·쇼츠 후보. 용어는 안경에 "풀었나?"와 한 줄 풀이를 띄우고, 뒤에 오는 TAKE를 "풀어 말한 테이크"로 묶습니다.</dd>
+        <dt>근거</dt><dd>바퀴벌레 우유 대목. 촬영장에서 가장 반응이 컸는데 본문에서 빠졌고, 지적 뒤 복구해 콜드오픈 5개를 거기서 뽑았습니다.</dd>
+      </dl>
+    </div>
+  </div>
+  <p class="note">쓰지 않는 것: 더블탭과 롱프레스. 화면이 꺼질 수 있고 시뮬레이터가 재생하지 못합니다. RETAKE는 "PICK 안 찍힌 테이크"로 정의되어 제스처가 필요 없고, CG(자료화면 자리)는 편집실 결정이라 POINT가 후보 위치를 겸합니다. 같은 태그가 300ms 안에 두 번 오면 버립니다.</p>
+
+  <h2>2. 콘텐츠 유형에 따라 같은 손동작의 뜻이 달라집니다</h2>
+  <p>손동작과 파일 형식은 그대로 두고, 입력 파일과 태그의 뜻만 유형에 맞춥니다. 대본형은 <code>scenes.txt</code>(장면·핵심어·용어), 질문형은 <code>questions.txt</code>(질문·기대 용어)를 읽고, 릴레이 옵션 <code>--mode script|qa</code> 하나로 바꿉니다.</p>
+  <div class="wrap"><table>
+    <thead><tr><th>유형</th><th>예</th><th>장면의 단위</th><th>TAKE</th><th>PICK</th><th>POINT</th></tr></thead>
+    <tbody>
+      <tr><td>대본형</td><td>고약사 단독 설명</td><td>scenes.txt의 장면</td><td>문장 재촬영마다</td><td>살릴 테이크</td><td>어려운 용어, 훅</td></tr>
+      <tr><td>질문형</td><td>초대석, 빨간약</td><td>질문 하나</td><td>질문을 넘길 때, 되물을 때</td><td>답이 좋았던 질문</td><td>좋은 질문, 되물을 자리</td></tr>
+      <tr><td>혼합</td><td>콜라보</td><td>질문 뒤 설명</td><td>둘 다</td><td>둘 다</td><td>둘 다</td></tr>
+    </tbody>
+  </table></div>
+  <p><strong>좋은 질문의 정의.</strong> 두 조건입니다. 시청자가 실제로 궁금해하는 질문이고(댓글과 검색에서 온 질문), 전문가의 답이 중학생 수준까지 내려올 때까지 PD가 되물은 질문입니다. 두 번째 조건이 "풀었나 판정"이 재는 것입니다. 질문형에서는 POINT 뒤에 TAKE가 올 때마다 Claude가 그 사이 전사를 읽고 "풀었다" 또는 "아직 · 빠진 말"을 안경 셋째 줄에 띄우고, PD는 그 자리에서 한 번 더 묻습니다. 이것이 친절함을 촬영장에서 확보한다는 말의 구체적 형태입니다.</p>
+
+  <h2>3. 시간 흐름: 어느 단계가 촬영 시간 안으로 들어오나</h2>
+  <div class="flow">
+    <div class="step now"><div class="n">촬영 중</div><div class="h">태그</div>PD가 TAKE·PICK·POINT를 누릅니다. 안경은 경과 시간, 장면, 용어 알림을 보여 줍니다.</div>
+    <div class="step now"><div class="n">촬영 중</div><div class="h">용어 풀이·판정</div>전사가 용어를 잡으면 Claude 한 줄 풀이가 뜨고, 풀었나를 판정합니다.</div>
+    <div class="step auto"><div class="n">STOP 직후</div><div class="h">산출물 다섯</div>markers.xml, markers.csv, tags.json, shotlog.md, events.jsonl.</div>
+    <div class="step auto"><div class="n">10분 안</div><div class="h">1판 가편집</div>PICK만 keep, 나머지 cut, POINT 앞뒤는 콜드오픈 후보로 채운 blocks.json과 XML.</div>
+    <div class="step"><div class="n">편집실</div><div class="h">편집자 손질</div>이야기 경계, 중복 제거, 카메라 배치. 1판에서 시작합니다.</div>
+    <div class="step"><div class="n">최종</div><div class="h">종편</div>POINT 훅은 콜드오픈·쇼츠, 용어 POINT는 용어 카드·강조 자막 자리로 이어집니다.</div>
+  </div>
+  <div class="legend"><span><i></i>촬영 시간 안에서 끝나는 판단</span><span><i class="d"></i>사람 없이 자동</span></div>
+  <p>촬영장에서 끝나는 것은 "어느 테이크를 쓰나, 어디가 훅이냐, 어디가 어려웠나"라는 판단입니다. 자르는 일 자체는 그 판단을 입력으로 받는 뒷단이 합니다. 그래서 정확한 문장은 "가편집을 촬영장에서 끝낸다"가 아니라 "가편집에서 사람이 판단하는 시간을 촬영장으로 옮기고, 자르는 일은 자동으로 만든다"입니다.</p>
+
+  <h2>4. 근거: 갈로아 2편 사후 검증</h2>
+  <p>11/26부터 11/30까지 AI 1차 편집이 13판을 거친 초대석 39분 회차를, 태그가 있었다면 어땠을지로 대조한 결과입니다.</p>
+  <div class="wrap"><table>
+    <thead><tr><th>촬영 사건</th><th>실제로 벌어진 일</th><th>태그가 있었다면</th></tr></thead>
+    <tbody>
+      <tr><td>00:39 오프닝 다시, 01:05 소개 다시</td><td>38~69초를 통째로 cut. 게스트 소개와 진행자 인사가 사라져 사고로 기록</td><td><span class="pill p-good">해결</span> PICK이 살릴 테이크를 찍어 둡니다</td></tr>
+      <tr><td>03:56 문장 재촬영</td><td>사람에게 "끊김 확인" 요청</td><td><span class="pill p-good">해결</span> TAKE가 재개점을 파일에 남깁니다</td></tr>
+      <tr><td>25:13, 30:36 문장 재촬영</td><td>신호어 앞 31초, 15초를 과하게 cut. 최종판이 일부를 도로 살림</td><td><span class="pill p-half">절반</span> 재개점은 정확해지나 "어디서부터 다시 말했나"는 전사 대조 필요</td></tr>
+      <tr><td>PD 개입 3곳</td><td>18판에서야 삭제</td><td><span class="pill p-good">해결</span> 재개할 때 TAKE를 누르는 관행으로 잡힙니다</td></tr>
+      <tr><td>바퀴벌레 우유 대목</td><td>본문에서 빠짐. 지적 뒤 복구해 콜드오픈 5개를 여기서 뽑음</td><td><span class="pill p-good">해결</span> 반응이 컸던 순간에 POINT</td></tr>
+      <tr><td>이야기 경계 18곳</td><td>30초 묶음 기준으로 잡아 사람이 문장 경계로 다시 잡음</td><td><span class="pill p-bad">못 잡음</span> 전사와 프레임을 봐야 합니다</td></tr>
+      <tr><td>먹어볼 것 소개 중복</td><td>사용자가 프리미어에서 직접 자름</td><td><span class="pill p-bad">못 잡음</span> "다시"라고 말하지 않은 중복은 PD도 몰랐을 가능성이 큽니다</td></tr>
+    </tbody>
+  </table></div>
+  <p>그래서 컷 태거는 "AI 1차 편집을 대신하는 것"이 아니라 "AI 1차 편집이 틀리는 자리를 현장에서 막는 것"입니다. 13판의 대부분은 못 잡음 두 줄에서 왔고, 그쪽은 전사 기반 뒷단의 일로 남습니다.</p>
+
+  <h2>5. 단계별 목표</h2>
+  <div class="stages">
+    <div class="stage">
+      <div class="when">12/15 해커톤</div>
+      <h3>판단을 촬영장으로</h3>
+      <ul>
+        <li>안경 앱과 릴레이, 제스처 셋, 59.94fps 타임코드</li>
+        <li>전사로 장면 추적과 용어 감지, Claude 한 줄 풀이</li>
+        <li>STOP 때 산출물 다섯, Premiere에 markers.xml 가져오기</li>
+        <li>시간이 남으면 풀었나 판정, Even Hub 패키징</li>
+      </ul>
+    </div>
+    <div class="stage">
+      <div class="when">다음 주</div>
+      <h3>1판 가편집 자동</h3>
+      <ul>
+        <li>tags.json을 blocks.json 뼈대로 바꾸는 변환기</li>
+        <li>PICK 없는 테이크 cut, PICK 테이크 keep, POINT 앞뒤 콜드오픈 후보</li>
+        <li>questions.txt와 <code>--mode qa</code>로 초대석·빨간약 지원</li>
+        <li>실제 촬영 한 회차에서 PD가 눌러 보는 첫 실전</li>
+      </ul>
+    </div>
+    <div class="stage">
+      <div class="when">그 뒤</div>
+      <h3>최종 편집까지</h3>
+      <ul>
+        <li>ydy-ai-cut이 blocks.json을 읽어 1판 XML을 만들고 편집자는 1판에서 시작</li>
+        <li>POINT 훅을 콜드오픈·쇼츠 후보로, 용어 POINT를 용어 카드·강조 자막 자리로</li>
+        <li>판 수와 편집 시간을 회차마다 재서 효과를 확인</li>
+      </ul>
+    </div>
+  </div>
+
+  <h2>6. 하지 않는 것</h2>
+  <ul class="plain">
+    <li>제스처를 넷 이상으로 늘리지 않습니다. 뜻이 늘어나면 입력 파일과 전사가 구분합니다.</li>
+    <li>이야기 경계 자르기와 중복 제거를 태그로 풀려 하지 않습니다. 전사 기반 뒷단의 일입니다.</li>
+    <li>안경 마이크를 쓰지 않습니다. 해커톤에서는 촬영 원본 오디오 파일이 입력이고, 실전에서는 카메라 오디오를 씁니다.</li>
+    <li>Claude에게 코드를 쓰게 하지 않습니다. 구현은 Codex, Claude는 용어 풀이·판정과 바퀴마다의 교차 검토입니다.</li>
+  </ul>
+</main>
+</body>
+</html>
