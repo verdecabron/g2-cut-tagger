@@ -200,7 +200,7 @@ ul.files{columns:2;font-size:13px}ul.files li{list-style:none;color:var(--mute)}
     el.className=late?'late':'';
     stale.hidden=!late; stale.textContent=late?'루프 가동 중인데 '+mins+'분째 갱신이 없다. 노트북을 본다(가재 탈).':'';
     if(late) warn.classList.add('on'); else if(!${warnings.length ? 'true' : 'false'}) warn.classList.remove('on');
-    var target=new Date(p.day+'T13:30:00+09:00').getTime(), left=Math.floor((target-now.getTime())/60000);
+    var target=new Date('2026-12-15T13:30:00+09:00').getTime(), left=Math.floor((target-now.getTime())/60000);
     un.textContent=left>0?(Math.floor(left/60)+'시간 '+(left%60)+'분'):'지남 (5·6 전환)';
   }
   tick(); setInterval(tick,30000);
