@@ -67,12 +67,12 @@
 - [ ] 13:30 `decisions.md`와 `loop.log` 끝부분을 읽는다. 막힌 항목은 표를 고쳐 루프를 다시 시작한다.
 - [ ] 13:45 Premiere에서 파일 > 가져오기로 `out/<session_id>/markers.xml`을 열어 마커가 든 시퀀스가 생기는지 1회 확인한다(12/14 밤 견본으로 검증한 경로. CSV는 Premiere가 마커로 못 읽는다). 안 되면 XML과 견본 `demo/premiere-roundtrip/tagger-markers-sample.xml`의 차이를 `decisions.md`에 적고 2번 항목을 다시 연다.
 - [ ] 14:30 `touch ralph/STOP`. 데모는 실물 G2가 있으면 안경 마이크(4c)로, 없으면 릴레이를 `--mic`로 켜고, 사람이 `demo/audio-transcript.txt`의 문장을 읽어 안경에 용어 알림과 풀이가 뜨는 것을 보여 준다(둘 다 못 갔으면 `--audio demo/audio.wav`로). 행사장이 시끄러우면 노트북을 입 가까이 둔다. `rehearsal/tagger-demo/README.md`의 기동 순서대로 실물(또는 시뮬레이터)에서 데모 순서를 한 번 끝까지 돌린다.
-- [ ] 14:45 포스터는 `rehearsal/poster/poster-retro-draft.jpg`(복고풍, 12/14 밤 확정, 0.67MB. PNG는 1.87MB라 한도 1.9MB에 닿는다)를 그대로 올린다. 오늘·다음 주·그 뒤 띠의 "오늘" 칸이 루프 결과와 다르면 그 칸만 고쳐 다시 렌더한다. 고칠 일이 생기면 `poster-retro.html`을 고치고 같은 폴더 README의 명령으로 다시 렌더한다. `ralph/submission.md`를 ralphthon.org/physical/submit 초안에 저장한다.
+- [ ] 14:45 포스터는 `rehearsal/poster/poster-submit.webp`(애니메이션 WebP 1.47MB, 12/14 21:05 사용자 확정. 첫 프레임 無편집 5초 → 無뚝뚝 2.5초 → 다시 無편집, 무한 반복)를 올린다. 폼 미리보기에 첫 프레임이라도 보이면 그대로 두고, 업로드가 거부되거나 깨져 보이면 `poster-retro-draft.jpg`(0.67MB)로 바꾼다. 오늘·다음 주·그 뒤 띠의 "오늘" 칸이 루프 결과와 다르면 그 칸만 고쳐 다시 렌더한다. 고칠 일이 생기면 `poster-retro.html`을 고치고 같은 폴더 README의 명령으로 다시 렌더한다. `ralph/submission.md`를 ralphthon.org/physical/submit 초안에 저장한다.
 - [ ] 15:15 제출. 링크 3개는 저장소, 시연 캡처, 결정 브리프.
 
 ## 하지 않는 것
 
 - 오디오 파형 싱크, 클라우드 STT, 폰 마이크 경로, BLE 직접 제어, Premiere CEP 패널 신규 개발, RETAKE·CG 태그, 더블탭·롱프레스, 모션·용어 카드 자동 생성, tags.json에서 blocks_groups.json 변환 `tags2blocks.py`(다음 주, `docs/17-align-with-ydy-ai-cut.md` 4절), 블록 순서 바꾸기(storyboard.json에서 사람이 한다).
 - 無뚝뚝 코드 수정. `app/src/main.js`, `app/src/repeat*.js`, `app/src/question.js`, `app/vite.config.js`는 읽기만 한다.
-- 포스터 이미지 제작. `rehearsal/poster/poster-retro-draft.jpg`로 확정했다. 루프는 건드리지 않는다.
+- 포스터 이미지 제작. `rehearsal/poster/poster-submit.webp`(애니메이션)로 확정했고 `poster-retro-draft.jpg`가 예비다. 루프는 건드리지 않는다.
 - Claude에게 코드를 쓰게 하기. 구현은 Codex가 하고 Claude는 루프 교차 검토와 용어 풀이에만 쓴다.
