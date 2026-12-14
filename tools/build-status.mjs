@@ -222,8 +222,9 @@ ul.files{columns:2;font-size:13px}ul.files li{list-style:none;color:var(--mute)}
   btn.addEventListener('click', function(){
     var k=kstParts(new Date()), nowS=k.day+' '+String(k.h).padStart(2,'0')+':'+String(k.m).padStart(2,'0')+' KST';
     var text=document.getElementById('md').textContent.replace('{{NOW}}', nowS).replace('{{UNTIL}}', un.textContent).replace('{{ELAPSED}}', el.textContent);
-    function done(ok){ btn.textContent=ok?'✅ 복사됨':'❌ 복사 실패 · 아래 상자에서 복사'; btn.classList.toggle('ok',ok); setTimeout(function(){btn.textContent='📋 검수용 상태 복사'; btn.classList.remove('ok');},2500); if(!ok){var ta=document.createElement('textarea'); ta.value=text; ta.style.cssText='width:100%;height:240px;margin:8px 0'; btn.closest('header').after(ta); ta.select();} }
-    if(navigator.clipboard&&window.isSecureContext){ navigator.clipboard.writeText(text).then(function(){done(true)},function(){done(false)}); } else { done(false); }
+    function legacy(){ var ta=document.createElement('textarea'); ta.value=text; ta.setAttribute('readonly',''); ta.style.cssText='width:100%;height:240px;margin:8px 0;font:13px/1.4 monospace'; btn.closest('header').after(ta); ta.focus(); ta.select(); ta.setSelectionRange(0, text.length); var ok=false; try{ ok=document.execCommand('copy'); }catch(e){} if(ok){ ta.remove(); } return ok; }
+    function done(ok){ btn.textContent=ok?'✅ 복사됨':'❌ 자동 복사 실패 · 아래 상자를 길게 눌러 복사'; btn.classList.toggle('ok',ok); setTimeout(function(){btn.textContent='📋 검수용 상태 복사'; btn.classList.remove('ok');},2500); }
+    if(navigator.clipboard&&window.isSecureContext){ navigator.clipboard.writeText(text).then(function(){done(true)},function(){done(legacy())}); } else { done(legacy()); }
   });
 })();
 </script>
