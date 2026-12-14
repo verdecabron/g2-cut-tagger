@@ -74,6 +74,15 @@ th{font-weight:700;background:var(--paper);border-bottom:2px solid var(--ink)}
 ul.plain{padding-left:18px;max-width:70ch}
 ul.plain li{margin:6px 0}
 code{font-family:ui-monospace,Menlo,monospace;font-size:.92em;background:var(--paper);padding:0 4px;border:1px solid var(--line);border-radius:3px}
+.dev{display:grid;grid-template-columns:1.2fr 1fr;gap:20px;margin-top:20px}
+.dev .panel{background:var(--panel);border:1px solid var(--line);padding:16px}
+.dev svg{width:100%;height:auto;display:block}
+.dev .cap{font-size:13px;color:var(--muted);margin-top:8px}
+.screens{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:16px}
+.g2{background:#0b120c;border:1px solid #1d2a1f;border-radius:6px;padding:12px 14px;aspect-ratio:2/1;font-family:ui-monospace,Menlo,monospace;font-size:12.5px;line-height:1.55;color:#7fe08a;white-space:pre;overflow:hidden}
+.g2 b{color:#c8ffcf;font-weight:700}
+.scr-cap{font-size:12.5px;color:var(--muted);margin-top:6px}
+@media (max-width:760px){.dev,.screens{grid-template-columns:1fr}}
 @media (max-width:760px){
   .cards,.stages{grid-template-columns:1fr}
   .flow{grid-template-columns:repeat(2,minmax(0,1fr))}
@@ -128,6 +137,75 @@ code{font-family:ui-monospace,Menlo,monospace;font-size:.92em;background:var(--p
   </div>
   <p class="note">쓰지 않는 것: 더블탭과 롱프레스. 화면이 꺼질 수 있고 시뮬레이터가 재생하지 못합니다. RETAKE는 "PICK 안 찍힌 테이크"로 정의되어 제스처가 필요 없고, CG(자료화면 자리)는 편집실 결정이라 POINT가 후보 위치를 겸합니다. 같은 태그가 300ms 안에 두 번 오면 버립니다.</p>
 
+  <h2>1b. 기기에서 보면</h2>
+  <p>G2의 입력은 오른쪽 안경다리의 터치패드 하나입니다(SDK <code>eventSource</code> 1. 왼쪽 다리는 3, R1 반지는 2이며 같은 제스처 셋을 냅니다). 앞을 보는 채로 손가락이 다리에 닿기만 하면 되고, 화면은 오른쪽 눈 앞 576×288 녹색 단색에 글줄로만 뜹니다.</p>
+  <div class="dev">
+    <div class="panel">
+      <svg viewBox="0 0 640 300" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="G2 안경 오른쪽 다리의 터치패드와 세 가지 손동작">
+        <defs>
+          <marker id="dot" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="6" markerHeight="6"><circle cx="5" cy="5" r="4" fill="currentColor"/></marker>
+        </defs>
+        <g stroke="var(--ink)" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M40 150 h70 c0 40 70 40 70 0 h50 c0 40 70 40 70 0 h40"/>
+          <path d="M110 150 c0 -30 70 -30 70 0"/>
+          <path d="M230 150 c0 -30 70 -30 70 0"/>
+          <path d="M340 150 l40 -4 c120 -6 200 -6 230 0"/>
+          <path d="M610 146 l10 50"/>
+        </g>
+        <rect x="430" y="131" width="150" height="24" rx="6" fill="var(--pick)" opacity=".18" stroke="var(--pick)" stroke-width="2"/>
+        <text x="505" y="123" text-anchor="middle" font-family="Noto Sans KR, sans-serif" font-size="13" fill="var(--muted)">터치패드 (오른쪽 다리)</text>
+        <g font-family="Noto Sans KR, sans-serif" font-size="14" fill="var(--ink)">
+          <g transform="translate(90 215)">
+            <circle cx="40" cy="20" r="18" fill="none" stroke="var(--pick)" stroke-width="3"/>
+            <circle cx="40" cy="20" r="6" fill="var(--pick)"/>
+            <text x="40" y="62" text-anchor="middle" font-weight="700" fill="var(--pick)">PICK</text>
+            <text x="40" y="80" text-anchor="middle" font-size="12" fill="var(--muted)">한 번 누르기</text>
+          </g>
+          <g transform="translate(270 215)">
+            <path d="M40 2 v36" stroke="var(--point)" stroke-width="4" stroke-linecap="round" fill="none"/>
+            <path d="M28 14 l12 -12 l12 12" stroke="var(--point)" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+            <text x="40" y="62" text-anchor="middle" font-weight="700" fill="var(--point)">POINT</text>
+            <text x="40" y="80" text-anchor="middle" font-size="12" fill="var(--muted)">위로 쓸기</text>
+          </g>
+          <g transform="translate(450 215)">
+            <path d="M40 2 v36" stroke="var(--take)" stroke-width="4" stroke-linecap="round" fill="none"/>
+            <path d="M28 26 l12 12 l12 -12" stroke="var(--take)" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+            <text x="40" y="62" text-anchor="middle" font-weight="700" fill="var(--take)">TAKE</text>
+            <text x="40" y="80" text-anchor="middle" font-size="12" fill="var(--muted)">아래로 쓸기</text>
+          </g>
+        </g>
+      </svg>
+      <div class="cap">SDK 이벤트 번호는 누르기 0, 위로 쓸기 1, 아래로 쓸기 2입니다. 두 번 누르기(3)는 시스템 종료 다이얼로그 관례라 쓰지 않고, 길게 누르기(9·10)는 OS 메뉴가 먼저 가로챌 수 있어 쓰지 않습니다. 같은 태그가 300ms 안에 두 번 오면 한 번으로 칩니다.</div>
+    </div>
+    <div class="panel">
+      <h3>어느 손가락이 언제</h3>
+      <dl style="margin:10px 0 0;display:grid;grid-template-columns:auto 1fr;gap:8px 12px;font-size:14px">
+        <dt style="color:var(--muted)">자세</dt><dd>카메라나 출연자를 보는 채로 오른손 검지를 다리에 올립니다. 화면을 볼 필요가 없습니다.</dd>
+        <dt style="color:var(--muted)">누르기</dt><dd>가장 자주 쓰는 PICK. 좋은 테이크가 끝나는 순간 한 번.</dd>
+        <dt style="color:var(--muted)">위로</dt><dd>POINT. 귀 쪽에서 눈 쪽으로 쓸어 올립니다. "여기 걸린다"는 느낌이 올 때.</dd>
+        <dt style="color:var(--muted)">아래로</dt><dd>TAKE. 눈 쪽에서 귀 쪽으로 쓸어 내립니다. "다시 갈게요" 뒤 첫 말이 시작될 때.</dd>
+        <dt style="color:var(--muted)">반지</dt><dd>R1 반지를 끼면 손을 올리지 않고 같은 셋을 냅니다. 실물 배정 뒤 확인할 항목입니다.</dd>
+      </dl>
+    </div>
+  </div>
+  <h3 style="margin-top:24px">그때 화면에 뜨는 것</h3>
+  <p>글자 크기·굵기·정렬 조절이 없고 줄 높이 27px 글줄만 씁니다. 두 줄이 기본이고, 태그 직후 1.5초 동안 넷째·다섯째 줄이 켜졌다 꺼집니다.</p>
+  <div class="screens">
+    <div><div class="g2"><b>STANDBY</b>
+S1 오프닝 · scroll down</div><div class="scr-cap">대기. 첫 TAKE(아래로 쓸기)가 t0가 됩니다.</div></div>
+    <div><div class="g2"><b>REC  00:02:15</b>
+S3 성분표  T2</div><div class="scr-cap">촬영 중. 경과 시간, 장면, 테이크 번호.</div></div>
+    <div><div class="g2"><b>REC  00:02:31</b>
+S3 성분표  T2
+
+<b>[ PICK ]  S3 T2</b>
+saved 00:02:31:08</div><div class="scr-cap">누르기 직후 1.5초. 59.94fps 타임코드로 저장됐음을 보여 줍니다.</div></div>
+    <div><div class="g2"><b>REC  00:04:02</b>
+S4 간 대사  T1
+용어 아세트알데하이드 · 풀었나?
+술이 간에서 변해 생기는 독한 물질</div><div class="scr-cap">전사가 용어를 잡으면 셋째 줄에 알림, 넷째 줄에 Claude 한 줄 풀이.</div></div>
+  </div>
+
   <h2>2. 콘텐츠 유형에 따라 같은 손동작의 뜻이 달라집니다</h2>
   <p>손동작과 파일 형식은 그대로 두고, 입력 파일과 태그의 뜻만 유형에 맞춥니다. 대본형은 <code>scenes.txt</code>(장면·핵심어·용어), 질문형은 <code>questions.txt</code>(질문·기대 용어)를 읽고, 릴레이 옵션 <code>--mode script|qa</code> 하나로 바꿉니다.</p>
   <div class="wrap"><table>
@@ -139,6 +217,21 @@ code{font-family:ui-monospace,Menlo,monospace;font-size:.92em;background:var(--p
     </tbody>
   </table></div>
   <p><strong>좋은 질문의 정의.</strong> 두 조건입니다. 시청자가 실제로 궁금해하는 질문이고(댓글과 검색에서 온 질문), 전문가의 답이 중학생 수준까지 내려올 때까지 PD가 되물은 질문입니다. 두 번째 조건이 "풀었나 판정"이 재는 것입니다. 질문형에서는 POINT 뒤에 TAKE가 올 때마다 Claude가 그 사이 전사를 읽고 "풀었다" 또는 "아직 · 빠진 말"을 안경 셋째 줄에 띄우고, PD는 그 자리에서 한 번 더 묻습니다. 이것이 친절함을 촬영장에서 확보한다는 말의 구체적 형태입니다.</p>
+
+  <h3 style="margin-top:28px">누가 쓰나: PD 모드와 호스트 모드</h3>
+  <p>안경을 PD가 쓰느냐 출연자가 쓰느냐에 따라 같은 앱이 두 모드로 갈립니다. 해커톤은 PD 모드만 만들고, 호스트 모드는 다음 단계입니다.</p>
+  <div class="wrap"><table>
+    <thead><tr><th></th><th>PD 모드 (12/15)</th><th>호스트 모드 (다음 단계)</th></tr></thead>
+    <tbody>
+      <tr><td>쓰는 사람</td><td>PD. 카메라 뒤에서 판단하는 사람</td><td>고약사 또는 진행자. 카메라 앞에서 말하는 사람</td></tr>
+      <tr><td>화면</td><td>경과 시간, 장면, 테이크, 태그 확인, 용어 알림과 풀이</td><td>다음 장면 제목과 핵심어(프롬프터), 지금 장면에서 풀어야 할 용어, 되물음이 들어왔다는 표시</td></tr>
+      <tr><td>TAKE</td><td>흐름이 끊겼다 다시 시작할 때</td><td>본인이 "다시 갈게요" 하고 첫 말을 시작할 때. 재촬영을 가장 먼저 아는 사람이라 가장 정확합니다</td></tr>
+      <tr><td>PICK</td><td>이 테이크가 진짜</td><td>쓰지 않습니다. 말하는 사람은 자기 테이크를 고르기 어렵고, 손이 화면에 잡힙니다</td></tr>
+      <tr><td>POINT</td><td>걸린다, 어려운 용어, 좋은 질문</td><td>쓰지 않습니다. 대신 PD의 용어 POINT가 호스트 화면에 "풀어서 한 번 더"로 뜹니다</td></tr>
+      <tr><td>둘이 같이 쓰면</td><td colspan="2">안경 두 대가 같은 릴레이에 붙고 eventSource와 기기 id로 구분합니다. PD가 POINT를 찍으면 호스트 화면에 알림이 가고, 호스트가 TAKE를 찍으면 PD 화면의 테이크 번호가 올라갑니다. 질문형 촬영에서 "되묻기"가 말 없이 이루어집니다</td></tr>
+    </tbody>
+  </table></div>
+  <p>지금 코드의 無뚝뚝 프롬프터(repeat-g2)가 호스트 모드의 뼈대라 새로 만드는 것은 적습니다. 릴레이 옵션은 <code>--mode script|qa</code>(콘텐츠 유형)와 별개로 안경마다 <code>role=pd|host</code>를 붙입니다.</p>
 
   <h2>3. 시간 흐름: 어느 단계가 촬영 시간 안으로 들어오나</h2>
   <div class="flow">
