@@ -25,7 +25,7 @@
 
 - [x] `demo/audio.wav` 준비됨(12/14 20:30). 「술_장홍제」 촬영 원본 오디오 11:54~14:54, 16kHz 모노 180초. 얼굴 빨개짐 질문에서 에탄올·아세트알데하이드·효소·아시안 플러시·숙취해소제·자백까지 이어집니다. `demo/audio-transcript.txt`(초, 문장)가 `--transcript` 대체 경로의 입력이고 `demo/audio.srt`가 원본 전사입니다. `app/scenes.txt` 다섯 줄은 이 오디오의 실제 대사로 썼습니다. 5초 조각 시험: 0초 "알겠습니다 그러면은", 40초 "아세트알데히드라는 물질로 바뀝니다", 120초 "어지러운 것은 에탄올".
 - [x] Premiere 왕복 확인 완료(12/14 18:20, Premiere Pro 2027). 결과가 계획을 바꿨습니다. **Premiere에는 CSV 마커 가져오기가 없습니다.** 파일 > 가져오기로 CSV를 넣으면 프로젝트 항목으로만 들어오고(0.00 fps), 마커 패널·마커 메뉴·시퀀스 메뉴 어디에도 Import Markers가 없습니다(Adobe 커뮤니티 2023년 요청이 아직 열려 있음). 대신 **FCP XML(xmeml 5) 시퀀스에 `<marker>`를 넣어 파일 > 가져오기**하면 59.94 시퀀스가 마커와 함께 생기고, 그 시퀀스를 다시 마커 내보내기한 CSV의 타임코드가 XML 프레임(2712, 3123, 4200)과 정확히 일치했습니다. 파일은 `demo/premiere-roundtrip/`(보낸 XML, Premiere가 다시 내보낸 CSV, 우리 CSV). Premiere 내보내기 CSV는 BOM 있는 UTF-8, 헤더가 한국어(마커 이름,설명,시작,종료,지속 시간,마커 유형), 59.94 시퀀스는 드롭프레임 `00;01;10;04` 표기입니다(비드롭 00:01:10:00과 같은 4200프레임). 그래서 CSV는 사람이 읽는 용도로 두고 Premiere에는 XML로 넣습니다.
-- [ ] `demo/galloa-events.json`(갈로아 2편의 재촬영 5건·PD 개입 3건)이 있는지 봅니다. 1번 항목 테스트가 읽습니다.
+- [x] `demo/galloa-events.json` 있음(12/14 확인. 이벤트 9건, 기대 테이크 8, JSON 파싱 통과). 1번 항목 테스트가 읽습니다.
 - [x] `codex exec` 점검 완료(12/14 20:30). ChatGPT 로그인, 모델 gpt-6-sol, 한 줄 답에 7~9초. stderr에 Notion·Vercel 원격 MCP 인증 오류 2건이 매번 뜨지만 실행은 막지 않습니다(둘 다 Codex 플러그인 `openai-curated-remote/notion`, `vercel@claude-plugins-official`이라 `-c mcp_servers={}`로는 안 꺼짐. 끄려면 `~/.codex/config.toml`의 해당 `[plugins."…"]`를 `enabled = false`). "skills context budget 초과로 스킬 설명 전부 제거" 경고도 뜨는데, 루프는 PROMPT가 파일을 직접 읽게 하므로 영향 없습니다.
 
 ## 사람 단계 (10:30~11:20)
