@@ -1,5 +1,5 @@
 #!/bin/zsh
-# 컷 태거 랄프 루프. 한 바퀴 상한 25분(gtimeout). 사용: ralph/loop.sh [최대 반복 수, 기본 40]
+# 컷 태거 랄프 루프. 한 바퀴 상한 25분(gtimeout). network_access=true 가 없으면 Codex 샌드박스가 localhost 까지 막아 릴레이 테스트가 실패한다(12/14 실측). 사용: ralph/loop.sh [최대 반복 수, 기본 40]
 # 멈추기: touch ralph/STOP (하던 항목만 마무리하고 끝남). 계획이 다 끝나면 ralph/DONE 이 생긴다.
 set -u
 cd "$(dirname "$0")/.."
@@ -11,10 +11,17 @@ for ((i=1; i<=MAX; i++)); do
   if [[ -f ralph/DONE ]]; then echo "$(date '+%H:%M:%S') 계획 완료" | tee -a "$LOG"; break; fi
   if [[ -f ralph/STOP ]]; then echo "$(date '+%H:%M:%S') STOP 파일, 종료" | tee -a "$LOG"; break; fi
   echo "$(date '+%H:%M:%S') 루프 $i" | tee -a "$LOG"
-  { printf '지금은 루프 %d 이다.\n\n' "$i"; cat ralph/PROMPT.md; } \
-    | gtimeout 1500 codex exec -s workspace-write -c approval_policy=never -c model_reasoning_effort=medium - \
+  prev=$((i-1))
+  { printf '지금은 루프 %d 이다.\n\n' "$i"
+    if [[ -f ralph/reviews/loop-$prev.md ]]; then
+      printf '## 지난 루프의 Claude 검토 (ralph/reviews/loop-%d.md)\n\n' "$prev"; cat "ralph/reviews/loop-$prev.md"; printf '\n\n'
+    fi
+    cat ralph/PROMPT.md; } \
+    | gtimeout 1500 codex exec -s workspace-write -c approval_policy=never -c sandbox_workspace_write.network_access=true -c model_reasoning_effort=medium - \
     >> "$LOG" 2>&1
   rc=$?
+  # 샌드박스 밖에서 Claude 교차 검토. 키는 app/.env.local 에서만 읽고 결과는 ralph/reviews/loop-N.md
+  echo "$(date '+%H:%M:%S') 루프 $i Claude 검토: $(tools/claude-review.sh "$i" 2>/dev/null)" | tee -a "$LOG"
   if [[ $rc -eq 124 ]]; then echo "$(date '+%H:%M:%S') 루프 $i 25분 상한으로 중단, 다음 루프가 decisions.md를 읽음" | tee -a "$LOG"; fi
   echo "$(date '+%H:%M:%S') 루프 $i 끝 (exit $rc)" | tee -a "$LOG"
   sleep 5
