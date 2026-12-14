@@ -32,11 +32,11 @@
 
 - [ ] 위 오늘 밤 항목이 다 있는지 다시 봅니다.
 - [ ] 실물 G2 배정 여부 확인. 받았으면 2번 항목이 끝난 뒤 `evenhub qr --url "http://$(ipconfig getifaddr en0):5173/tagger.html"`로 띄워 싱글탭·스크롤 위·스크롤 아래가 각각 다른 이벤트로 오는지 봅니다. 그 전에는 `rehearsal/pick-frame-probe/run-g2.mjs --verify`로 시뮬레이터만 확인합니다. 못 받았으면 시뮬레이터 경로로 제출한다고 `decisions.md`에 적습니다.
-- [ ] 無뚝뚝 0단계를 첫 커밋으로 잠근다. 먼저 `git status --short`로 들어갈 파일을 보고(`.gitignore`가 node_modules, dist, out, .DS_Store, wav를 뺍니다), `git add -A && git commit -m "backup: muddukdduk stage 0 + pick-frame-probe"`.
+- [x] 백업 커밋 완료(12/14 밤, 7469c98). 無뚝뚝 0단계, pick-frame-probe, 컷 태거 계획이 `main`에 있습니다. 공개 저장소라 `.omc/`, `.claude/`, `reference/`(제3자 코드), `docs/research/samples/`(내부 제작 자료)는 `.gitignore`로 뺐고 로컬에는 그대로 있습니다. 아침에는 `git status --short`만 보고 바뀐 게 있으면 한 번 더 커밋합니다.
 - [ ] 노트북 핫스팟 연결, 릴레이가 쓸 노트북 IP를 `decisions.md` 첫 줄에 적는다.
 - [ ] 트랙 3 코치(유승호 님)에게 개발자 모드 QR 허용 여부 확인, 답을 `docs/00-brief.md`에 적는다.
 - [ ] 첫 프롬프트를 고정한다. 백업 커밋 뒤 `git add ralph docs demo/galloa-events.json demo/audio-transcript.txt app/scenes.txt && git commit -m "첫 프롬프트: 컷 태거 fix_plan·PROMPT"`. 심사자가 첫 프롬프트와 그 변화를 묻는다(`docs/04-ralphthon.md` 5절). 13:30 뒤 PROMPT나 fix_plan을 고치면 그때마다 커밋해 변화가 git log에 남게 한다.
-- [ ] GitHub 원격을 연결하고 한 번 푸시한다(지난 12시간 행사 1~3위 전부 저장소가 열려 있었다, `docs/12-hackathon-winners.md` 6절). 계정과 공개 여부는 12/14 밤에 정한다.
+- [x] GitHub 공개 저장소 https://github.com/verdecabron/g2-cut-tagger 에 푸시 완료(12/14 밤). 제출 링크의 '저장소'가 이것입니다. 루프 중 커밋은 에이전트가 하지 않으니 13:30 뒤 사람이 `git add -A && git commit && git push`로 올립니다.
 - [ ] `caffeinate -dims ralph/loop.sh` 시작. 11:30 전에 루프 1번이 돌기 시작하는 것까지 본다.
 
 ## 에이전트 단계

@@ -41,3 +41,5 @@ Codex에는 "읽고 구조만 참고, 복사한 줄은 changelog에 출처 표�
 | EdNutting/autocue, ShayneP/local-teleprompter | 로컬 STT로 위치, 건너뛰기·되돌아가기. ShayneP는 한국어 포함 |
 
 전부 대본을 글자 그대로 읽는 상황 기준이라 약들약 대화체에는 장면별 핵심어 방식이 여전히 안전합니다. 다만 "앞으로만, 현재와 다음 장면만 후보"는 가져옵니다.
+
+12/14 밤 메모: `reference/` 폴더는 라이선스가 섞여 있어 공개 저장소(verdecabron/g2-cut-tagger)에는 넣지 않았습니다. 로컬에만 있고 에이전트는 그대로 읽습니다.
