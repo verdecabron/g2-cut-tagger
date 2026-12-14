@@ -57,7 +57,7 @@
 - [ ] 13:30 `decisions.md`와 `loop.log` 끝부분을 읽는다. 막힌 항목은 표를 고쳐 루프를 다시 시작한다.
 - [ ] 13:45 Premiere에서 파일 > 가져오기로 `out/<session_id>/markers.xml`을 열어 마커가 든 시퀀스가 생기는지 1회 확인한다(12/14 밤 견본으로 검증한 경로. CSV는 Premiere가 마커로 못 읽는다). 안 되면 XML과 견본 `demo/premiere-roundtrip/tagger-markers-sample.xml`의 차이를 `decisions.md`에 적고 2번 항목을 다시 연다.
 - [ ] 14:30 `touch ralph/STOP`. `rehearsal/tagger-demo/README.md`의 기동 순서대로 실물(또는 시뮬레이터)에서 데모 순서를 한 번 끝까지 돌린다.
-- [ ] 14:45 포스터(16:9, 초안 `rehearsal/poster/poster-draft.png`가 12/14 밤에 있음. 고치려면 `poster.html`을 고치고 같은 폴더 README의 명령으로 다시 렌더)와 `ralph/submission.md`를 ralphthon.org/physical/submit 초안에 저장한다. 시연 캡처 링크는 `ralph/demo-*.png` 넷 또는 `docs/09` 아티팩트.
+- [ ] 14:45 포스터(16:9, 초안 둘이 12/14 밤에 있음: `rehearsal/poster/poster-retro-draft.png`(Codex 복고풍 포스터 왼쪽+컷 태거 문안)와 `poster-draft.png`(어두운 바탕). 고치려면 `poster.html`을 고치고 같은 폴더 README의 명령으로 다시 렌더)와 `ralph/submission.md`를 ralphthon.org/physical/submit 초안에 저장한다. 시연 캡처 링크는 `ralph/demo-*.png` 넷 또는 `docs/09` 아티팩트.
 - [ ] 15:15 제출. 링크 3개는 저장소, 시연 캡처, 결정 브리프.
 
 ## 하지 않는 것
