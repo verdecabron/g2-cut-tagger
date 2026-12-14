@@ -528,7 +528,7 @@ export async function runLoop({ max, optional = false, review = 'tools/claude-re
       for (let count = 0; count < max; count += 1) {
         if (Date.now() >= schedule.deadline) return finishDeadline();
         if (existsSync('ralph/STOP')) return finish(state, 'STOP', '현재 바퀴 뒤 종료합니다.');
-        const submissionOnly = Date.now() >= schedule.checkpoint;
+        const submissionOnly = Date.now() >= schedule.checkpoint || existsSync('ralph/SUBMIT'); // ralph/SUBMIT: 사람이 12:50에 5·6 전환을 앞당기는 스위치
         const plan = readPlan();
         if (submissionOnly && state.active && !['5', '6', '7', '8'].includes(state.active.item)) {
           block(state, '13:30 제출 우선 전환', schedule.deadline);

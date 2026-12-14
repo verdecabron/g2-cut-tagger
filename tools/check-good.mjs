@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 import { spawnSync } from 'node:child_process';
-import { readFileSync, statSync } from 'node:fs';
+import { existsSync, readFileSync, statSync } from 'node:fs';
 import { join } from 'node:path';
 import { parseArgs } from 'node:util';
 
@@ -74,7 +74,20 @@ function check() {
         verify(label === labels[index] && Number(actual) === expected,
           `마커 ${index + 1}, 기대 ${labels[index]} ${expected}, 실제 ${label} ${actual}`);
       }
-      return `${markers.length}개 모두 일치`;
+      // markers.csv(Premiere 내보내기 형식, HH;MM;SS;FF 59.94 논드롭)도 같은 원장 계산과 맞아야 한다(12/14 밤 Vooy V8).
+      const csvPath = `out/${session}/markers.csv`;
+      if (existsSync(csvPath)) {
+        const rows = readFileSync(csvPath, 'utf8').replace(/^\uFEFF/, '').trim().split('\n').slice(1)
+          .map(line => line.split(',')).filter(cells => /^(TAKE|PICK|POINT)$/.test(cells[0] || ''));
+        verify(rows.length === events.length, `CSV 마커 ${rows.length}건, 원장 ${events.length}건`);
+        for (const [index, cells] of rows.entries()) {
+          const parts = (cells[2] || '').split(/[;:]/).map(Number);
+          const frames = parts.length === 4 ? ((parts[0] * 60 + parts[1]) * 60 + parts[2]) * 60 + parts[3] : NaN;
+          const expected = Math.floor((events[index].sentMs - t0.sentMs) * 60 / 1001);
+          verify(cells[0] === labels[index] && frames === expected, `CSV ${index + 1}, 기대 ${labels[index]} ${expected}, 실제 ${cells[0]} ${frames}`);
+        }
+      }
+      return `${markers.length}개 모두 일치${existsSync(csvPath) ? ', CSV 일치' : ''}`;
     });
   }
   if (stage === '10') {

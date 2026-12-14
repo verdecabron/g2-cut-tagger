@@ -7,6 +7,8 @@
 - 사건 8건(`demo/galloa-events.json`, 갈로아 2편 실제 재촬영 5·PD 개입 3)을 재생하면 테이크 수가 8이고, 각 사건 뒤 화면의 테이크 번호가 expect와 같다.
 - 마커 프레임은 원장의 같은 PD clockId에서 첫 TAKE와 태그의 원시 sentMs 차이를 59.94fps로 내림한 값과 정확히 일치해야 합니다. 이 기대값은 XML 생성 모듈을 호출하지 않고 독립 계산합니다. 호스트 프레임은 같은 기준으로 변환할 수 있다는 보정 증거가 있을 때만 확인합니다.
 - 산출물 다섯이 /stop 뒤 1초 안에 있고 markers.xml은 견본과 같은 구조(timebase 60, ntsc TRUE)다.
+- markers.csv의 PICK·POINT 타임코드(`HH;MM;SS;FF`)를 프레임으로 되돌린 값이 같은 원장 sentMs 독립 계산과 같다(XML과 CSV가 서로 어긋나지 않는다).
+- 용어 POINT는 전사에서 용어가 잡힌 시각에 `source: auto`로 먼저 생기고, 풀었나 판정은 다음 TAKE에서 그 POINT에 적힌다. PD가 용어 POINT를 찍지 않아도 shotlog 용어 절이 찬다.
 - 같은 역할의 300ms 중복과 2초 TAKE 정지는 해당 역할의 발신 시계로 검증합니다. 두 역할 TAKE의 2초 충돌에는 릴레이 단조 수신 시계를 씁니다.
 
 ## 2. 내용 (정답표와 기준)
