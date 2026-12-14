@@ -1,103 +1,188 @@
 #!/usr/bin/env node
-// ralph/GOOD.md 의 자동 점검. Codex 가 루프 안에서 `node tools/check-good.mjs` 로 돌리고, tools/claude-review.sh 도 돌린다.
-// 입력 파일이 아직 없는 항목은 "해당 없음"으로 건너뛰고, 있는 항목만 PASS/FAIL 을 낸다. FAIL 이 하나라도 있으면 종료 코드 1.
-// 외부 호출은 judge-eval 하나뿐이고 그것도 파일이 있을 때만이다. 키는 어디에도 찍지 않는다.
-import { existsSync, readdirSync, readFileSync, statSync } from 'node:fs';
 import { spawnSync } from 'node:child_process';
+import { readFileSync, statSync } from 'node:fs';
 import { join } from 'node:path';
+import { parseArgs } from 'node:util';
 
-const rows = [];
-const row = (what, status, note = '') => rows.push({ what, status, note });
+function check() {
+  const { values } = parseArgs({ options: {
+    stage: { type: 'string' },
+    session: { type: 'string' },
+    judge: { type: 'boolean' },
+    fallback: { type: 'boolean' },
+    package: { type: 'string' },
+  } });
+  const { stage, session, judge, fallback } = values;
+  if (!['1', '2', '3', '4', '4b', '4c', '5', '6', '7', '8', '9', '10', 'final'].includes(stage)) {
+    throw new Error('--stage <항목 번호|final>이 필요합니다.');
+  }
+  if (judge && !['9', 'final'].includes(stage)) throw new Error('--judge는 9번과 최종 점검에만 씁니다.');
+  if (fallback && !['5', 'final'].includes(stage)) throw new Error('--fallback은 5번과 최종 점검에만 씁니다.');
+  if (session && !/^[\w-]+$/.test(session)) throw new Error('잘못된 세션 ID입니다.');
 
-function latestOut() {
-  if (!existsSync('out')) return null;
-  const dirs = readdirSync('out').map(d => join('out', d)).filter(d => statSync(d).isDirectory());
-  if (!dirs.length) return null;
-  return dirs.sort((a, b) => statSync(b).mtimeMs - statSync(a).mtimeMs)[0];
-}
-
-// 1. npm test (기계적인 것)
-{
-  const r = spawnSync('npm', ['test'], { cwd: 'app', encoding: 'utf8', timeout: 180_000 });
-  const outp = (r.stdout || '') + (r.stderr || '');
-  const pass = (outp.match(/^ℹ pass (\d+)/m) || outp.match(/^# pass (\d+)/m) || [])[1];
-  const fail = (outp.match(/^ℹ fail (\d+)/m) || outp.match(/^# fail (\d+)/m) || [])[1];
-  const failed = outp.split('\n').filter(l => /^not ok|✖/.test(l)).slice(0, 5).join(' / ');
-  row('npm test', r.status === 0 ? 'PASS' : 'FAIL', `통과 ${pass ?? '?'} 실패 ${fail ?? '?'}${failed ? ' · ' + failed : ''}`);
-}
-
-const out = latestOut();
-
-// 2. 용어 풀이 형식 (GOOD.md 2절: 20자 이하, 문장 하나, 표시명 되풀이 금지)
-{
-  const f = out && join(out, 'terms.json');
-  if (!f || !existsSync(f)) row('용어 풀이 형식', '해당 없음', 'out/<session>/terms.json 없음(4b 전)');
-  else {
-    const terms = JSON.parse(readFileSync(f, 'utf8'));
-    const list = Array.isArray(terms) ? terms : Object.entries(terms).map(([k, v]) => ({ term: k, ...(typeof v === 'string' ? { text: v } : v) }));
-    const bad = [];
-    for (const t of list) {
-      const name = t.term || t.display || t.name || '';
-      const text = (t.text || t.explain || t.explanation || '').trim();
-      const reasons = [];
-      if ([...text].length > 20) reasons.push(`${[...text].length}자`);
-      if ((text.match(/[.。]/g) || []).length > 1) reasons.push('문장 둘');
-      if (name && text.includes(name)) reasons.push('용어 되풀이');
-      if (!text) reasons.push('비어 있음');
-      if (reasons.length) bad.push(`${name}: ${reasons.join(',')}`);
+  let failed = 0;
+  function run(label, verify) {
+    try {
+      console.log(`PASS ${label} · ${verify()}`);
+    } catch (error) {
+      failed += 1;
+      console.log(`FAIL ${label} · ${error.message}`);
     }
-    row('용어 풀이 형식', bad.length ? 'FAIL' : 'PASS', bad.length ? bad.slice(0, 5).join(' / ') : `${list.length}개 모두 20자 이하·문장 하나`);
   }
-}
-
-// 3. 풀었나 판정 정답표 (실제 API, 파일이 있을 때만)
-{
-  const f = 'app/tools/judge-eval.mjs';
-  if (!existsSync(f)) row('풀었나 판정 7/9', '해당 없음', 'app/tools/judge-eval.mjs 없음(9번 전)');
-  else {
-    const r = spawnSync('node', ['tools/judge-eval.mjs'], { cwd: 'app', encoding: 'utf8', timeout: 240_000 });
-    const m = ((r.stdout || '') + (r.stderr || '')).match(/일치\s*(\d+)\s*\/\s*(\d+)/);
-    if (!m) row('풀었나 판정 7/9', 'FAIL', `"일치 n/9" 줄이 없음(exit ${r.status})`);
-    else row('풀었나 판정 7/9', Number(m[1]) >= 7 ? 'PASS' : 'FAIL', `일치 ${m[1]}/${m[2]}`);
+  function artifact(name) {
+    if (!session) throw new Error('이 단계의 --session <세션 ID>가 필요합니다.');
+    return readFileSync(join('out', session, name), 'utf8');
   }
-}
+  const verify = (condition, message) => {
+    if (!condition) throw new Error(message);
+  };
 
-// 4. shotlog.md 절 셋과 훅 문장
-{
-  const f = out && join(out, 'shotlog.md');
-  if (!f || !existsSync(f)) row('shotlog 절 셋', '해당 없음', 'shotlog.md 없음(2번 전)');
-  else {
-    const s = readFileSync(f, 'utf8');
-    const heads = s.split('\n').filter(l => /^#/.test(l)).join(' ');
-    const need = ['테이크', '훅', '용어'].filter(k => !heads.includes(k));
-    row('shotlog 절 셋', need.length ? 'FAIL' : 'PASS', need.length ? `제목에 없음: ${need.join(', ')}` : '테이크·훅·용어 절 있음');
-    const hookSec = s.split(/^#+ .*훅.*$/m)[1] || '';
-    const hasQuote = /[가-힣]{6,}/.test(hookSec.replace(/^#.*$/m, ''));
-    row('훅 절에 전사 문장', hasQuote ? 'PASS' : 'FAIL', hasQuote ? '문장 있음' : '훅 절에 전사 문장이 없음(POINT 없었으면 데모 시나리오를 본다)');
+  if (['2', '3', '4', '4b', '4c', '5', '9', '10', 'final'].includes(stage)) {
+    run('세션 산출물 다섯', () => {
+      for (const name of ['events.jsonl', 'tags.json', 'markers.xml', 'markers.csv', 'shotlog.md']) artifact(name);
+      verify(JSON.parse(artifact('tags.json')).session_id === session, 'tags.json의 세션이 다릅니다.');
+      return session;
+    });
+    run('markers.xml 구조', () => {
+      const xml = artifact('markers.xml');
+      verify(/<sequence[\s>]/.test(xml) && /<timebase>\s*60\s*<\/timebase>/.test(xml) &&
+        /<ntsc>\s*TRUE\s*<\/ntsc>/i.test(xml) && /<marker>/.test(xml), 'sequence, timebase 60, ntsc TRUE, marker가 필요합니다.');
+      return '59.94 시퀀스';
+    });
+    run('shotlog 절 셋', () => {
+      const headings = artifact('shotlog.md').split('\n').filter(line => /^#+\s/.test(line)).join(' ');
+      verify(['테이크', '훅', '용어'].every(heading => headings.includes(heading)), '테이크·훅·용어 절이 필요합니다.');
+      return '테이크·훅·용어';
+    });
   }
-}
-
-// 5. markers.xml 구조
-{
-  const f = out && join(out, 'markers.xml');
-  if (!f || !existsSync(f)) row('markers.xml 구조', '해당 없음', 'markers.xml 없음(2번 전)');
-  else {
-    const x = readFileSync(f, 'utf8');
-    const ok = /<timebase>\s*60\s*<\/timebase>/.test(x) && /<ntsc>\s*TRUE\s*<\/ntsc>/i.test(x) && /<marker>/.test(x);
-    row('markers.xml 구조', ok ? 'PASS' : 'FAIL', ok ? 'timebase 60·ntsc TRUE·marker 있음' : 'timebase 60, ntsc TRUE, marker 중 빠짐');
+  if (stage === '3') {
+    run('PD 발신 프레임', () => {
+      const rawEvents = artifact('events.jsonl').trim().split('\n').map(line => JSON.parse(line));
+      const events = rawEvents.filter(event => event.status === 'recorded' && event.source === 'pd');
+      const t0 = events[0];
+      verify(t0?.tag === 'TAKE' && typeof t0.clockId === 'string' && t0.clockId.length > 0, '첫 PD TAKE와 clockId가 필요합니다.');
+      const markers = [...artifact('markers.xml').matchAll(/<marker>\s*([\s\S]*?)<\/marker>/g)];
+      verify(markers.length === events.length, 'PD 원장과 XML 마커 건수가 다릅니다.');
+      const labels = events.map(event => event.tag);
+      verify(labels.join(' ') === 'TAKE TAKE PICK POINT', 'PD 시연의 TAKE 두 건, PICK, POINT 순서가 다릅니다.');
+      for (const [index, event] of events.entries()) {
+        verify(event.clockId === t0.clockId && Number.isFinite(event.sentMs) && event.sentMs >= t0.sentMs, 'PD 발신 시계 또는 epoch가 다릅니다.');
+        const expected = Math.floor((event.sentMs - t0.sentMs) * 60 / 1001);
+        const xml = markers[index][1];
+        const actual = xml.match(/<in>\s*(\d+)\s*<\/in>/)?.[1];
+        const label = xml.match(/<name>\s*(TAKE|PICK|POINT)\s*<\/name>/)?.[1];
+        verify(label === labels[index] && Number(actual) === expected,
+          `마커 ${index + 1}, 기대 ${labels[index]} ${expected}, 실제 ${label} ${actual}`);
+      }
+      return `${markers.length}개 모두 일치`;
+    });
   }
+  if (stage === '10') {
+    run('호스트 입력과 충돌', () => {
+      const events = artifact('events.jsonl').trim().split('\n').map(line => JSON.parse(line));
+      verify(events.some(event => event.source === 'pd' && event.tag === 'TAKE' && event.status === 'recorded'),
+        '기준 PD TAKE가 필요합니다.');
+      verify(events.some(event => event.source === 'host' && event.tag === 'TAKE' &&
+        event.status === 'dup' && event.reason === 'cross-role-take'), '역할 간 TAKE 충돌 근거가 필요합니다.');
+      verify(!events.some(event => event.source === 'host' && event.tag === 'PICK' && event.status === 'recorded'),
+        '호스트 PICK이 기록됐습니다.');
+      const tags = JSON.parse(artifact('tags.json')).events;
+      verify(tags.some(event => event.source === 'host' && event.tag === 'POINT'), '호스트 POINT의 역할 기록이 필요합니다.');
+      return '역할 간 TAKE 충돌과 호스트 POINT';
+    });
+  }
+  if (stage === '4b') {
+    run('용어 풀이 형식', () => {
+      const terms = JSON.parse(artifact('terms.json'));
+      const list = Array.isArray(terms) ? terms : Object.entries(terms).map(([term, value]) =>
+        typeof value === 'string' ? { term, text: value } : { ...value, term });
+      verify(list.length > 0, '풀이가 비어 있습니다.');
+      for (const item of list) {
+        const term = item.term ?? item.display ?? item.name;
+        const explanation = (item.text ?? item.explain ?? item.explanation ?? '').trim();
+        const sentences = explanation.match(/[.!?。！？]+/g) ?? [];
+        verify(term && explanation && [...explanation].length <= 20 && sentences.length <= 1 &&
+          !explanation.includes(term), `풀이가 형식에 맞지 않습니다 (${term ?? '표시명 없음'}).`);
+      }
+      return `${list.length}개`;
+    });
+  }
+  if (['5', 'final'].includes(stage)) {
+    run('데모 캡처', () => {
+      const captures = fallback ? ['pick', 'stop'] : ['pick', 'term', 'scene', 'stop'];
+      for (const name of captures) {
+        const file = `ralph/demo-${name}.png`;
+        verify(readFileSync(file).subarray(0, 8).toString('hex') === '89504e470d0a1a0a', `${file}의 PNG 서명이 잘못되었습니다.`);
+      }
+      return `${captures.length}개`;
+    });
+    run('데모 PICK·POINT', () => {
+      const tags = JSON.parse(artifact('tags.json')).events;
+      verify(['PICK', 'POINT'].every(tag => tags.some(event => event.tag === tag)), 'PICK과 POINT가 각각 한 건 이상 필요합니다.');
+      return session;
+    });
+    if (!fallback) run('데모 훅 전사', () => {
+      const section = artifact('shotlog.md').match(/^#+\s+.*훅.*\n([\s\S]*?)(?=^#+\s|(?![\s\S]))/m)?.[1] ?? '';
+      verify(/만악의\s*근원|몸에\s*독을\s*쌓고/.test(section), '38초 또는 91초 훅 전사가 필요합니다.');
+      return '훅 절의 데모 문구';
+    });
+  }
+  if (stage === '1') {
+    run('웹앱과 상태 테스트', () => {
+      for (const path of ['app/tagger.html', 'app/src/tagger.js', 'app/src/tagger-state.test.js']) {
+        verify(readFileSync(path, 'utf8').trim(), `${path}이 비어 있습니다.`);
+      }
+      return '안경 진입점과 상태 테스트';
+    });
+  }
+  if (['6', 'final'].includes(stage)) {
+    run('제출 설명문', () => {
+      const submission = readFileSync('ralph/submission.md', 'utf8');
+      const headings = [...submission.matchAll(/^#+\s+(?:\*\*)?([①②③④])/gm)].map(match => match[1]);
+      verify(headings.join('') === '①②③④', '①~④ 절 제목을 순서대로 적습니다.');
+      verify([...submission].length <= 3000, '3000자 이내로 씁니다.');
+      verify(submission.includes('markers.xml'), 'Premiere XML 가져오기 경로가 필요합니다.');
+      const plan = readFileSync('ralph/fix_plan.md', 'utf8');
+      const hostAccepted = /^\| \[x\] \| 10\. /m.test(plan);
+      verify(submission.includes(hostAccepted ? '호스트 모드: 시뮬레이터 검증' : '호스트 모드: 미검증'),
+        '검토된 호스트 상태를 적습니다.');
+      return `${[...submission].length}자`;
+    });
+  }
+  if (stage === '7') {
+    run('Premiere 샘플', () => {
+      verify(/<marker>/.test(readFileSync('ralph/sample-markers.xml', 'utf8')), 'XML 마커가 필요합니다.');
+      verify(readFileSync('ralph/sample-markers.csv', 'utf8').trim().split('\n').length >= 2, 'CSV 예시 행이 필요합니다.');
+      return 'XML·CSV';
+    });
+  }
+  if (stage === '8') {
+    run('Even Hub 패키지', () => {
+      const manifest = JSON.parse(readFileSync('app/app.json', 'utf8'));
+      verify(Array.isArray(manifest.network) && manifest.network.length, '매니페스트에 network 항목이 필요합니다.');
+      verify(values.package?.endsWith('.ehpk') && statSync(values.package).size > 0,
+        '이번 실행에서 만든 .ehpk가 필요합니다.');
+      return '.ehpk';
+    });
+  }
+  if (judge) {
+    run('풀었나 판정', () => {
+      const result = spawnSync(process.execPath, ['tools/judge-eval.mjs'], { cwd: 'app', encoding: 'utf8', timeout: 120_000 });
+      verify(!result.error && result.status === 0 && !result.signal,
+        `judge-eval 실행 실패 (exit ${result.status ?? '-'}, signal ${result.signal ?? '-'}, ${result.error?.code ?? '-'})`);
+      const scores = [...result.stdout.matchAll(/^일치\s+([0-9]+)\s*\/\s*([0-9]+)\s*$/gm)];
+      const score = Number(scores[0]?.[1]);
+      verify(scores.length === 1 && scores[0][2] === '9' && score >= 7 && score <= 9, '일치 n/9 한 줄과 7점 이상이 필요합니다.');
+      return `일치 ${score}/9`;
+    });
+  }
+  if (!failed) console.log(`check-good PASS · 항목 ${stage}`);
+  return failed ? 1 : 0;
 }
 
-// 6. 데모 캡처 (5번 뒤)
-{
-  const pngs = ['ralph/demo-pick.png', 'ralph/demo-term.png', 'ralph/demo-scene.png', 'ralph/demo-stop.png'];
-  const have = pngs.filter(p => existsSync(p));
-  if (!have.length) row('데모 캡처 넷', '해당 없음', '5번 전');
-  else row('데모 캡처 넷', have.length === 4 ? 'PASS' : 'FAIL', `${have.length}/4`);
+try {
+  process.exitCode = check();
+} catch (error) {
+  console.error(`FAIL check-good · ${error.message}`);
+  process.exitCode = 1;
 }
-
-const w = Math.max(...rows.map(r => [...r.what].length));
-for (const r of rows) console.log(`${r.status.padEnd(6)} ${r.what.padEnd(w + 2)} ${r.note}`);
-const fails = rows.filter(r => r.status === 'FAIL').length;
-console.log(`check-good: PASS ${rows.filter(r => r.status === 'PASS').length} · FAIL ${fails} · 해당 없음 ${rows.filter(r => r.status === '해당 없음').length}`);
-process.exit(fails ? 1 : 0);

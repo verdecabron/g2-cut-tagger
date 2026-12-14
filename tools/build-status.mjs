@@ -35,24 +35,35 @@ const current = agent.find(a => !a.done);
 
 // loop.log, changelog, reviews, decisions, impossible, usage
 const log = rd('ralph/loop.log');
-const loopNums = [...log.matchAll(/루프 (\d+)$/gm)].map(m => +m[1]);
-const lastLoop = loopNums.length ? Math.max(...loopNums) : 0;
-const logTail = log.split('\n').filter(Boolean).slice(-8);
-const loopDone = /계획 완료|STOP 파일|루프 종료/.test(log.split('\n').slice(-3).join('\n'));
+const loopNums = [...log.matchAll(/루프 (\d+)(?:$| · )/gm)].map(m => +m[1]);
+let lastLoop = loopNums.length ? Math.max(...loopNums) : 0;
+let logTail = log.split('\n').filter(Boolean).slice(-8);
+let loopDone = /계획 완료|STOP 파일|루프 종료/.test(log.split('\n').slice(-3).join('\n'));
 const changelog = rd('ralph/changelog.md').split('\n').filter(l => /^-? ?루프 \d+/.test(l.trim()) || /^\| ?\d+/.test(l)).map(l => l.replace(/^- /, ''));
-const reviews = existsSync('ralph/reviews') ? readdirSync('ralph/reviews').filter(f => /^loop-\d+\.md$/.test(f)).map(f => {
+let reviews = existsSync('ralph/reviews') ? readdirSync('ralph/reviews').filter(f => /^loop-\d+\.md$/.test(f)).map(f => {
   const n = +f.match(/\d+/)[0]; const t = rd('ralph/reviews/' + f); const first = t.split('\n')[0] || '';
   return { n, verdict: /FIX/.test(first) ? 'FIX' : /PASS/.test(first) ? 'PASS' : 'SKIP', first, body: t.split('\n').slice(1, 6).join(' ') };
 }).sort((a, b) => a.n - b.n) : [];
-const fixCount = reviews.filter(r => r.verdict === 'FIX').length;
+let fixCount = reviews.filter(r => r.verdict === 'FIX').length;
 const decisions = rd('ralph/decisions.md').split('\n').filter(l => /^- /.test(l) || /^\d{2}:\d{2}/.test(l)).slice(-12);
 const impossibleAgent = (rd('ralph/IMPOSSIBLE.md').split('## 사람이 적는 곳')[0].split('## 에이전트가 적는 곳')[1] || '').split('\n').filter(l => /^- /.test(l));
 const usage = rd('ralph/usage.jsonl').split('\n').filter(Boolean).map(l => { try { return JSON.parse(l); } catch { return null; } }).filter(Boolean);
 const usd = who => usage.filter(u => (u.who || '').startsWith(who)).reduce((s, u) => s + (u.usd || 0), 0);
-const reviewUsd = usd('review'), termUsd = usd('term') + usd('judge') + usd('explain');
+let reviewUsd = usd('review'), termUsd = usd('term') + usd('judge') + usd('explain');
+// 새 드라이버(tools/ralph-loop.mjs)는 로그·검토·비용을 ralph/.loop/(git 밖)에 두고, 바퀴마다 ralph/board.json 요약을 커밋한다. 있으면 그것이 우선이다.
+let board = null; try { board = JSON.parse(rd('ralph/board.json')); } catch {}
+if (board) {
+  lastLoop = board.round || 0;
+  loopDone = ['DONE', 'STOP', 'DEADLINE', 'BLOCKED', 'LIMIT'].includes(board.status);
+  logTail = (board.logTail || []).slice(-8);
+  reviews = (board.rounds || []).filter(r => r.verdict).map(r => ({ n: r.round, verdict: r.verdict, first: r.reviewHead, body: `#${r.item} ${r.summary || ''} ${r.reviewBody || ''}` }));
+  fixCount = reviews.filter(r => r.verdict === 'FIX').length;
+  reviewUsd = board.usd?.review || 0; termUsd = Object.entries(board.usd || {}).filter(([k]) => k !== 'review').reduce((s, [, v]) => s + v, 0);
+}
+const boardActive = board?.active ? `${board.active.item}번 · 시도 ${board.active.attempt}` : '';
 
 // 역할별 "지금"
-const codexNow = loopDone ? '루프 끝' : lastLoop ? `루프 ${lastLoop} · ${current ? `${current.no}번 ${current.text.slice(0, 40)}` : '남은 항목 없음'}` : '아직 시작 전 (11:30 예정)';
+const codexNow = loopDone ? `루프 끝 (${board?.status || ''})` : lastLoop ? `루프 ${lastLoop} · ${boardActive || (current ? `${current.no}번 ${current.text.slice(0, 40)}` : '남은 항목 없음')}` : '아직 시작 전 (11:30 예정)';
 const lastReview = reviews.at(-1);
 const claudeNow = lastReview ? `루프 ${lastReview.n} 검토 → ${lastReview.verdict}` : '첫 바퀴 끝나면 검토 시작';
 const humanNext = humanSecs.flatMap(s => s.human.map(h => ({ ...h, sec: s.title }))).find(h => !h.done);
@@ -66,10 +77,10 @@ const itemDone = no => !!agent.find(a => a.no === no && a.done);
 const g2 = [
   { name: '역할 선택 (첫 화면)', item: '1', done: itemDone('1') || /role/.test(tagger) && /host/.test(tagger),
     lines: ['▶ PD', '  호스트', '', '스크롤로 고르고 한 번 누르기'] },
-  { name: 'PD 모드', item: '1·4·4b', done: itemDone('1'),
-    lines: ['REC  00:02:15', 'S2 에탄올에서 아세트알데하이드로  T2', '용어: 아세트알데하이드 · 숙취를 만드는 독', '[ PICK ]  S2 T2', 'saved 00:02:31:08'] },
-  { name: '호스트 모드', item: '9·10', done: itemDone('10'),
-    lines: ['Q. 술 마시면 왜 얼굴이 빨개지나요?', '용어: 아세트알데하이드', '아직 · 빠진 말: 숙취를 만드는 독', '', '아래로 쓸기=다시, 위로 쓸기=훅'] },
+  { name: 'PD 모드 · 가편집 속도', item: '1·4', done: itemDone('1'),
+    lines: ['REC  00:02:15', 'S2 에탄올에서 아세트알데하이드로  T2', '용어 아세트알데하이드', '[ PICK ]  S2 T2', 'saved 00:02:31:08'] },
+  { name: '호스트 모드 · 좋은 콘텐츠', item: '4b·9·10', done: itemDone('10'),
+    lines: ['Q. 술 마시면 왜 얼굴이 빨개지나요?', '용어: 아세트알데하이드 · 숙취를 만드는 독', '아직 · 빠진 말: 몸에 쌓이면', '', '아래로 쓸기=다시, 위로 쓸기=훅'] },
 ];
 const files1 = ['app/tagger.html', 'app/src/tagger.js', 'app/src/tagger-state.js', 'app/server/tagger-relay.mjs', 'rehearsal/tagger-demo/run-g2.mjs', 'app/src/audio-source.js', 'app/src/term-explain.js', 'app/questions.txt', 'app/tools/judge-eval.mjs'];
 const fileRows = files1.map(f => `<li class="${has(f) ? 'yes' : ''}">${has(f) ? '있음' : '없음'} <code>${f}</code></li>`).join('');
@@ -149,7 +160,7 @@ ul.files{columns:2;font-size:13px}ul.files li{list-style:none;color:var(--mute)}
 
 <h2 class="sec">G2 화면이 지금 어디까지 구현됐나</h2>
 <div class="g2s">${g2.map(p => `<div class="g2"><h3><span>${esc(p.name)} <small style="color:var(--mute)">항목 ${p.item}</small></span><span class="badge ${p.done ? 'on' : 'off'}">${p.done ? '코드 있음' : '미구현 · 사양만'}</span></h3><div class="lcd${p.done ? '' : ' off'}">${p.lines.map(l => esc(l)).join('\n')}</div></div>`).join('')}</div>
-<p class="empty">화면은 576×288 녹색 단색, 한 줄 27px입니다. 위 글은 확정 사양의 예시이고, 항목이 끝나면 초록 배지로 바뀝니다. 호스트 모드는 첫 화면에서 고르며 주소 파라미터가 아닙니다.</p>
+<p class="empty">화면은 576×288 녹색 단색, 한 줄 27px입니다. 위 글은 확정 사양의 예시이고, 항목이 끝나면 초록 배지로 바뀝니다. 호스트 모드는 첫 화면에서 고르며 주소 파라미터가 아닙니다. PD 화면에는 풀이·판정 글자가 없고(가편집 속도), 풀이와 풀었나 판정은 호스트 화면의 일입니다(좋은 콘텐츠). 용어 마커는 전사와 판정으로 릴레이가 자동으로 만듭니다.</p>
 <ul class="files">${fileRows}</ul>
 
 <h2 class="sec">에이전트 항목 (fix_plan 순서 = 실행 순서)</h2>
