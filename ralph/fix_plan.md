@@ -68,6 +68,7 @@
 - [ ] 13:45 Premiere에서 파일 > 가져오기로 `out/<session_id>/markers.xml`을 열어 마커가 든 시퀀스가 생기는지 1회 확인한다(12/14 밤 견본으로 검증한 경로. CSV는 Premiere가 마커로 못 읽는다). 안 되면 XML과 견본 `demo/premiere-roundtrip/tagger-markers-sample.xml`의 차이를 `decisions.md`에 적고 2번 항목을 다시 연다.
 - [ ] 14:30 `touch ralph/STOP`. 데모는 실물 G2가 있으면 안경 마이크(4c)로, 없으면 릴레이를 `--mic`로 켜고, 사람이 `demo/audio-transcript.txt`의 문장을 읽어 안경에 용어 알림과 풀이가 뜨는 것을 보여 준다(둘 다 못 갔으면 `--audio demo/audio.wav`로). 행사장이 시끄러우면 노트북을 입 가까이 둔다. `rehearsal/tagger-demo/README.md`의 기동 순서대로 실물(또는 시뮬레이터)에서 데모 순서를 한 번 끝까지 돌린다.
 - [ ] 14:45 포스터는 `rehearsal/poster/poster-submit.webp`(애니메이션 WebP 1.47MB, 12/14 21:05 사용자 확정. 첫 프레임 無편집 5초 → 無뚝뚝 2.5초 → 다시 無편집, 무한 반복)를 올린다. 폼 미리보기에 첫 프레임이라도 보이면 그대로 두고, 업로드가 거부되거나 깨져 보이면 `poster-retro-draft.jpg`(0.67MB)로 바꾼다. 오늘·다음 주·그 뒤 띠의 "오늘" 칸이 루프 결과와 다르면 그 칸만 고쳐 다시 렌더한다. 고칠 일이 생기면 `poster-retro.html`을 고치고 같은 폴더 README의 명령으로 다시 렌더한다. `ralph/submission.md`를 ralphthon.org/physical/submit 초안에 저장한다.
+- [ ] 14:50 (시간이 남을 때) 1분 시연 영상. 포스터와 별개로 "실제로 된다"를 보여 주는 것이라 전환 애니메이션이 아니라 시연이다. 아이폰으로 가로 촬영. 순서: 0~5초 無뚝뚝 포스터에서 無편집 포스터로(anim/poster-anim.mp4 앞부분), 5~35초 안경(또는 시뮬레이터)을 쓰고 TAKE·PICK·POINT를 누르는 손과 안경 화면(5번 캡처 PNG를 끼워도 됨), 35~50초 Premiere에 markers.xml을 가져와 마커가 꽂힌 타임라인, 50~60초 shotlog.md 한 화면과 포스터. 자막은 없어도 된다. 성민 계정으로 YouTube 일부 공개 업로드는 사람이 하고 링크를 제출 폼 영상 칸에 넣는다. 못 찍으면 포스터만 낸다.
 - [ ] 15:15 제출. 링크 3개는 저장소, 시연 캡처, 결정 브리프.
 
 ## 하지 않는 것
