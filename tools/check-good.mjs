@@ -102,8 +102,10 @@ function check() {
       verify(!events.some(event => event.source === 'host' && event.tag === 'PICK' && event.status === 'recorded'),
         '호스트 PICK이 기록됐습니다.');
       const tags = JSON.parse(artifact('tags.json')).events;
-      verify(tags.some(event => event.source === 'host' && event.tag === 'POINT'), '호스트 POINT의 역할 기록이 필요합니다.');
-      return '역할 간 TAKE 충돌과 호스트 POINT';
+      verify(!events.some(event => event.source === 'host' && event.tag === 'POINT' && event.status === 'recorded'),
+        '호스트 POINT가 기록됐습니다(호스트는 다시·다음뿐).');
+      verify(tags.some(event => event.source === 'host' && event.tag === 'NEXT'), '호스트 NEXT의 역할 기록이 필요합니다.');
+      return '역할 간 TAKE 충돌과 호스트 NEXT';
     });
   }
   if (stage === '4b') {
