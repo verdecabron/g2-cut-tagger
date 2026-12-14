@@ -15,3 +15,5 @@ cd ~/samdu34/g2-hackathon/rehearsal/poster && "/Applications/Google Chrome.app/C
 
 
 12/14 밤 두 번째 확정: 왼쪽 그림을 `codex/retro-noedit-lobster.png`(無편집·가재, ChatGPT 이미지 12/14 20:10)로 바꾸고 오른쪽 문안을 「구성 판단을 촬영장에서 잠근다」와 기기 기반 제스처(누르기·위로·아래로)로 고쳤습니다. 근거는 `docs/15-gestures-and-goal.html`입니다.
+
+- v4(12/14 20:40): 흐름 칩 줄을 「오늘 12/15 PD 모드 · 다음 주 호스트 모드 · 그 뒤 편집」 세 칸 띠로 바꿈(docs/18 로드맵). 제출은 jpg(0.67MB).
