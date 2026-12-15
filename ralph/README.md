@@ -2,6 +2,15 @@
 
 하나의 드라이버가 `fix_plan.md`의 선행 관계를 따라 항목을 선택합니다. `PROMPT.md`는 구현 지시, `GOOD.md`는 검증 기준, `changelog.md`는 통과한 변경 기록, `IMPOSSIBLE.md`는 재시도와 불가 기록입니다.
 
+## 실물 G2 1분 제스처 확인 (루프 전)
+
+```bash
+node rehearsal/gesture-check/run.mjs          # 안경용. 출력된 evenhub qr 명령으로 띄우고 세 제스처를 한 번씩
+node rehearsal/gesture-check/run.mjs --sim    # 시뮬레이터 자동 입력 down·click·up 으로 자체 검사
+```
+
+기대 출력은 TAKE, PICK(eventType=undefined 또는 0), POINT 한 줄씩입니다. 글 한 줄짜리 화면이라 목록 UI처럼 쓸기를 삼키지 않습니다.
+
 ## 시작과 상태 확인
 
 행사 당일 Claude 교차 검토 사용이 허용된 경우, 깨끗한 작업 트리에서 실행합니다.
