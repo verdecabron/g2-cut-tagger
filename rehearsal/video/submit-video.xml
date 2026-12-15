@@ -1,0 +1,102 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE xmeml>
+<xmeml version="5">
+ <sequence id="cut-tagger-submit-video">
+  <name>cut-tagger-submit-video</name>
+  <duration>3596</duration>
+  <rate><timebase>60</timebase><ntsc>TRUE</ntsc></rate>
+  <media>
+   <video>
+    <format><samplecharacteristics><width>1920</width><height>1080</height><rate><timebase>60</timebase><ntsc>TRUE</ntsc></rate></samplecharacteristics></format>
+    <track>
+     <clipitem id="card-1">
+      <name>1-problem.png</name><enabled>TRUE</enabled>
+      <duration>108000</duration>
+      <rate><timebase>60</timebase><ntsc>TRUE</ntsc></rate>
+      <start>0</start><end>480</end>
+      <in>0</in><out>480</out>
+      <file id="file-card-1">
+       <name>1-problem.png</name>
+       <pathurl>file:///Users/ydystudio/samdu34/g2-hackathon/rehearsal/video/cards/1-problem.png</pathurl>
+       <rate><timebase>60</timebase><ntsc>TRUE</ntsc></rate>
+       <duration>108000</duration>
+       <media><video><samplecharacteristics><width>1920</width><height>1080</height></samplecharacteristics></video></media>
+      </file>
+      <sourcetrack><mediatype>video</mediatype><trackindex>1</trackindex></sourcetrack>
+     </clipitem>
+     <clipitem id="card-2">
+      <name>2-slot-set.png</name><enabled>TRUE</enabled>
+      <duration>108000</duration>
+      <rate><timebase>60</timebase><ntsc>TRUE</ntsc></rate>
+      <start>480</start><end>1319</end>
+      <in>0</in><out>839</out>
+      <file id="file-card-2">
+       <name>2-slot-set.png</name>
+       <pathurl>file:///Users/ydystudio/samdu34/g2-hackathon/rehearsal/video/cards/2-slot-set.png</pathurl>
+       <rate><timebase>60</timebase><ntsc>TRUE</ntsc></rate>
+       <duration>108000</duration>
+       <media><video><samplecharacteristics><width>1920</width><height>1080</height></samplecharacteristics></video></media>
+      </file>
+      <sourcetrack><mediatype>video</mediatype><trackindex>1</trackindex></sourcetrack>
+     </clipitem>
+     <clipitem id="card-3">
+      <name>3-slot-term.png</name><enabled>TRUE</enabled>
+      <duration>108000</duration>
+      <rate><timebase>60</timebase><ntsc>TRUE</ntsc></rate>
+      <start>1319</start><end>2158</end>
+      <in>0</in><out>839</out>
+      <file id="file-card-3">
+       <name>3-slot-term.png</name>
+       <pathurl>file:///Users/ydystudio/samdu34/g2-hackathon/rehearsal/video/cards/3-slot-term.png</pathurl>
+       <rate><timebase>60</timebase><ntsc>TRUE</ntsc></rate>
+       <duration>108000</duration>
+       <media><video><samplecharacteristics><width>1920</width><height>1080</height></samplecharacteristics></video></media>
+      </file>
+      <sourcetrack><mediatype>video</mediatype><trackindex>1</trackindex></sourcetrack>
+     </clipitem>
+     <clipitem id="card-4">
+      <name>4-slot-premiere.png</name><enabled>TRUE</enabled>
+      <duration>108000</duration>
+      <rate><timebase>60</timebase><ntsc>TRUE</ntsc></rate>
+      <start>2158</start><end>2997</end>
+      <in>0</in><out>839</out>
+      <file id="file-card-4">
+       <name>4-slot-premiere.png</name>
+       <pathurl>file:///Users/ydystudio/samdu34/g2-hackathon/rehearsal/video/cards/4-slot-premiere.png</pathurl>
+       <rate><timebase>60</timebase><ntsc>TRUE</ntsc></rate>
+       <duration>108000</duration>
+       <media><video><samplecharacteristics><width>1920</width><height>1080</height></samplecharacteristics></video></media>
+      </file>
+      <sourcetrack><mediatype>video</mediatype><trackindex>1</trackindex></sourcetrack>
+     </clipitem>
+     <clipitem id="card-5">
+      <name>5-end.png</name><enabled>TRUE</enabled>
+      <duration>108000</duration>
+      <rate><timebase>60</timebase><ntsc>TRUE</ntsc></rate>
+      <start>2997</start><end>3596</end>
+      <in>0</in><out>599</out>
+      <file id="file-card-5">
+       <name>5-end.png</name>
+       <pathurl>file:///Users/ydystudio/samdu34/g2-hackathon/rehearsal/video/cards/5-end.png</pathurl>
+       <rate><timebase>60</timebase><ntsc>TRUE</ntsc></rate>
+       <duration>108000</duration>
+       <media><video><samplecharacteristics><width>1920</width><height>1080</height></samplecharacteristics></video></media>
+      </file>
+      <sourcetrack><mediatype>video</mediatype><trackindex>1</trackindex></sourcetrack>
+     </clipitem>
+    </track>
+    <track>
+    </track>
+   </video>
+   <audio>
+    <track>
+    </track>
+   </audio>
+  </media>
+  <marker><name>카드 1 · 문제. 그대로 둔다</name><comment>0~8초</comment><in>0</in><out>-1</out></marker>
+  <marker><name>클립 2 자리 · 촬영장 제스처. V2에 폰 영상+시뮬레이터 녹화를 놓는다</name><comment>8~22초</comment><in>480</in><out>-1</out></marker>
+  <marker><name>클립 3 자리 · 용어 되묻기. V2에 호스트 화면+릴레이 로그 녹화를 놓는다</name><comment>22~36초</comment><in>1319</in><out>-1</out></marker>
+  <marker><name>클립 4 자리 · Premiere 마커. V2에 가져오기 화면 녹화를 놓는다</name><comment>36~50초</comment><in>2158</in><out>-1</out></marker>
+  <marker><name>카드 5 · 끝. 그대로 둔다</name><comment>50~60초</comment><in>2997</in><out>-1</out></marker>
+ </sequence>
+</xmeml>
